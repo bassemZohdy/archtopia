@@ -1,0 +1,8 @@
+queues:
+  stock-bookings:
+    # a message whose handler throws is delivered again
+    wait_before_next_delivery: 30s
+    max_deliveries: 4
+    after_that_move_to: stock-bookings-parked
+  stock-bookings-parked:
+    keep_for: 14d

@@ -1,0 +1,16 @@
+services:
+  api:
+    build: .
+    command: uvicorn printshop.api:app --host 0.0.0.0
+    ports: ["8000:8000"]
+    depends_on: [store]
+  worker:
+    build: .
+    command: python -m printshop.worker
+    depends_on: [store]
+  store:
+    image: redis:8
+    command: redis-server --appendonly yes
+    volumes: ["orders:/data"]
+volumes:
+  orders:
