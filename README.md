@@ -1,0 +1,16 @@
+# Archtopia
+
+Architecture skills for AI agents, together with a catalog of controls, patterns and standards in [FINOS CALM](https://calm.finos.org/) 1.4. Domain: archtopia.dev.
+
+**Status: planning.** There is nothing to install yet, and no work starts until the plan is final.
+
+Archtopia will combine two repositories, which stay in use until its plugin is accepted:
+
+- [arch-skills](https://github.com/bassemZohdy/arch-skills): 36 portable architecture skills
+- [arch-clam](https://github.com/bassemZohdy/arch-clam): 104 controls, 26 patterns, 22 standards and decorator examples
+
+The skills will be text only: using them needs no Python, Node or CALM command line tool.
+
+- [Plan](docs/plans/PLAN.md), with the [open decisions](docs/plans/PLAN.md#10-open-decisions)
+- [Tasks](TODO.md)
+- [Decision records](docs/adr/)
