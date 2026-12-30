@@ -6,7 +6,7 @@ Tasks for the [plan](docs/plans/PLAN.md). **Only phase 0 may start now.** The re
 
 - [x] Add the [mapping study](docs/studies/arch-skills-arch-clam-mapping-2026-12-30.md) and use its 8 decisions in section 6 (decision 1)
 - [x] Record Bassem's answers to decisions 2 to 5, and apply the suggested options for 6 to 17
-- [ ] **Bassem:** decide the names of the three skills (decision 18)
+- [x] Rename the three skills after their tasks (decision 18)
 - [ ] **Bassem:** confirm the plan; then set it to "Final"
 
 ## Phase 1: skeleton
@@ -29,12 +29,12 @@ Tasks for the [plan](docs/plans/PLAN.md). **Only phase 0 may start now.** The re
 
 ## Phase 3: core skills
 
-- [ ] Move `arch-orchestrator`, `arch-review` and the framework from a pinned arch-skills commit
-- [ ] Rewrite `arch-evaluate` as a complete written procedure (section 3 of the plan)
+- [ ] Move `arch-orchestrator` to `architecture-design`, `arch-review` to `architecture-review`, and the framework, from a pinned arch-skills commit; update every text that uses the old names
+- [ ] Rewrite `arch-evaluate` as `architecture-readiness`, a complete written procedure (section 3 of the plan)
 - [ ] Replace every other step that needs a script with written instructions
 - [ ] Move the optional evaluation and decision math tools to `tools/`; compare a model's count with the tool on the same example
 - [ ] Add catalog steps, and what to say when the library is missing
-- [ ] Add the 17 method rules to `arch-review` as a checklist (decision 5)
+- [ ] Add the 17 method rules to `architecture-review` as a checklist (decision 5)
 - [ ] **Bassem:** review the wording of that checklist
 - [ ] Move the structure, link and scenario tests
 

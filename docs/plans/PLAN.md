@@ -1,11 +1,11 @@
 # Archtopia plan
 
-- **Status:** Draft. Decision 18 is open, and Bassem has to confirm the plan as final. No content moves and no code is written before that.
+- **Status:** Draft. All decisions are answered; Bassem has to confirm the plan as final. No content moves and no code is written before that.
 - **Date:** 2026-12-30
 - **Sources read:** arch-skills at `2a62d93`, arch-clam at `26e9e0e`, archteller at `6e1d5e6`
 - **Mapping study:** [arch-skills and arch-clam](../studies/arch-skills-arch-clam-mapping-2026-12-30.md), added after the first draft. See [section 6](#6-the-8-decisions-of-the-mapping-study).
 
-Items marked **Agreed** were settled with Bassem on 2026-12-30. [Section 10](#10-decisions) lists his later answers and what is still open. Everything else is a proposal.
+Items marked **Agreed** were settled with Bassem on 2026-12-30. [Section 10](#10-decisions) lists his later answers. Everything else is a proposal.
 
 ## 1. Goal and limits
 
@@ -35,7 +35,7 @@ archtopia/
 │   ├── .codex-plugin/plugin.json
 │   ├── README.md  LICENSE
 │   └── skills/
-│       ├── arch-orchestrator/
+│       ├── architecture-design/
 │       │   ├── SKILL.md  references/  assets/
 │       │   ├── specialists/<name>/instructions.md, references/, assets/     33 specialists
 │       │   ├── framework/                 record and contribution contracts
@@ -47,8 +47,8 @@ archtopia/
 │       │       ├── patterns/<group>/index.md, *.pattern.json
 │       │       ├── standards/index.md, <group>/*.standard.json
 │       │       └── decorators/index.md, <group>/*.decorator.json, examples/
-│       ├── arch-review/SKILL.md  references/  assets/
-│       └── arch-evaluate/SKILL.md  references/  assets/
+│       ├── architecture-review/SKILL.md  references/  assets/
+│       └── architecture-readiness/SKILL.md  references/  assets/
 ├── tools/                                 index generator, checks and optional helpers (Python)
 ├── tests/                                 scenarios, fixtures, catalog tests
 ├── docs/                                  plans, ADRs, audits
@@ -57,7 +57,7 @@ archtopia/
 
 Why it looks like this:
 
-- **The library sits inside `arch-orchestrator`.** Installers based on skills.sh copy skill folders only, so a folder beside `skills/` would be lost. The live edition of arch-skills already has `arch-review` read `../arch-orchestrator/...`, and the Claude directory accepted it. The cost: `arch-review` installed alone has no library. Its text must say so and tell the user to install all three.
+- **The library sits inside `architecture-design`.** Installers based on skills.sh copy skill folders only, so a folder beside `skills/` would be lost. The live edition of arch-skills already has `arch-review` read `../arch-orchestrator/...`, and the Claude directory accepted it. The cost: `architecture-review` installed alone has no library. Its text must say so and tell the user to install all three.
 - **Specialists use `instructions.md`, not `SKILL.md`,** so hosts list three skills and not 36 ([decision 2](#10-decisions)). A request for one specialist, such as "review my threat model", goes straight to it, without an interview.
 - **A subfolder, not the repository root.** Users get only the plugin folder, so tests and docs stay out of their install and out of the directory's file limits.
 
@@ -83,7 +83,7 @@ Each step is one pull request. Content is copied from a pinned commit, which the
 
 | What | Goes to | Change |
 | --- | --- | --- |
-| `arch-orchestrator`, `arch-review`, `arch-evaluate` | `skills/` | Script passages removed; catalog and CALM steps added |
+| `arch-orchestrator`, `arch-review`, `arch-evaluate` | `skills/architecture-design`, `architecture-review`, `architecture-readiness` | Renamed in every text that names them. Script passages removed; catalog and CALM steps added |
 | 33 specialists | `specialists/` | `SKILL.md` becomes `instructions.md`; a short catalog section added |
 | `framework/` contracts and record templates | `framework/` | Validator commands removed |
 | Scenario manifests, fixtures, structure and link tests | `tests/`, `tools/` | Adapted to the new paths |
@@ -97,7 +97,7 @@ Each step is one pull request. Content is copied from a pinned commit, which the
 
 ### Evaluation without scripts
 
-`arch-evaluate` describes the whole procedure in its text and references, so that a model can follow it and a person can check it ([decision 3](#10-decisions)):
+`architecture-readiness` describes the whole procedure in its text and references, so that a model can follow it and a person can check it ([decision 3](#10-decisions)):
 
 1. Fix what is evaluated: the files and a revision, such as a Git commit.
 2. List every check that applies, with an ID. The lists of criteria move from the rubric into a reference file.
@@ -113,7 +113,7 @@ When the user has the optional tool and runs it, its report replaces the count. 
 
 | Phase | Work | Done when |
 | --- | --- | --- |
-| 0. Plan | Bassem answers decision 18 and confirms the plan | This plan says "Final" |
+| 0. Plan | Bassem answers the decisions and confirms the plan | This plan says "Final" |
 | 1. Skeleton | License, policies, manifests, CI | `claude plugin validate` passes on a plugin with one placeholder skill |
 | 2. Catalog | Import arch-clam, generate the indexes, write `calm.md`; Bassem runs the portal's **Validate** on a test branch that also holds the unedited skills, so that the full size is tested | All schemas pass the checks they pass today; indexes match the schemas; the size question is answered |
 | 3. Core skills | Move the three entry points and the framework; replace the script passages with written procedures; move the optional tools | They work with no Python or Node installed |
@@ -262,7 +262,7 @@ Checked against the [pre-submission checklist](https://claude.com/docs/plugins/p
 | Checklist item | Result if missed | Archtopia |
 | --- | --- | --- |
 | Folder has `.claude-plugin/plugin.json`; one plugin per submission | Blocks | `plugins/archtopia` |
-| Everything the plugin uses is inside its folder; no `..` out of it | Blocks | `../arch-orchestrator` stays inside the folder; CI checks it |
+| Everything the plugin uses is inside its folder; no `..` out of it | Blocks | `../architecture-design` stays inside the folder; CI checks it |
 | No symlinks, submodules or LFS files | Blocks where loaded | CI check |
 | No `.DS_Store` and similar files | Blocks | `.gitignore` and CI check |
 | Names valid on Windows and macOS; plain folder names | Validation stops | CI check |
@@ -314,7 +314,7 @@ There is no submission: a repository appears once people install from it with `n
 Only after the Claude directory lists Archtopia ([ADR-0005](../adr/0005-retire-old-repositories-after-acceptance.md)):
 
 1. Add a note at the top of both READMEs, and in the plugin README of arch-skills, that points to Archtopia.
-2. Tell users to remove the old plugin first: both offer skills for the same tasks, and under the same names if decision 18 keeps them.
+2. Tell users to remove the old plugin first: both offer skills for the same tasks and would compete for the same requests.
 3. Close or move open issues and TODO items.
 4. Wait 30 days ([decision 7](#10-decisions)). Then delist `solution-architecture-skills`. People who installed it stop getting updates, and their copy may be removed.
 5. Archive both repositories. Existing links and Git installs keep working; nothing can be pushed any more.
@@ -343,9 +343,7 @@ If the directory refuses Archtopia, the old repositories stay as they are. Fix a
 
 ### Still open
 
-| # | Decision | Recommendation | Blocks |
-| --- | --- | --- | --- |
-| 18 | **Names of the three skills.** Since version 0.176.0, Codex CLI shows the model only skill names, not descriptions ([Codex guide](https://learn.chatgpt.com/docs/build-skills.md)). `arch-orchestrator` does not say what it does. Keep the old names, or name the skills after their tasks? | Rename: `architecture-design`, `architecture-review` and `architecture-readiness`. This also ends the name clash with the old plugin. This plan uses the old names until you decide | 1 |
+No decision is open. Bassem still has to confirm the plan as final.
 
 ### Answered by Bassem on 2026-12-30
 
@@ -353,9 +351,10 @@ If the directory refuses Archtopia, the old repositories stay as they are. Fix a
 | --- | --- | --- | --- |
 | 1 | Mapping study | Add it | Done |
 | 2 | Three public skills or 36 | Three, unless a limitation makes 36 better | Three. One limitation was found, see [below](#three-skills-or-36-what-limits-there-are) |
-| 3 | `arch-evaluate` without scripts | The procedure is well defined in the skill and its references; scripts are optional | [Section 3](#evaluation-without-scripts) |
+| 3 | `arch-evaluate` (now `architecture-readiness`) without scripts | The procedure is well defined in the skill and its references; scripts are optional | [Section 3](#evaluation-without-scripts) |
 | 4 | Language of the helpers | Pick the more suitable one, Python or TypeScript | Python, in `tools/` ([ADR-0006](../adr/0006-python-for-optional-tools-and-ci.md)) |
-| 5 | The 42 review rules | Tune it based on the study, use the suggested option | The rule catalog does not ship. 7 rules: the control is used. 17 method rules: a checklist in `arch-review`. 13 partial matches and 5 candidates for new controls: after version 1 |
+| 5 | The 42 review rules | Tune it based on the study, use the suggested option | The rule catalog does not ship. 7 rules: the control is used. 17 method rules: a checklist in `architecture-review`. 13 partial matches and 5 candidates for new controls: after version 1 |
+| 18 | Names of the three skills | Rename them after their tasks | `architecture-design` (was `arch-orchestrator`), `architecture-review` (was `arch-review`) and `architecture-readiness` (was `arch-evaluate`). Reason: Codex CLI shows the model only names ([Codex guide](https://learn.chatgpt.com/docs/build-skills.md)) |
 
 The 17 method rules are RULE-002 to 005, 008, 009, 014, 018 to 020, 032, 033, 036, 037 and 040 to 042. The 5 candidates are RULE-010, 015, 025, 030 and 039.
 

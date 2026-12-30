@@ -1,6 +1,6 @@
 # ADR-0001: One repository, one text-only plugin
 
-- **Status:** Accepted (Bassem, 2026-12-30), except the names of the three skills and the exact layout, which are proposed.
+- **Status:** Accepted (Bassem, 2026-12-30), except the exact layout, which is proposed.
 - **Date:** 2026-12-30
 
 ## Context
@@ -12,7 +12,7 @@ arch-skills holds 36 skills. It generates two plugins from them: a full one of 3
 - Combine both in this repository and ship one plugin, `plugins/archtopia`, made of text, JSON and an icon.
 - Python and Node are used only for validation, CI and optional tools, outside the plugin folder. Every procedure is complete in the text ([ADR-0006](0006-python-for-optional-tools-and-ci.md)).
 - *Proposed:* the plugin folder is the source. There is no build step and no committed copy. Only the catalog indexes are generated, in place.
-- Three public skills, unless a limitation makes 36 better. One was found: Codex CLI shows only names. The answer proposed is better names, tested before the release (decision 18 in the [plan](../plans/PLAN.md#10-decisions)). The 33 specialists, the framework and the catalog live once, inside `arch-orchestrator`; the other two skills read them by relative path.
+- Three public skills, unless a limitation makes 36 better. One was found: Codex CLI shows only names. So they are named after their tasks: `architecture-design`, `architecture-review` and `architecture-readiness`. This is tested in Codex before the release (decision 18 in the [plan](../plans/PLAN.md#10-decisions)). The 33 specialists, the framework and the catalog live once, inside `architecture-design`; the other two skills read them by relative path.
 
 ## Alternatives
 
@@ -23,5 +23,5 @@ arch-skills holds 36 skills. It generates two plugins from them: a full one of 3
 ## Consequences
 
 - One text to edit, review and ship.
-- `arch-review` or `arch-evaluate` installed alone has no library and must say so.
+- `architecture-review` or `architecture-readiness` installed alone has no library and must say so.
 - Scores are counted by the model in the open and labelled so. Only the optional tool may call a baseline ready.
