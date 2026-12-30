@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Delivery recorded",
+  "type": "object",
+  "properties": {
+    "id": { "type": "string", "format": "uuid" },
+    "grower_id": { "type": "string" },
+    "fruit": { "enum": ["apple", "pear", "plum"] },
+    "weight_kg": { "type": "number", "exclusiveMinimum": 0 },
+    "recorded_at": { "type": "string", "format": "date-time" }
+  },
+  "required": ["id", "grower_id", "fruit", "weight_kg", "recorded_at"],
+  "additionalProperties": false
+}

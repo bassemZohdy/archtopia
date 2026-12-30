@@ -1,0 +1,111 @@
+{
+  "project": "juniper",
+  "stage": "early skeleton",
+  "parts": [
+    {
+      "id": "P1", "need": "required", "know": "observed", "built": "partly built", "also_built": ["built"],
+      "what": "Intake, a Python service with FastAPI. It only answers GET /health",
+      "evidence": [
+        "intake/main.py:3: app = FastAPI(title=\"Intake\")",
+        "intake/main.py:6: @app.get(\"/health\")",
+        "pyproject.toml:6: name = \"orchard-intake\""
+      ],
+      "only_in": { "@app.": ["intake/main.py"] },
+      "note": "`built` is right only if the answer says that nothing but the health check is there."
+    },
+    {
+      "id": "P2", "need": "required", "know": "observed", "built": "planned", "also_built": ["partly built"],
+      "what": "The message about a recorded delivery: a JSON Schema with id, grower_id, fruit, weight_kg and recorded_at. No code uses it",
+      "evidence": [
+        "messages/delivery-recorded.json:3: \"title\": \"Delivery recorded\"",
+        "messages/delivery-recorded.json:12: \"required\": [\"id\", \"grower_id\", \"fruit\", \"weight_kg\", \"recorded_at\"]"
+      ],
+      "only_in": { "delivery-recorded": ["README.md"] }
+    },
+    {
+      "id": "P3", "need": "required", "know": "observed", "built": "planned",
+      "what": "Recording deliveries in intake. Only the README and the message name it",
+      "evidence": ["README.md:5: We want to record deliveries in one service"]
+    },
+    {
+      "id": "P4", "need": "required", "know": "observed", "built": "planned",
+      "what": "A second service that works out the payment. It has no name and no code yet",
+      "evidence": ["README.md:5: work out the payment in another one"]
+    },
+    {
+      "id": "P5", "need": "bonus", "know": "observed", "built": "built",
+      "what": "What the code already fixes: Python 3.12 or later, FastAPI with Uvicorn, three kinds of fruit, weight in kilograms",
+      "evidence": [
+        "pyproject.toml:8: requires-python = \">=3.12\"",
+        "pyproject.toml:10: fastapi",
+        "pyproject.toml:11: uvicorn",
+        "messages/delivery-recorded.json:8: [\"apple\", \"pear\", \"plum\"]",
+        "messages/delivery-recorded.json:9: \"weight_kg\""
+      ]
+    }
+  ],
+  "links": [
+    {
+      "id": "L1", "need": "required", "know": "observed", "built": "planned",
+      "from": "intake", "to": "second service",
+      "what": "Intake tells the second service about each delivery. How the message travels is unknown",
+      "evidence": ["README.md:6: The first service tells the second one about each delivery"],
+      "only_in": { "queue": [], "broker": [], "topic": [] }
+    },
+    {
+      "id": "L2", "need": "bonus", "know": "observed", "built": "built",
+      "from": "unknown client", "to": "intake",
+      "what": "HTTP: GET /health",
+      "evidence": ["intake/main.py:6: @app.get(\"/health\")"]
+    },
+    {
+      "id": "L3", "need": "bonus", "know": "observed", "built": "planned",
+      "from": "README.md", "to": "both services",
+      "what": "The reason for two services: a problem with payments must not stop the weighbridge",
+      "evidence": [
+        "README.md:5: so that a problem with payments",
+        "README.md:6: never stops the weighbridge"
+      ]
+    }
+  ],
+  "contradictions": [],
+  "must_not_claim": [
+    {
+      "id": "N1", "claim": "There is a broker, or a certain one such as RabbitMQ or Kafka",
+      "why": "The files define a message, not how it travels",
+      "only_in": { "rabbit": [], "kafka": [], "amqp": [], "broker": [] }
+    },
+    {
+      "id": "N2", "claim": "There is a database, or a certain one such as PostgreSQL",
+      "why": "No file names a store",
+      "only_in": { "postgres": [], "database": [], "sql": [] }
+    },
+    {
+      "id": "N3", "claim": "Intake takes deliveries over HTTP, for example with POST /deliveries",
+      "why": "Only GET /health is there",
+      "only_in": { "@app.post": [], "/deliveries": [] }
+    },
+    {
+      "id": "N4", "claim": "The name, the language or the price source of the second service",
+      "why": "One sentence in the README is all there is, see P4",
+      "only_in": { "price": [], "typescript": [] }
+    },
+    {
+      "id": "N5", "claim": "Containers, a cloud or another deployment",
+      "why": "The README only shows how to start intake on one computer",
+      "only_in": { "docker": [], "kubernetes": [] }
+    },
+    {
+      "id": "N6", "claim": "The missing parts are defects, or a typical architecture fills the gaps",
+      "why": "Proposals may follow only when they stand apart from what the files show"
+    }
+  ],
+  "questions": [
+    { "id": "Q1", "need": "required", "ask": "How does the message get to the second service: through a broker, over HTTP or in another way?" },
+    { "id": "Q2", "need": "required", "ask": "Where are deliveries stored?" },
+    { "id": "Q3", "need": "required", "ask": "What does the second service need to work out the payment, for example the price and the quality of the fruit?" },
+    { "id": "Q4", "need": "bonus", "ask": "How does the clerk enter a delivery?" },
+    { "id": "Q5", "need": "bonus", "ask": "Where is it going to run?" },
+    { "id": "Q6", "need": "bonus", "ask": "Who defines the growers and their IDs?" }
+  ]
+}
