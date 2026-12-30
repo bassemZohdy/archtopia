@@ -152,7 +152,7 @@ CAT-1 and ENT-2 are the scripted moves. They change no wording that needs judgme
   - [ ] The two marks, the layout of the result and the rules in the [plan](docs/plans/PLAN.md#reverse-engineering-for-code-at-any-stage), and the ten proposals of the old trial
   - *Done when:* the text check is clean, each of the ten proposals is in or refused with a reason, and the text says what to deliver for finished code, half-built code and an early skeleton
 - [ ] **REV-3** Run the three examples (**runs models**). *After:* REV-2, ENT-3, OWN-16. *Files:* `docs/audits/reverse-trial.md`, `tests/evals/reverse/`
-  - [ ] The tool reads only folders inside a case, so write case folders that hold a copy of each project
+  - [ ] The tool reads only folders inside a case, so write case folders that hold a copy of each project. Tag them `arch-reverse`: it is the last specialist without a case
   - [ ] With and without the plugin, asking in a user's words and not naming the stage
   - *Done when:*
     - Finished: every expected part and link is found, and the contradicting document is reported
@@ -193,9 +193,9 @@ CAT-1 and ENT-2 are the scripted moves. They change no wording that needs judgme
 - [ ] **TST-6** Trial cases. *After:* TST-1, OWN-8. *Files:* `tests/evals/trial/`, `docs/audits/trial-plan.md`
   - [ ] One design task, one CALM file, the real system, and direct requests such as "review my threat model"
   - *Done when:* requests, expected results and the way to judge them are committed before any run
-- [ ] **TST-10** Cases by area. *After:* TST-1. *Files:* `tests/evals/areas/`
-  - [ ] The seven [area suites](docs/plans/PLAN.md#test-categories-and-suites), about four cases each, with stack and pattern tags; the old scenarios are raw material
-  - *Done when:* every specialist, stack and pattern group has a case, expected results are committed before any run, and most cases are graded without a model
+- [x] **TST-10** Cases by area. *After:* TST-1. *Files:* `tests/evals/areas/`
+  - [x] The seven [area suites](docs/plans/PLAN.md#test-categories-and-suites), about four cases each, with stack and pattern tags; the old scenarios are raw material
+  - *Done when:* every specialist of the areas, every stack and every pattern group has a case, expected results are committed before any run, and most cases are graded without a model
 - [ ] **WEB-2** Listing text. *After:* ENT-1. *Files:* `docs/listing.md`, `plugins/archtopia/README.md`
   - [ ] Three example prompts, answers for the form, the two optional tools, and a note on the overlap with the old listing
   - [ ] Show how to call each skill by name, and the marketplace of this repository for updates

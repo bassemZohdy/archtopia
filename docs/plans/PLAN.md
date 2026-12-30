@@ -236,7 +236,7 @@ Bassem asked for categories and suites, so that a change does not test all 36 sk
 | --- | --- | --- | --- |
 | Checks | Is the package correct? | Package, text, index and case-file checks. No model, no usage | Every pull request, in CI |
 | Smoke | Does each public skill load, and does it find the library? | Three cases, with the plugin only, once. Graded without a model | Before merging a pull request that changes the plugin |
-| Sanity | Does the changed area still give the right result? | The suite of the changed skills, about four cases, with the plugin only, once | Before merging a change to a specialist or an entry point |
+| Sanity | Does the changed area still give the right result? | The suite of the changed skills, about four cases, with the plugin only, once. For a specialist that is its whole area; for a change across areas, the one case per area that is marked `sanity` | Before merging a change to a specialist or an entry point |
 | Regression | Is the plugin better than no plugin, and is nothing worse than before? | All suites, with and without the plugin | Before a release |
 
 Each level contains the one before it. Smoke and sanity run in a session and not in CI: CI on a public repository should not hold the login of a subscription, and it needs no secrets today.

@@ -56,7 +56,7 @@ In the first round the runner gave five cases their example files as an extra fo
 | Category | Runs | Estimate from this trial |
 | --- | --- | --- |
 | Smoke | 3 | About 100,000 tokens in, 1,000 out, under a minute |
-| Sanity | About 4 | No estimate: these cases load real skill texts and files |
-| Regression | About 120 | No estimate, for the same reason |
+| Sanity | About 4: one area, or the short set of `readiness` | No estimate: these cases load real skill texts and files |
+| Regression | 146 for the cases of `choice`, `readiness` and `areas`, with and without the plugin. `review`, `reverse` and `calm` will add some | No estimate, for the same reason |
 
 These runs saw placeholders of a few lines. Real specialists, the catalog and example files add tokens to each turn, and real tasks take more turns.
