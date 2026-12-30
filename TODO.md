@@ -172,6 +172,7 @@ CAT-1 and ENT-2 are the scripted moves. They change no wording that needs judgme
   - *Done when:* the review examples of TST-4 give the expected results (**runs models**)
 - [ ] **ENT-5** `architecture-readiness`. *After:* PKG-5, TST-3, OWN-16. *Files:* `S/architecture-readiness/SKILL.md`, `S/architecture-readiness/references/`, `S/architecture-readiness/assets/`
   - [ ] Write the seven steps, with the counting rules in `SKILL.md` and the criteria in a reference, taken from `tools/evaluate/data/criteria-catalog.json`
+  - [ ] Carry over the counting rules that the plan names but does not spell out: [the list, rules S1 to S10](tests/evals/readiness/README.md#where-the-expected-results-come-from). Use the words "counted by the model", which the cases look for
   - [ ] Say what to do when `architecture-design` is not installed
   - *Done when:* the cases of TST-3 pass (**runs models**)
 - [ ] **CAT-5** `calm.md`. *After:* CAT-1. *Files:* `L/catalog/calm.md`, `docs/audits/calm-addresses.md`
@@ -182,7 +183,7 @@ CAT-1 and ENT-2 are the scripted moves. They change no wording that needs judgme
 - [ ] **CAT-6** The four CALM cases (**runs models**). *After:* CAT-5, ENT-3, OWN-16. *Files:* `tests/evals/calm/`, `tools/run_evals.py`, `tests/run_evals/`
   - [ ] These cases write files and call `calm`. The runner refuses such cases today, so add a narrow permission for them
   - *Done when:* no CLI, valid file, broken file, and file edited after validation each leave the right status
-- [ ] **TST-3** Evaluation cases. *After:* TST-1. *Files:* `tests/evals/readiness/`
+- [x] **TST-3** Evaluation cases. *After:* TST-1. *Files:* `tests/evals/readiness/`
   - *Done when:* the 52 old cases are rewritten or dropped with a reason, and the expected answers are committed before ENT-5 runs them
 - [ ] **TST-4** Review examples. *After:* CAT-1. *Files:* `tests/evals/review/`
   - *Done when:* both example systems have expected results by control and method rule, written by hand from the rule texts
