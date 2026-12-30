@@ -4,6 +4,7 @@ A family business wants to sell its garden tools online. It has a brief, and the
 
 - **Skill:** `architecture-design`
 - **Specialists:** `arch-interview`, `arch-ddd`, `arch-data`, `arch-api`, `arch-decision`, `arch-diagrams`
+- **Catalog:** controls `architecture`; patterns `messaging`
 - **In ArchTeller:** [`45-calm-shop`](https://github.com/bassemZohdy/archteller/tree/main/examples/45-calm-shop) plays a shop of this kind from its CALM file
 
 ## Ask

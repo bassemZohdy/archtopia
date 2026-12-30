@@ -1,0 +1,5 @@
+image,package,severity,known since,fix exists
+agent,http-parser,critical,2026-09-14,yes
+agent,image-tools,critical,2026-10-02,yes
+chat,template-engine,high,2026-12-11,yes
+sessions,none,,,

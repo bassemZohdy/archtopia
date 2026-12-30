@@ -4,6 +4,7 @@ Two hundred shops send their sales once a night. Now the buyers want to see the 
 
 - **Skill:** `architecture-design`
 - **Specialists:** `arch-data`, `arch-event`, `arch-integration`
+- **Catalog:** controls `architecture`, `performance`; patterns `messaging`
 - **In ArchTeller:** [`55-nightly-data`](https://github.com/bassemZohdy/archteller/tree/main/examples/55-nightly-data) plays the nightly load, [`02-batch-to-streaming`](https://github.com/bassemZohdy/archteller/tree/main/examples/02-batch-to-streaming) the way to a live stream
 
 ## Ask

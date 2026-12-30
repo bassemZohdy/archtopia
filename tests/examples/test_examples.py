@@ -11,15 +11,38 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 HEADINGS = ("## Ask", "## A good answer")
+SKILLS = {"architecture-design", "architecture-review", "architecture-readiness"}
+CONTROLS = {"architecture", "compliance", "operational", "performance"} | {  # the groups of the catalog
+    f"security/{group}" for group in (
+        "application-assurance", "availability-recovery", "capability-governance", "communications", "data-protection",
+        "execution-safety", "identity-access", "knowledge-memory", "model-safety", "monitoring-response",
+        "platform-protection", "release-assurance")}
+STATES = {"finished", "half built", "barely started"}
 
 
-def specialists(root):
-    suites = json.loads((root / "tests/evals/suites.json").read_text(encoding="utf-8"))["suites"]
-    return {skill for skills in suites.values() for skill in skills if skill.startswith("arch-")}
+def names_to_cover(root):
+    """By kind: everything that at least one example has to name."""
+    data = json.loads((root / "tests/evals/suites.json").read_text(encoding="utf-8"))
+    specialists = {skill for skills in data["suites"].values() for skill in skills if skill.startswith("arch-")}
+    return {"skill": SKILLS, "specialist": specialists, "group of controls": CONTROLS,
+            "group of patterns": set(data["patterns"]), "stack": set(data["stacks"]), "state": STATES}
+
+
+def read_names(text):
+    """By kind: what the lines below the title of an example name."""
+    lines = dict(re.findall(r"^- \*\*(\w+):\*\* (.+)$", text, re.M))
+    catalog = dict(re.findall(r"(controls|patterns) ([^;]+)", lines.get("Catalog", "")))
+    code = lines.get("Code", "")
+    texts = {"skill": lines.get("Skill", lines.get("Skills", "")), "specialist": lines.get("Specialists", ""),
+             "group of controls": catalog.get("controls", ""), "group of patterns": catalog.get("patterns", ""),
+             "stack": code}
+    names = {kind: set(re.findall(r"`([^`]+)`", part)) for kind, part in texts.items()}
+    return {**names, "state": {code.split(", ")[-1]} if code else set()}
 
 
 def find_problems(root):
-    examples, known, covered = root / "examples", specialists(root), set()
+    examples, known = root / "examples", names_to_cover(root)
+    covered = {kind: set() for kind in known}
     index = (examples / "README.md").read_text(encoding="utf-8")
     pages = [examples / "README.md"]
     for folder in sorted(path for path in examples.iterdir() if path.is_dir()):
@@ -34,10 +57,9 @@ def find_problems(root):
         for heading in HEADINGS:
             if not re.search(rf"^{heading}\b", text, re.M):
                 yield f"{folder.name}: the part {heading!r} is missing"
-        named = re.search(r"^- \*\*Specialists:\*\* (.+)$", text, re.M)
-        names = set(re.findall(r"`(arch-[a-z]+)`", named[1])) if named else set()
-        yield from (f"{folder.name}: {name} is no specialist" for name in sorted(names - known))
-        covered |= names
+        for kind, names in read_names(text).items():
+            yield from (f"{folder.name}: {name} is no {kind}" for name in sorted(names - known[kind]))
+            covered[kind] |= names
         for file in files:
             content = file.read_bytes()
             if b"\r" in content or not content.endswith(b"\n"):
@@ -53,10 +75,11 @@ def find_problems(root):
                         raise ValueError("rows of different length")
             except ValueError as error:
                 yield f"{folder.name}: {file.name} cannot be read: {error}"
-        for name, wanted in re.findall(r"`input/(\S+)` is a copy .*SHA-256 `([0-9a-f]{64})`", text):
+        for name, wanted in re.findall(r"`input/(\S+)` is a copy\b.*SHA-256 `([0-9a-f]{64})`", text):
             if hashlib.sha256((folder / "input" / name).read_bytes()).hexdigest() != wanted:
                 yield f"{folder.name}: {name} differs from its source"
-    yield from (f"{name} is in no example" for name in sorted(known - covered))
+    for kind in known:
+        yield from (f"The {kind} {name} is in no example" for name in sorted(known[kind] - covered[kind]))
     for page in pages:
         for link in re.findall(r"\]\((?!https?:)([^)#]+)", page.read_text(encoding="utf-8")):
             if not (page.parent / link).exists():
@@ -105,7 +128,20 @@ class Faults(unittest.TestCase):
 
     def test_unknown_and_uncovered_specialist(self):
         self.change("two-regions/README.md", b"`arch-cost`", b"`arch-money`")
-        self.expect("two-regions: arch-money is no specialist", "arch-cost is in no example")
+        self.expect("two-regions: arch-money is no specialist", "The specialist arch-cost is in no example")
+
+    def test_uncovered_groups_stack_and_state(self):
+        self.change("knowledge-assistant/README.md", b"controls `security/knowledge-memory`, ", b"controls ")
+        self.change("price-service/README.md", b"`data`, `structure`, ", b"`data`, ")
+        self.change("price-service/README.md", b"- **Code:** `java`, finished\n", b"")
+        self.expect("The group of controls security/knowledge-memory is in no example",
+                    "The group of patterns structure is in no example", "The stack java is in no example",
+                    "The state finished is in no example")
+
+    def test_uncovered_skill(self):
+        for name in ("clinic-booking", "garage-change"):
+            self.change(f"{name}/README.md", b"`architecture-readiness`", b"`architecture-review`")
+        self.expect("The skill architecture-readiness is in no example")
 
     def test_line_ends(self):
         self.change("online-shop/input/brief.md", b"\n", b"\r\n")

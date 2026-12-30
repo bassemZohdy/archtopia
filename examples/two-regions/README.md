@@ -4,6 +4,7 @@ The shop runs in the north and has a copy in the south. On paper it survives the
 
 - **Skill:** `architecture-review`
 - **Specialists:** `arch-cloud`, `arch-resilience`, `arch-observability`, `arch-perf`, `arch-cost`
+- **Catalog:** controls `operational`, `performance`, `security/availability-recovery`; patterns `resilience`
 - **In ArchTeller:** [`54-lost-region`](https://github.com/bassemZohdy/archteller/tree/main/examples/54-lost-region) plays a normal day, the lost region and the way back
 
 ## Ask

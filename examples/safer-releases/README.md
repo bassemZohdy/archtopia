@@ -4,6 +4,7 @@ One release in four breaks something. The team wants to try each release on a fe
 
 - **Skill:** `architecture-review`
 - **Specialists:** `arch-devops`, `arch-test`, `arch-fitness`, `arch-features`, `arch-metrics`
+- **Catalog:** controls `operational`, `security/release-assurance`
 - **In ArchTeller:** [`08-release-pipeline`](https://github.com/bassemZohdy/archteller/tree/main/examples/08-release-pipeline) plays how a canary stage is added
 
 ## Ask

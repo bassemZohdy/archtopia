@@ -1,0 +1,11 @@
+{
+  "name": "ask-the-handbook",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.ts"
+  },
+  "engines": {
+    "node": ">=22.18"
+  }
+}

@@ -4,6 +4,7 @@ Patients book their visits online. The design exists as a CALM file, and the cli
 
 - **Skills:** `architecture-review`, `architecture-readiness`
 - **Specialists:** `arch-security`, `arch-compliance`, `arch-governance`, `arch-frontend`, `arch-accessibility`, `arch-usability`
+- **Catalog:** controls `compliance`, `security/data-protection`, `security/communications`
 - **In ArchTeller:** [`51-calm-clinic`](https://github.com/bassemZohdy/archteller/tree/main/examples/51-calm-clinic) plays the same CALM file, [`49-arabic-clinic`](https://github.com/bassemZohdy/archteller/tree/main/examples/49-arabic-clinic) shows such a clinic in Arabic
 
 `input/clinic.architecture.json` is a copy from ArchTeller at commit [`b685785`](https://github.com/bassemZohdy/archteller/blob/b685785053dac9930b242db8c50b8f6f28e9bfd5/examples/51-calm-clinic/clinic.architecture.json), SHA-256 `4ca28a00b05b289014ee55bbb2d76ab8868f5f37a77319626c4785c1e11d7823`. Do not change it here. The other input files were written for this example.

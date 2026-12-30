@@ -1,0 +1,13 @@
+{
+  "$schema": "https://calm.finos.org/release/1.4/meta/flow.json",
+  "unique-id": "enter-the-garage",
+  "name": "Enter the garage",
+  "description": "From the barrier to a free place.",
+  "transitions": [
+    { "relationship-unique-id": "driver-gate", "sequence-number": 1, "description": "The driver stops at the entry" },
+    { "relationship-unique-id": "gate-spaces", "sequence-number": 2, "description": "The gate asks for a free place" },
+    { "relationship-unique-id": "gate-spaces", "sequence-number": 3, "description": "12 places are free", "direction": "destination-to-source" },
+    { "relationship-unique-id": "gate-visits", "sequence-number": 4, "description": "The gate writes the arrival, 9:10" },
+    { "relationship-unique-id": "driver-gate", "sequence-number": 5, "description": "The gate opens", "direction": "destination-to-source" }
+  ]
+}

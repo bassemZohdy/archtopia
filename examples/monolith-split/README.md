@@ -4,6 +4,7 @@ A shop application has grown for nine years. Two teams wait for each other, and 
 
 - **Skill:** `architecture-design`
 - **Specialists:** `arch-microservices`, `arch-migration`, `arch-refactoring`, `arch-patterns`, `arch-principles`, `arch-antipatterns`
+- **Catalog:** controls `architecture`, `operational`; patterns `integration`
 - **In ArchTeller:** [`01-monolith-to-services`](https://github.com/bassemZohdy/archteller/tree/main/examples/01-monolith-to-services) plays such a split, one service per step
 
 ## Ask

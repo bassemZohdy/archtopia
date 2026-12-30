@@ -4,6 +4,7 @@ A support agent answers questions about orders and can change them. Soon it will
 
 - **Skill:** `architecture-review`
 - **Specialists:** `arch-ai`, `arch-security`
+- **Catalog:** controls `security/identity-access`, `security/capability-governance`, `security/model-safety`, `security/execution-safety`; patterns `ai`
 - **In ArchTeller:** [`43-agent-token-hops`](https://github.com/bassemZohdy/archteller/tree/main/examples/43-agent-token-hops) plays the better way: the token is swapped at each hop, and the log names both
 
 ## Ask
