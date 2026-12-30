@@ -1,0 +1,5 @@
+what,normal day,saturday evening
+orders per minute,4,20
+web servers in the north busy (%),25,70
+database in the north busy (%),20,45
+copy in the south behind (seconds),3,90

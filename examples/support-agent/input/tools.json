@@ -1,0 +1,22 @@
+{
+  "tools": [
+    {
+      "name": "find_orders",
+      "description": "Finds orders of the customer by date or article.",
+      "input": { "from": "date", "to": "date", "article": "string" },
+      "runs_as": "token of the customer"
+    },
+    {
+      "name": "order_state",
+      "description": "Says where an order is.",
+      "input": { "order": "string" },
+      "runs_as": "token of the customer"
+    },
+    {
+      "name": "change_address",
+      "description": "Changes the address that an order is sent to.",
+      "input": { "order": "string", "address": "string" },
+      "runs_as": "svc-support"
+    }
+  ]
+}

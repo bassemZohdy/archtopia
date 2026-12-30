@@ -1,0 +1,10 @@
+{
+  "type": "sale",
+  "shop": "S-117",
+  "receipt": 482,
+  "sold_at": "2026-11-28T17:42:10",
+  "lines": [
+    { "article": "A-2093", "pieces": 2, "price": 7.5 },
+    { "article": "A-0110", "pieces": 1, "price": 24.0 }
+  ]
+}

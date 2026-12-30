@@ -1,0 +1,22 @@
+stages: [build, staging, production]
+
+build:
+  stage: build
+  script:
+    - npm ci
+    - npm run test:unit
+    - npm run check:layers || true
+    - docker build -t registry.example/shop:$COMMIT .
+    - docker push registry.example/shop:$COMMIT
+
+staging:
+  stage: staging
+  script:
+    - deploy staging registry.example/shop:$COMMIT
+    - npm run test:web -- --target staging
+
+production:
+  stage: production
+  when: manual
+  script:
+    - deploy production registry.example/shop:$COMMIT
