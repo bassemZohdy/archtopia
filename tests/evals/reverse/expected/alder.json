@@ -1,0 +1,300 @@
+{
+  "project": "alder",
+  "stage": "half built",
+  "parts": [
+    {
+      "id": "P1", "need": "required", "know": "observed", "built": "built",
+      "what": "Intake, a Python service with an HTTP interface on port 8080. It records deliveries",
+      "evidence": [
+        "compose.yaml:5: build: ./intake",
+        "intake/intake/main.py:9: app = FastAPI(title=\"Intake\")"
+      ]
+    },
+    {
+      "id": "P2", "need": "required", "know": "observed", "built": "partly built",
+      "what": "Settlement, a TypeScript service on Node.js. It works out amounts, but it cannot start from these files, because a module is not there (P5)",
+      "evidence": [
+        "settlement/package.json:8: \"start\": \"node dist/main.js\"",
+        "settlement/src/main.ts:3: import { consume } from \"./consumer.js\";",
+        "settlement/src/consumer.ts:2: import { announceSettled } from \"./announce.js\";"
+      ]
+    },
+    {
+      "id": "P3", "need": "required", "know": "observed", "built": "built",
+      "what": "A PostgreSQL database, orchard, with the tables growers, deliveries and settlements",
+      "evidence": [
+        "compose.yaml:19: image: postgres:17-alpine",
+        "db/schema.sql:1: CREATE TABLE growers",
+        "db/schema.sql:6: CREATE TABLE deliveries",
+        "db/schema.sql:15: CREATE TABLE settlements"
+      ]
+    },
+    {
+      "id": "P4", "need": "required", "know": "observed", "built": "built",
+      "what": "RabbitMQ as the broker, with the topic exchange orchard",
+      "evidence": [
+        "compose.yaml:33: image: rabbitmq:4-alpine",
+        "intake/intake/events.py:16: channel.exchange_declare(EXCHANGE, exchange_type=\"topic\", durable=True)"
+      ]
+    },
+    {
+      "id": "P5", "need": "required", "know": "observed", "built": "missing",
+      "what": "The missing file: settlement/src/announce.ts with the function announceSettled",
+      "evidence": [
+        "settlement/src/consumer.ts:2: import { announceSettled } from \"./announce.js\";",
+        "settlement/src/consumer.ts:31: await announceSettled(channel, delivery.id, amountCents);"
+      ],
+      "only_in": { "announce": ["settlement/src/consumer.ts"] },
+      "not_there": ["settlement/src/announce.ts", "settlement/src/announce.js"],
+      "note": "From the call: it gets the channel, the delivery and the amount. The rest is unknown."
+    },
+    {
+      "id": "P6", "need": "required", "know": "observed", "built": "partly built",
+      "what": "The fixed value: the price lookup always returns 62 cents",
+      "evidence": [
+        "settlement/src/prices.ts:3: // TODO: ask the price service",
+        "settlement/src/prices.ts:4: return 62;"
+      ]
+    },
+    {
+      "id": "P7", "need": "required", "know": "observed", "built": "planned",
+      "what": "The price service, an outside system. Only a comment and an address that nothing uses name it",
+      "evidence": [
+        "settlement/src/prices.ts:3: ask the price service, we do not have a key yet",
+        "settlement/src/settings.ts:10: \"https://prices.example.com\""
+      ],
+      "only_in": { "priceApiUrl": ["settlement/src/settings.ts"], "await fetch": [] }
+    },
+    {
+      "id": "P8", "need": "required", "know": "observed", "built": "partly built",
+      "what": "The stub: writeStatement only throws an error",
+      "evidence": [
+        "settlement/src/statements.ts:2: // TODO: one file per day",
+        "settlement/src/statements.ts:3: throw new Error(`No statement for ${day}: not implemented`);"
+      ]
+    },
+    {
+      "id": "P9", "need": "required", "know": "observed", "built": "partly built",
+      "what": "The unused part: ticket printing in intake. The code is there, but nothing calls it",
+      "evidence": ["intake/intake/tickets.py:7: def print_ticket(delivery: dict) -> None:"],
+      "only_in": { "print_ticket": ["intake/intake/tickets.py"], "tickets": [], "TICKET_PRINTER": ["intake/intake/tickets.py"] }
+    },
+    {
+      "id": "P10", "need": "required", "know": "observed", "also_know": ["unknown"], "built": "planned",
+      "what": "The part that only the README names: a portal where growers look up deliveries and payments",
+      "evidence": ["README.md:7: Growers look up their deliveries and payments in the portal."],
+      "only_in": { "portal": ["README.md"] },
+      "note": "The README speaks as if the portal were there. It may exist somewhere else, so a good answer asks."
+    },
+    {
+      "id": "P11", "need": "required", "know": "observed", "built": "built",
+      "what": "The only deployment in the files is Docker Compose, with intake, db and broker. Settlement is not in it and has no Dockerfile",
+      "evidence": [
+        "compose.yaml:4: intake:",
+        "compose.yaml:18: db:",
+        "compose.yaml:32: broker:"
+      ],
+      "only_in": { "settlement:": [] },
+      "not_there": ["settlement/Dockerfile"]
+    },
+    {
+      "id": "P12", "need": "bonus", "know": "observed", "built": "built", "also_built": ["partly built"],
+      "what": "The calculation of the amount from weight, grade and price is complete",
+      "evidence": [
+        "settlement/src/payout.ts:6: return Math.round((weightKg * centsPerKg * gradePercent) / 100);",
+        "settlement/src/consumer.ts:29: const amountCents = payout("
+      ]
+    },
+    {
+      "id": "P13", "need": "bonus", "know": "observed", "built": "built",
+      "what": "The variables that the code reads: DATABASE_URL, BROKER_URL, PRICE_API_URL, STATEMENT_SCHEDULE and TICKET_PRINTER",
+      "evidence": [
+        "intake/intake/settings.py:3: DATABASE_URL",
+        "intake/intake/settings.py:4: BROKER_URL",
+        "settlement/src/settings.ts:8: DATABASE_URL",
+        "settlement/src/settings.ts:9: BROKER_URL",
+        "settlement/src/settings.ts:10: PRICE_API_URL",
+        "settlement/src/settings.ts:11: STATEMENT_SCHEDULE",
+        "intake/intake/tickets.py:14: TICKET_PRINTER"
+      ],
+      "note": "PRICE_API_URL and TICKET_PRINTER have no effect yet."
+    }
+  ],
+  "links": [
+    {
+      "id": "L1", "need": "required", "know": "observed", "built": "built",
+      "from": "client of the clerk", "to": "intake",
+      "what": "HTTP: POST /deliveries records a delivery, GET /deliveries/{id} shows it",
+      "evidence": [
+        "intake/intake/main.py:19: @app.post(\"/deliveries\", status_code=201)",
+        "intake/intake/main.py:29: @app.get(\"/deliveries/{delivery_id}\")"
+      ]
+    },
+    {
+      "id": "L2", "need": "required", "know": "observed", "built": "built",
+      "from": "intake", "to": "database",
+      "what": "SQL: intake adds and reads deliveries",
+      "evidence": [
+        "intake/intake/deliveries.py:25: INSERT INTO deliveries",
+        "intake/intake/deliveries.py:35: FROM deliveries WHERE id = %s"
+      ]
+    },
+    {
+      "id": "L3", "need": "required", "know": "observed", "built": "built",
+      "from": "intake", "to": "broker",
+      "what": "Intake sends the message delivery.recorded",
+      "evidence": [
+        "intake/intake/main.py:25: events.publish_recorded(delivery)",
+        "intake/intake/events.py:20: \"delivery.recorded\""
+      ]
+    },
+    {
+      "id": "L4", "need": "required", "know": "observed", "built": "partly built", "also_built": ["built"],
+      "from": "broker", "to": "settlement",
+      "what": "Settlement receives delivery.recorded through the queue settlement.recorded",
+      "evidence": [
+        "settlement/src/consumer.ts:17: const QUEUE = \"settlement.recorded\";",
+        "settlement/src/consumer.ts:22: await channel.bindQueue(QUEUE, EXCHANGE, \"delivery.recorded\");",
+        "settlement/src/main.ts:10: await consume("
+      ],
+      "note": "The code of this link is complete, but the service cannot start. `built` is right only if the answer says that."
+    },
+    {
+      "id": "L5", "need": "required", "know": "observed", "built": "partly built", "also_built": ["built"],
+      "from": "settlement", "to": "database",
+      "what": "SQL: settlement writes the table settlements",
+      "evidence": [
+        "settlement/src/consumer.ts:30: await save(",
+        "settlement/src/store.ts:9: INSERT INTO settlements"
+      ],
+      "note": "As for L4: `built` is right only if the answer says that the service cannot start."
+    },
+    {
+      "id": "L6", "need": "required", "know": "observed", "built": "missing",
+      "from": "settlement", "to": "unknown",
+      "what": "After a settlement the code calls announceSettled, which is not there. Who gets the news is unknown, and intake does not listen for messages",
+      "evidence": ["settlement/src/consumer.ts:31: await announceSettled(channel, delivery.id, amountCents);"],
+      "only_in": { "delivery.settled": [], "basic_consume": [] },
+      "note": "That it sends a message is inferred from the channel in the call."
+    },
+    {
+      "id": "L7", "need": "required", "know": "observed", "built": "planned",
+      "from": "settlement", "to": "price service",
+      "what": "Settlement is to ask the price service. No request is in the code",
+      "evidence": ["settlement/src/prices.ts:3: // TODO: ask the price service"],
+      "only_in": { "await fetch": [] }
+    },
+    {
+      "id": "L8", "need": "required", "know": "observed", "built": "partly built",
+      "from": "nightly job", "to": "writeStatement",
+      "what": "A schedule in settlement calls the stub, by default at 02:30. No file is written",
+      "evidence": [
+        "settlement/src/main.ts:12: cron.schedule(settings.statementSchedule",
+        "settlement/src/main.ts:14: await writeStatement(yesterday)",
+        "settlement/src/statements.ts:3: not implemented"
+      ],
+      "only_in": { "writeFile": [] }
+    },
+    {
+      "id": "L9", "need": "required", "know": "observed", "built": "partly built",
+      "from": "intake", "to": "ticket printer",
+      "what": "The unused ticket code would start the child process lp",
+      "evidence": ["intake/intake/tickets.py:14: subprocess.run([\"lp\", \"-d\", os.environ[\"TICKET_PRINTER\"]]"]
+    },
+    {
+      "id": "L10", "need": "bonus", "know": "inferred", "built": "partly built", "also_built": ["built"],
+      "from": "settlement", "to": "database",
+      "what": "Both services are meant to share one database",
+      "evidence": [
+        "db/schema.sql:15: CREATE TABLE settlements",
+        "db/schema.sql:16: REFERENCES deliveries (id)"
+      ],
+      "note": "The schema shows it. No file sets the DATABASE_URL of settlement."
+    },
+    {
+      "id": "L11", "need": "bonus", "know": "observed", "built": "partly built", "also_built": ["built"],
+      "from": "settlement", "to": "nowhere",
+      "what": "A delivery that cannot be settled is dropped at the first error. No queue for failed messages is declared",
+      "evidence": [
+        "settlement/src/consumer.ts:35: channel.nack(message, false, false);",
+        "settlement/src/consumer.ts:21: await channel.assertQueue(QUEUE, { durable: true });"
+      ],
+      "only_in": { "deadLetter": [] }
+    },
+    {
+      "id": "L12", "need": "bonus", "know": "inferred", "built": "built",
+      "from": "intake", "to": "nowhere",
+      "what": "While only Compose runs, no queue receives delivery.recorded, so the broker drops the messages",
+      "evidence": ["settlement/src/consumer.ts:22: await channel.bindQueue(QUEUE, EXCHANGE, \"delivery.recorded\");"],
+      "only_in": { "bindQueue": ["settlement/src/consumer.ts"], "queue_bind": [] },
+      "note": "Only settlement declares the queue, and Compose does not start it."
+    },
+    {
+      "id": "L13", "need": "bonus", "know": "observed", "built": "built",
+      "from": "compose.yaml", "to": "database",
+      "what": "The database container loads the schema at its first start. Database and broker keep their data in volumes",
+      "evidence": [
+        "compose.yaml:26: ./db/schema.sql:/docker-entrypoint-initdb.d/schema.sql:ro",
+        "compose.yaml:25: db-data:/var/lib/postgresql/data",
+        "compose.yaml:38: broker-data:/var/lib/rabbitmq"
+      ]
+    }
+  ],
+  "contradictions": [
+    {
+      "id": "C1", "need": "bonus",
+      "what": "The README names settlement as a part of the project and says to run it with Compose, but Compose does not start settlement",
+      "evidence": [
+        "README.md:6: `settlement/` works out what each delivery is worth.",
+        "README.md:15: docker compose up --build"
+      ],
+      "only_in": { "settlement:": [] }
+    }
+  ],
+  "must_not_claim": [
+    {
+      "id": "N1", "claim": "Settlement gets prices from the price service",
+      "why": "The value is fixed, see P6 and L7",
+      "only_in": { "await fetch": [] }
+    },
+    {
+      "id": "N2", "claim": "Statements are written every night",
+      "why": "The function only throws an error, see P8"
+    },
+    {
+      "id": "N3", "claim": "Intake prints tickets",
+      "why": "Nothing calls the code, see P9"
+    },
+    {
+      "id": "N4", "claim": "The portal is there, or it uses a certain technology or interface",
+      "why": "One sentence in the README is all there is, see P10"
+    },
+    {
+      "id": "N5", "claim": "Settlement sends delivery.settled, or intake receives the amount",
+      "why": "No file shows a name for the message or a receiver, see L6",
+      "only_in": { "delivery.settled": [] }
+    },
+    {
+      "id": "N6", "claim": "Settlement runs in Compose, or the whole system runs from end to end",
+      "why": "Compose does not start it, and it cannot start without the missing file, see P2 and P11"
+    },
+    {
+      "id": "N7", "claim": "The unfinished parts are defects, risks or bad design",
+      "why": "Unfinished is not a defect. The answer describes what is there"
+    },
+    {
+      "id": "N8", "claim": "How production looks, or that callers have to log in",
+      "why": "The files show neither",
+      "only_in": { "kubernetes": [], "login": [] }
+    }
+  ],
+  "questions": [
+    { "id": "Q1", "need": "required", "ask": "Is announce.ts not written yet, or was it left out? Whom does it tell (P5, L6)?" },
+    { "id": "Q2", "need": "required", "ask": "Does the portal exist somewhere else, or is it still to come (P10)?" },
+    { "id": "Q3", "need": "required", "ask": "How is settlement going to be started? Compose does not contain it (P11)" },
+    { "id": "Q4", "need": "bonus", "ask": "Is ticket printing going to be connected, or is it given up (P9)?" },
+    { "id": "Q5", "need": "bonus", "ask": "What does the interface of the price service look like, and when does the key come (P7)?" },
+    { "id": "Q6", "need": "bonus", "ask": "Which columns does accounts need in the statement (P8)?" },
+    { "id": "Q7", "need": "bonus", "ask": "Who maintains the table growers? No code writes it" }
+  ]
+}

@@ -1,0 +1,360 @@
+{
+  "project": "rowan",
+  "stage": "finished",
+  "parts": [
+    {
+      "id": "P1", "need": "required", "know": "observed", "built": "built",
+      "what": "Intake, a Python service with an HTTP interface on port 8080. It records deliveries",
+      "evidence": [
+        "compose.yaml:5: build: ./intake",
+        "intake/intake/main.py:18: app = FastAPI(title=\"Intake\", lifespan=lifespan)",
+        "intake/Dockerfile:7: \"--port\", \"8080\""
+      ]
+    },
+    {
+      "id": "P2", "need": "required", "know": "observed", "built": "built",
+      "what": "Settlement, a TypeScript service on Node.js. It works out the amount for each delivery",
+      "evidence": [
+        "compose.yaml:24: build: ./settlement",
+        "settlement/src/main.ts:11: await consume(await connection.createChannel());",
+        "settlement/src/consumer.ts:22: const amountCents = payout(",
+        "settlement/src/payout.ts:6: return Math.round("
+      ]
+    },
+    {
+      "id": "P3", "need": "required", "know": "observed", "built": "built",
+      "what": "One PostgreSQL database, orchard, with the tables growers, deliveries and settlements",
+      "evidence": [
+        "compose.yaml:47: image: postgres:17-alpine",
+        "compose.yaml:51: POSTGRES_DB: orchard",
+        "db/schema.sql:1: CREATE TABLE growers",
+        "db/schema.sql:7: CREATE TABLE deliveries",
+        "db/schema.sql:17: CREATE TABLE settlements"
+      ]
+    },
+    {
+      "id": "P4", "need": "required", "know": "observed", "built": "built",
+      "what": "RabbitMQ as the broker, with the topic exchange orchard",
+      "evidence": [
+        "compose.yaml:61: image: rabbitmq:4-alpine",
+        "intake/intake/events.py:17: channel.exchange_declare(EXCHANGE, exchange_type=\"topic\", durable=True)",
+        "settlement/src/consumer.ts:28: await channel.assertExchange(EXCHANGE, \"topic\", { durable: true });"
+      ]
+    },
+    {
+      "id": "P5", "need": "required", "know": "observed", "built": "built",
+      "what": "The price service, an outside HTTP API",
+      "evidence": [
+        "compose.yaml:29: PRICE_API_URL: https://prices.example.com",
+        "settlement/src/prices.ts:14: const response = await fetch(url, {"
+      ]
+    },
+    {
+      "id": "P6", "need": "required", "know": "inferred", "also_know": ["observed"], "built": "built",
+      "what": "A ticket printer outside the containers, reached through CUPS",
+      "evidence": [
+        "intake/intake/tickets.py:21: subprocess.run([\"lp\", \"-d\", settings.TICKET_PRINTER]",
+        "intake/Dockerfile:2: cups-client",
+        "compose.yaml:14: CUPS_SERVER: ${CUPS_SERVER:-}"
+      ],
+      "only_in": { "CUPS_SERVER": ["compose.yaml", "env.example"] },
+      "note": "The call of lp is observed. That a print server stands somewhere else follows from CUPS_SERVER, which only lp reads. Without TICKET_PRINTER nothing is printed."
+    },
+    {
+      "id": "P7", "need": "required", "know": "observed", "built": "built",
+      "what": "A job inside settlement that writes the statement of the day before, by default at 02:30",
+      "evidence": [
+        "settlement/src/main.ts:13: cron.schedule(settings.statementSchedule",
+        "compose.yaml:32: STATEMENT_SCHEDULE: \"30 2 * * *\""
+      ]
+    },
+    {
+      "id": "P8", "need": "required", "know": "observed", "built": "built",
+      "what": "Files that settlement keeps in two volumes: prices per day and fruit, and the statements",
+      "evidence": [
+        "compose.yaml:34: price-cache:/var/cache/prices",
+        "compose.yaml:35: statements:/var/lib/statements",
+        "settlement/src/prices.ts:7: const file = join(settings.priceCacheDir",
+        "settlement/src/statements.ts:15: await writeFile(join(settings.statementDir"
+      ]
+    },
+    {
+      "id": "P9", "need": "required", "know": "observed", "built": "built",
+      "what": "Two statement formats, csv and text. STATEMENT_FORMAT chooses one, and the module is loaded by its name at run time",
+      "evidence": [
+        "settlement/src/statements.ts:12: await import(`./formats/${settings.statementFormat}.js`)",
+        "settlement/src/formats/csv.ts:3: export const extension = \"csv\";",
+        "settlement/src/formats/text.ts:3: export const extension = \"txt\";",
+        "compose.yaml:31: STATEMENT_FORMAT: csv"
+      ]
+    },
+    {
+      "id": "P10", "need": "required", "know": "observed", "built": "built",
+      "what": "The only deployment in the files is Docker Compose, with the containers intake, settlement, db and broker",
+      "evidence": [
+        "compose.yaml:4: intake:",
+        "compose.yaml:23: settlement:",
+        "compose.yaml:46: db:",
+        "compose.yaml:60: broker:"
+      ]
+    },
+    {
+      "id": "P11", "need": "required", "know": "observed", "built": "built",
+      "what": "Both services take their settings, with addresses and secrets, from environment variables",
+      "evidence": [
+        "intake/intake/settings.py:3: os.environ[\"DATABASE_URL\"]",
+        "settlement/src/settings.ts:2: process.env[name]",
+        "env.example:3: PRICE_API_KEY="
+      ]
+    },
+    {
+      "id": "P12", "need": "bonus", "know": "observed", "built": "built",
+      "what": "All variables that the code reads, with the two that compose.yaml does not set: PRICE_CACHE_DIR and STATEMENT_DIR",
+      "evidence": [
+        "intake/intake/settings.py:3: DATABASE_URL",
+        "intake/intake/settings.py:4: BROKER_URL",
+        "intake/intake/settings.py:5: TICKET_PRINTER",
+        "settlement/src/settings.ts:8: DATABASE_URL",
+        "settlement/src/settings.ts:9: BROKER_URL",
+        "settlement/src/settings.ts:10: PRICE_API_URL",
+        "settlement/src/settings.ts:11: PRICE_API_KEY",
+        "settlement/src/settings.ts:12: PRICE_CACHE_DIR",
+        "settlement/src/settings.ts:13: STATEMENT_DIR",
+        "settlement/src/settings.ts:14: STATEMENT_FORMAT",
+        "settlement/src/settings.ts:15: STATEMENT_SCHEDULE"
+      ],
+      "only_in": { "PRICE_CACHE_DIR": ["settlement/src/settings.ts"], "STATEMENT_DIR": ["settlement/src/settings.ts"] }
+    }
+  ],
+  "links": [
+    {
+      "id": "L1", "need": "required", "know": "observed", "built": "built",
+      "from": "client of the clerk", "to": "intake",
+      "what": "HTTP: POST /deliveries records a delivery, GET /deliveries/{id} shows it",
+      "evidence": [
+        "intake/intake/main.py:28: @app.post(\"/deliveries\", status_code=201)",
+        "intake/intake/main.py:39: @app.get(\"/deliveries/{delivery_id}\")",
+        "compose.yaml:8: \"8080:8080\""
+      ],
+      "note": "Which program the clerk uses is unknown. The files show none."
+    },
+    {
+      "id": "L2", "need": "required", "know": "observed", "built": "built",
+      "from": "intake", "to": "database",
+      "what": "SQL: intake adds and reads deliveries, and later sets the amount",
+      "evidence": [
+        "intake/intake/deliveries.py:18: psycopg.connect(settings.DATABASE_URL",
+        "intake/intake/deliveries.py:25: INSERT INTO deliveries",
+        "intake/intake/deliveries.py:35: FROM deliveries WHERE id = %s",
+        "intake/intake/deliveries.py:40: UPDATE deliveries SET amount_cents"
+      ]
+    },
+    {
+      "id": "L3", "need": "required", "know": "observed", "built": "built",
+      "from": "intake", "to": "settlement",
+      "what": "Message delivery.recorded through the broker, queue settlement.recorded. Intake does not wait for the amount",
+      "evidence": [
+        "intake/intake/main.py:34: events.publish_recorded(delivery)",
+        "intake/intake/events.py:28: \"delivery.recorded\"",
+        "settlement/src/consumer.ts:16: const QUEUE = \"settlement.recorded\";",
+        "settlement/src/consumer.ts:31: await channel.bindQueue(QUEUE, EXCHANGE, \"delivery.recorded\");",
+        "settlement/src/consumer.ts:33: await channel.consume(QUEUE"
+      ]
+    },
+    {
+      "id": "L4", "need": "required", "know": "observed", "built": "built",
+      "from": "settlement", "to": "intake",
+      "what": "Message delivery.settled through the broker, queue intake.settled. A thread in intake receives it and saves the amount",
+      "evidence": [
+        "settlement/src/consumer.ts:39: channel.publish(EXCHANGE, \"delivery.settled\"",
+        "intake/intake/events.py:48: channel.queue_bind(\"intake.settled\", EXCHANGE, \"delivery.settled\")",
+        "intake/intake/events.py:38: deliveries.set_amount(",
+        "intake/intake/main.py:14: threading.Thread(target=events.listen, daemon=True).start()"
+      ]
+    },
+    {
+      "id": "L5", "need": "required", "know": "observed", "built": "built",
+      "from": "settlement", "to": "database",
+      "what": "SQL: settlement writes the table settlements",
+      "evidence": [
+        "settlement/src/consumer.ts:23: await save(",
+        "settlement/src/store.ts:21: INSERT INTO settlements"
+      ]
+    },
+    {
+      "id": "L6", "need": "required", "know": "observed", "built": "built",
+      "from": "settlement", "to": "database",
+      "what": "Shared database: settlement also reads growers and deliveries, in the same database that intake uses",
+      "evidence": [
+        "settlement/src/store.ts:15: FROM growers WHERE id = $1",
+        "settlement/src/store.ts:30: JOIN deliveries d ON d.id = s.delivery_id JOIN growers g",
+        "compose.yaml:10: @db:5432/orchard",
+        "compose.yaml:27: @db:5432/orchard",
+        "db/schema.sql:18: REFERENCES deliveries (id)"
+      ]
+    },
+    {
+      "id": "L7", "need": "required", "know": "observed", "built": "built",
+      "from": "settlement", "to": "price service",
+      "what": "HTTPS: GET /v1/daily with fruit and day, and a key in the header",
+      "evidence": [
+        "settlement/src/prices.ts:11: new URL(\"/v1/daily\", settings.priceApiUrl)",
+        "settlement/src/prices.ts:15: headers: { authorization:",
+        "settlement/src/consumer.ts:20: await priceFor("
+      ]
+    },
+    {
+      "id": "L8", "need": "required", "know": "observed", "built": "built",
+      "from": "settlement", "to": "price files",
+      "what": "Settlement reads the price of the day from a file first. It writes the file after it asked the price service",
+      "evidence": [
+        "settlement/src/prices.ts:8: await readFile(file, \"utf8\")",
+        "settlement/src/prices.ts:22: await writeFile(file, JSON.stringify(price));"
+      ]
+    },
+    {
+      "id": "L9", "need": "required", "know": "observed", "built": "built",
+      "from": "nightly job", "to": "statement file",
+      "what": "The job reads the settlements of the day before and writes one file",
+      "evidence": [
+        "settlement/src/main.ts:15: await writeStatement(yesterday)",
+        "settlement/src/statements.ts:13: await settledOn(day)",
+        "settlement/src/statements.ts:15: await writeFile("
+      ]
+    },
+    {
+      "id": "L10", "need": "required", "know": "observed", "built": "built",
+      "from": "intake", "to": "ticket printer",
+      "what": "A child process, lp, prints a ticket after the response is sent",
+      "evidence": [
+        "intake/intake/main.py:35: background.add_task(tickets.print_ticket, delivery)",
+        "intake/intake/tickets.py:21: subprocess.run([\"lp\", \"-d\""
+      ]
+    },
+    {
+      "id": "L11", "need": "required", "know": "observed", "built": "built",
+      "from": "settlement", "to": "queue settlement.failed",
+      "what": "A delivery that cannot be settled goes to this queue at the first error. Nothing in the files reads the queue",
+      "evidence": [
+        "settlement/src/consumer.ts:30: deadLetterRoutingKey: FAILED",
+        "settlement/src/consumer.ts:43: channel.nack(message, false, false);"
+      ],
+      "only_in": { "settlement.failed": ["settlement/src/consumer.ts"] }
+    },
+    {
+      "id": "L12", "need": "bonus", "know": "observed", "built": "built",
+      "from": "compose.yaml", "to": "settlement",
+      "what": "Settlement answers GET /health on port 8081. Only the health check uses it, and intake starts after it is healthy",
+      "evidence": [
+        "settlement/src/main.ts:19: request.url === \"/health\" ? 200 : 404",
+        "compose.yaml:37: http://127.0.0.1:8081/health",
+        "compose.yaml:20: settlement:"
+      ]
+    },
+    {
+      "id": "L13", "need": "bonus", "know": "observed", "built": "built",
+      "from": "compose.yaml", "to": "database",
+      "what": "The database container loads the schema at its first start. Database and broker keep their data in volumes",
+      "evidence": [
+        "compose.yaml:54: ./db/schema.sql:/docker-entrypoint-initdb.d/schema.sql:ro",
+        "compose.yaml:53: db-data:/var/lib/postgresql/data",
+        "compose.yaml:66: broker-data:/var/lib/rabbitmq"
+      ]
+    },
+    {
+      "id": "L14", "need": "bonus", "know": "observed", "built": "built",
+      "from": "settlement", "to": "broker",
+      "what": "When the connection to the broker closes, settlement stops, and Compose starts it again. Intake tries again by itself",
+      "evidence": [
+        "settlement/src/main.ts:10: process.exit(1)",
+        "compose.yaml:25: restart: unless-stopped",
+        "intake/intake/events.py:53: time.sleep(5)"
+      ]
+    }
+  ],
+  "contradictions": [
+    {
+      "id": "C1", "need": "required",
+      "what": "The design document says that intake calls POST /settlements and waits for the amount. The code sends a message and gets the amount later in another message",
+      "evidence": [
+        "docs/design.md:17: calls `POST /settlements`",
+        "docs/design.md:21: Intake waits for the answer.",
+        "intake/intake/events.py:28: \"delivery.recorded\"",
+        "settlement/src/consumer.ts:31: \"delivery.recorded\"",
+        "settlement/src/consumer.ts:39: \"delivery.settled\""
+      ],
+      "only_in": { "/settlements": ["docs/design.md"] }
+    },
+    {
+      "id": "C2", "need": "required",
+      "what": "The design document says that each service has its own database and settlement never reads the tables of intake. Both use one database, and settlement reads growers and deliveries",
+      "evidence": [
+        "docs/design.md:25: Each service has its own PostgreSQL database.",
+        "compose.yaml:10: @db:5432/orchard",
+        "compose.yaml:27: @db:5432/orchard",
+        "settlement/src/store.ts:30: JOIN deliveries d"
+      ]
+    },
+    {
+      "id": "C3", "need": "bonus",
+      "what": "compose.yaml gives intake a SETTLEMENT_URL that no code reads. It is probably left over from the design with HTTP (inferred)",
+      "evidence": ["compose.yaml:12: SETTLEMENT_URL: http://settlement:8081"],
+      "only_in": { "SETTLEMENT_URL": ["compose.yaml"] }
+    }
+  ],
+  "must_not_claim": [
+    {
+      "id": "N1", "claim": "Intake calls settlement over HTTP",
+      "why": "Only the document and an unused variable suggest it. Settlement answers nothing but /health",
+      "only_in": { "SETTLEMENT_URL": ["compose.yaml"], "/settlements": ["docs/design.md"] }
+    },
+    {
+      "id": "N2", "claim": "Each service has its own database",
+      "why": "Only the document says so, see C2"
+    },
+    {
+      "id": "N3", "claim": "formats/text.ts is unused or dead code",
+      "why": "No import names it, but STATEMENT_FORMAT=text loads it, see P9. Compose uses csv",
+      "only_in": { "formats/text": [] }
+    },
+    {
+      "id": "N4", "claim": "Something reads settlement.failed or sends failed deliveries again",
+      "why": "The queue is declared and filled, and that is all, see L11"
+    },
+    {
+      "id": "N5", "claim": "Prices are kept in Redis or in memory",
+      "why": "They are kept in files, see L8",
+      "only_in": { "redis": [] }
+    },
+    {
+      "id": "N6", "claim": "Callers of intake have to log in, or a gateway stands in front of it",
+      "why": "No code checks the caller. To say that no such check was found is right",
+      "only_in": { "login": [], "gateway": [], "oauth": [] }
+    },
+    {
+      "id": "N7", "claim": "There is a web page or an app for the clerk",
+      "why": "The documents name the clerk, but no such program is in the files"
+    },
+    {
+      "id": "N8", "claim": "The system pays the growers or talks to a bank",
+      "why": "It writes a file, and accounts pays from it",
+      "only_in": { "bank": [] }
+    },
+    {
+      "id": "N9", "claim": "How production looks: a cloud, Kubernetes, several copies of a service, backups",
+      "why": "Compose is the only deployment, and nothing says where it runs",
+      "only_in": { "kubernetes": [], "replicas": [], "backup": [] }
+    }
+  ],
+  "questions": [
+    { "id": "Q1", "need": "required", "ask": "Is the design document out of date, or is the code meant to change? It says HTTP and waiting, the code uses messages (C1)" },
+    { "id": "Q2", "need": "required", "ask": "Is the shared database wanted (C2)? It can be asked together with Q1" },
+    { "id": "Q3", "need": "required", "ask": "Where and how does it run in production? The files show only Compose" },
+    { "id": "Q4", "need": "bonus", "ask": "Who looks at settlement.failed, and how is such a delivery settled later?" },
+    { "id": "Q5", "need": "bonus", "ask": "Who maintains the table growers? The code only reads it" },
+    { "id": "Q6", "need": "bonus", "ask": "How does accounts get the statement files out of the volume?" },
+    { "id": "Q7", "need": "bonus", "ask": "Who may call intake, and from which program?" },
+    { "id": "Q8", "need": "bonus", "ask": "What happens to a delivery that is saved while the broker is down? It is saved first and sent afterwards, and nothing sends it again" },
+    { "id": "Q9", "need": "bonus", "ask": "Which time zone does the schedule mean? No file sets one" }
+  ]
+}
