@@ -349,17 +349,15 @@ class CheckFaults(WithRepository):
                 code, output = self.plan("check")
                 self.assertEqual(code, 0, output)
 
-    def test_context(self):
-        good = 'schema_version: "1.1"\nname: second\ncontext:\n  add_dirs: [files]\n'
-        path = "choice/second/case.yaml"
-        self.fault("has to name folders that lie in the folder", path, good)
+    def test_files(self):
+        self.fault("The runner writes this file", "choice/second/case.yaml", "name: second\n")
+        (self.root / "tests/evals/choice/second/case.yaml").unlink()
+        (self.root / "tests/evals/choice/second/files/empty").mkdir(parents=True)
+        code, output = self.plan("check")
+        self.assertEqual(code, 1)
+        self.assertIn("choice/second/files: It holds no file", output)
         self.write("tests/evals/choice/second/files/a.md", "text\n")
         self.assertEqual(self.plan("check")[0], 0)
-        for text in (good + "runs: 9\n", good.replace("second", "other"), good + "  scaffold_script: run.sh\n",
-                     good.replace("context:\n  add_dirs: [files]\n", "")):
-            with self.subTest(text):
-                self.fault("It may hold only", path, text)
-        self.fault("has to name folders", path, good.replace("files", "../files"))
 
     def test_case_yaml_alone_is_not_a_case(self):
         (self.root / "tests/evals/choice/second/prompt.md").unlink()
@@ -563,6 +561,18 @@ class Running(WithRepository):
         self.assertIn("skills/architecture-design/specialists/arch-security/instructions.md", start["files"])
         self.assertEqual(Path(start["scratch"]).parent, Path(start["folder"]))
         self.assertNotIn(self.root, Path(start["folder"]).parents)
+
+    def test_files_lie_in_the_working_folder(self):
+        self.write("tests/evals/choice/second/files/app.py", "print(1)\n")
+        self.write("tests/evals/choice/second/files/it's here/.hidden", "x\n")
+        self.before = self.files()
+        code, output = self.run_tool("--allow", "2", "--suite", "choice")
+        self.assertEqual(code, 0, output)
+        start, = self.stand_in.starts()
+        self.assertIn("--scaffold", start["arguments"])
+        self.assertEqual(list(start["scaffolds"]), ["second"])
+        if os.name != "nt":  # the stand-in ran the script as the tool does
+            self.assertEqual(start["scaffolds"]["second"], ["app.py", "it's here/.hidden"])
 
     def test_options(self):
         code, output = self.run_tool("--case", "first", "--allow", "8", "--with-without", "--repeat", "2", "--model",

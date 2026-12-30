@@ -1,4 +1,0 @@
-schema_version: "1.1"
-name: new-finished-code
-context:
-  add_dirs: [files]

@@ -6,6 +6,7 @@ the transcript are not documented there, so they are an assumption that only a r
 
 import json
 import os
+import subprocess
 import sys
 import time
 from pathlib import Path
@@ -17,11 +18,23 @@ value = {name: arguments[arguments.index(name) + 1] for name in ("--runs", "--ab
 output, scratch = Path(value["--output-dir"]), Path(os.environ["TMPDIR"])
 prompts = sorted((plugin / "evals").rglob("prompt.md"))
 
+# What each script puts into an empty working folder. Windows has no Bash for certain, so there it only counts as found.
+scaffolds = {}
+for script in sorted((plugin / "evals").rglob("fixture.sh")):
+    assert "scaffold_script: fixture.sh" in (script.parent / "case.yaml").read_text(encoding="utf-8")
+    work = scratch / f"{output.name}-{script.parent.name}-work"
+    work.mkdir()
+    if os.name != "nt":
+        subprocess.run(["/bin/bash", str(script)], cwd=work, env={"PATH": "/usr/bin:/bin"}, check=True)
+    scaffolds[script.parent.name] = sorted(file.relative_to(work).as_posix() for file in work.rglob("*")
+                                           if file.is_file())
+
 with open(os.environ["STAND_IN_RECORD"], "a", encoding="utf-8") as record:
     record.write(json.dumps({
         "arguments": arguments,
         "folder": os.getcwd(),
         "scratch": str(scratch),
+        "scaffolds": scaffolds,
         "files": sorted(path.relative_to(plugin).as_posix() for path in plugin.rglob("*") if path.is_file()),
     }) + "\n")
 

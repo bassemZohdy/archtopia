@@ -44,7 +44,7 @@ They come from [arch-skills](https://github.com/bassemZohdy/arch-skills/tree/2a6
 What differs from the old runs:
 
 - **Wording.** Six of the seven review requests are known only by their short names in the report. These cases are written from those names: `old-what-could-go-wrong`, `old-good-plan`, `old-before-sign-off`, `old-payment-provider-down`, `old-service-built-sensibly` and `old-customer-data`. All other old requests are copied word for word from the two test files.
-- **Files.** The old example files were not kept. The ones here are new and similar, and they lie in an extra folder that the model may read, not in the working folder.
+- **Files.** The old example files were not kept. The ones here are new and similar, and they lie in the working folder of the model.
 - **Counting.** The old runs stopped at the first skill, and only that one counted. Here a second skill of ours is a failure too.
 - **Program.** Another version, and a limit of turns.
 

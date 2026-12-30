@@ -16,8 +16,7 @@ A run needs `--allow` with a number of runs, and Bassem decides that number. Res
 <suite>/<case>/
 ├── prompt.md          the request, with its limits and tags
 ├── graders/<name>.md  one check per file, at least one
-├── case.yaml          only to give the model files to read
-└── files/             those files
+└── files/             only if the model needs files: they lie in its working folder
 ```
 
 - The name of a case is its folder. It is unique over all suites.
@@ -25,7 +24,7 @@ A run needs `--allow` with a number of runs, and Bassem decides that number. Res
 - Tag a case with the specialists of its suite that it covers. The check reports what has no case yet.
 - Use the tools `Skill`, `Read`, `Glob`, `Grep` and the like. The runner gives no grant for others, such as `Write` or `Bash`.
 - Prefer the graders `regex`, `tool_used`, `tool_order` and `file_exists`. `llm` and `baseline` ask a judge model three times per run.
-- `case.yaml` holds four lines, as in [`choice/old-ten-times-users`](choice/old-ten-times-users/case.yaml).
+- Write no `case.yaml`. The runner makes one, with a script that copies `files/` into the empty working folder. Windows needs Git Bash for that.
 - Put single quotes around patterns. The reader accepts only simple `key: value` lines.
 - Commit the request and the graders before the first run.
 
