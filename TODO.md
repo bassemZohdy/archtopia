@@ -34,7 +34,7 @@ OWN-1 → PKG-2 → PKG-4 → TST-1 → TST-11 → PKG-3 → ENT-2 → PKG-5 →
 Listed first because the lanes wait for them. **Holds up** says what stands still without it.
 
 - [x] **OWN-1** Confirm that the plan is final. *After:* nothing. *Holds up:* everything
-- [ ] **OWN-2** Allow the usage trial: one model, ten cases, once each. *After:* OWN-1. *Holds up:* TST-11
+- [x] **OWN-2** Allow the usage trial: one model, ten cases, once each. *After:* OWN-1. *Holds up:* TST-11
 - [ ] **OWN-3** Try the placeholder plugin in Claude chat, in Cowork and in a signed-in Codex: can one skill read a file of another? *After:* PKG-2. *Holds up:* stage 2
 - [ ] **OWN-4** Run **Validate** on the placeholder plugin in the Claude portal, without submitting: is the name accepted? *After:* PKG-2. *Holds up:* stage 2
 - [ ] **OWN-5** Run **Validate** again at full size, without submitting. *After:* CAT-2, ENT-2. *Holds up:* PKG-7
@@ -69,7 +69,8 @@ OWN-1 closed this stage.
   - *Done when:* `claude plugin validate` passes
 - [ ] **PKG-3** Test the layout in Claude Code and `npx skills add`. *After:* TST-11. *Files:* `docs/audits/layout-test.md`
   - [x] Installing, and every path between the skills, without a model: [record](docs/audits/layout-test.md)
-  - [ ] A model reads the file: taken from the smoke cases of TST-11, without a run of its own
+  - [x] A model reads the file in Claude Code: shown by the [usage trial](docs/audits/usage-trial.md)
+  - [ ] The same with an install by `npx skills add` (**runs models**: one run)
   - *Done when:* the second skill quotes a file of the first in both; the result of `npx skills add` without a folder address is recorded
 - [x] **PKG-4** CI and package checks. *After:* PKG-2. *Files:* `.github/workflows/checks.yml`, `tools/check_package.py`, `tests/package/`
   - [x] Check file count and size, names, symlinks, UTF-8, LF, front matter, paths out of the folder, secrets
@@ -83,8 +84,10 @@ OWN-1 closed this stage.
   - [x] Write the three smoke cases; one of them reads a file of another skill
   - *Done when:* the tests pass with a stand-in for `claude`, a dry run lists the ten cases of TST-11, and nothing is left inside the plugin folder. No model runs here
 - [ ] **TST-11** Usage trial (**runs models**). *After:* TST-1, OWN-2. *Files:* `docs/audits/usage-trial.md`
-  - [ ] Start with one of the ten, `smoke-review`: it shows whether signing in and reading the tokens work. Go on only then
-  - [ ] One model, ten cases, once each, with the plugin only: the three smoke cases, five plain requests, two that need no skill
+  - [x] Start with one of the ten, `smoke-review`: it shows whether signing in and reading the tokens work. Go on only then
+  - [x] One model, ten cases, once each, with the plugin only: the three smoke cases, five plain requests, two that need no skill
+  - [ ] Bassem's reading of the plan's usage
+  - [ ] Repeat the five cases that ran without their files (**runs models**: five runs)
   - *Done when:* tokens, time and result per case are recorded, with the plan's usage before and after as Bassem reads it, and an estimate for smoke, sanity and regression
 - [ ] **ENT-1** Descriptions (**runs models**). *After:* OWN-16. *Files:* `S/*/SKILL.md#description`
   - [ ] Say in `architecture-design` that it builds the architecture from existing code, finished or not
