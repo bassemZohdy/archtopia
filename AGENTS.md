@@ -39,7 +39,7 @@ For agents that work on this repository. The [plan](docs/plans/PLAN.md) is final
 - No counts in documents unless a check keeps them right.
 - No claims about checks that did not run. Say what was checked, how and when.
 - No invented hashes, sources, dates or results. Without evidence, write "unknown".
-- No personal data, credentials or model names in files.
+- No personal data, credentials or model names in files. Only the trial reports in `docs/audits/` name the models that they tested.
 - UTF-8, LF, and a newline at the end of the file. No `.gitattributes`.
 
 ## Checks and tools
