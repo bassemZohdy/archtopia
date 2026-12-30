@@ -297,6 +297,12 @@ Bassem asked for examples of how Archtopia is used, covering most skills and spe
 | `two-regions` | review | cloud, resilience, observability, perf, cost | `54-lost-region` |
 | `safer-releases` | review | devops, test, fitness, features, metrics | `08-release-pipeline` |
 | `half-built-project` | design | reverse, doc, diagrams | None yet |
+| `garage-change` | design, readiness | compliance, governance, decision, data | `47-calm-sequence` |
+| `price-service` | review, design | reverse, patterns, data, resilience, perf, security | None yet |
+| `knowledge-assistant` | design | reverse, ai, compliance, diagrams | `41-agent-c4-levels` |
+| `cluster-check` | review | security, cloud, devops, observability | `40-chat-agent` |
+
+The last four close gaps that the first eight left: a change to an approved design, finished Java code, a TypeScript project that has barely started, and the security of platform, release and monitoring. A check keeps every specialist, every group of controls and patterns, each stack and each state of code in at least one example.
 
 - **Place:** `examples/` in this repository, outside the plugin, so users do not install it.
 - **In step with ArchTeller** means the same system, and each repository owns its half: here the request and the architecture, there the picture. No shared folder, because that would tie the releases together. A CALM file that both use is a copy that names its source commit. ArchTeller's examples that only show a type of drawing have no partner here.
@@ -554,7 +560,7 @@ No decision is open.
 | 19 | Reverse engineering | A lane of its own: analyse existing code at any stage, finished or not, and build the architecture from it | [Section 3](#reverse-engineering-for-code-at-any-stage), lane REV. It stays a specialist of `architecture-design`, as recommended |
 | 20 | Limit for runs with models | A number of runs, not dollars: they use his subscription. First one model and about ten cases, then a report, then he decides | [How runs are limited](#how-runs-are-limited) |
 | 21 | Test organisation | Categories such as smoke, sanity and regression, and suites, for example by stack and by pattern | [Test categories and suites](#test-categories-and-suites). The split itself is a proposal |
-| 22 | Examples | Eight examples that cover most of the plugin, in step with ArchTeller where both show the same system. All eight are written now, without model runs | [Examples](#examples) |
+| 22 | Examples | Examples that cover most of the plugin, in step with ArchTeller where both show the same system. First eight, then four more for gaps in the coverage. Written now, without model runs | [Examples](#examples) |
 
 The 17 method rules are RULE-002 to 005, 008, 009, 014, 018 to 020, 032, 033, 036, 037 and 040 to 042. The 5 candidates are RULE-010, 015, 025, 030 and 039. For the review of the wording, start with RULE-018, which confused two trial runs, and then the other seven that rest only on the old repository's own notes: RULE-019, 020, 032, 033 and 040 to 042 (lesson 14).
 
