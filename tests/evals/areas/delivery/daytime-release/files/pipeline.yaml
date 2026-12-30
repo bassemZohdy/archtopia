@@ -1,0 +1,25 @@
+stages: [test, staging, production]
+
+test:
+  stage: test
+  script:
+    - npm ci
+    - npm test
+
+staging:
+  stage: staging
+  script:
+    - docker build -t registry.example/shop:staging .
+    - docker push registry.example/shop:staging
+    - npm run migrate -- --database staging
+    - kubectl --context staging rollout restart deployment/shop
+    - npm run test:e2e -- --target staging
+
+production:
+  stage: production
+  when: manual
+  script:
+    - docker build -t registry.example/shop:$RELEASE .
+    - docker push registry.example/shop:$RELEASE
+    - npm run migrate -- --database production
+    - kubectl --context production set image deployment/shop shop=registry.example/shop:$RELEASE
