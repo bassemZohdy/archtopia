@@ -283,6 +283,26 @@ The old repositories never measured whether a skill makes the result better (les
 
 **Fixes in the old repositories during the move:** only urgent ones. At the start of stage 4, compare both with the pinned commits and carry over what changed.
 
+### Examples
+
+Bassem asked for examples of how Archtopia is used, covering most skills and specialists and in step with those of ArchTeller ([decision 22](#10-decisions)). An example is a request, its input files, what a good answer has to contain, and later the real answer.
+
+| Example | Skill | Specialists | Same system in ArchTeller |
+| --- | --- | --- | --- |
+| `online-shop` | design | interview, ddd, data, api, decision, diagrams | `45-calm-shop` |
+| `monolith-split` | design | microservices, migration, refactoring, patterns, principles, antipatterns | `01-monolith-to-services` |
+| `clinic-booking` | review, readiness | security, compliance, governance, frontend, accessibility, usability | `51-calm-clinic`, `49-arabic-clinic` |
+| `support-agent` | review | ai, security | `43-agent-token-hops` |
+| `nightly-to-live` | design | data, event, integration | `55-nightly-data`, `02-batch-to-streaming` |
+| `two-regions` | review | cloud, resilience, observability, perf, cost | `54-lost-region` |
+| `safer-releases` | review | devops, test, fitness, features, metrics | `08-release-pipeline` |
+| `half-built-project` | design | reverse, doc, diagrams | None yet |
+
+- **Place:** `examples/` in this repository, outside the plugin, so users do not install it.
+- **In step with ArchTeller** means the same system, and each repository owns its half: here the request and the architecture, there the picture. No shared folder, because that would tie the releases together. A CALM file that both use is a copy that names its source commit. ArchTeller's examples that only show a type of drawing have no partner here.
+- **Not test cases:** a case hides its flaws and its expected answer, an example is there to be read. So they share no files. `online-shop`, `clinic-booking` and `half-built-project` also serve in the [trial](#the-trial).
+- **Real answers only.** They are made with the finished skills, within the [number of runs](#how-runs-are-limited) that Bassem allowed, read by him, and dated. Until then an example says that it has none.
+
 ## 4. Loading only what is needed
 
 A skill reads at most three levels, and stops as soon as it has enough ([ADR-0002](../adr/0002-catalog-as-plain-files-with-indexes.md)):
@@ -534,6 +554,7 @@ No decision is open.
 | 19 | Reverse engineering | A lane of its own: analyse existing code at any stage, finished or not, and build the architecture from it | [Section 3](#reverse-engineering-for-code-at-any-stage), lane REV. It stays a specialist of `architecture-design`, as recommended |
 | 20 | Limit for runs with models | A number of runs, not dollars: they use his subscription. First one model and about ten cases, then a report, then he decides | [How runs are limited](#how-runs-are-limited) |
 | 21 | Test organisation | Categories such as smoke, sanity and regression, and suites, for example by stack and by pattern | [Test categories and suites](#test-categories-and-suites). The split itself is a proposal |
+| 22 | Examples | Eight examples that cover most of the plugin, in step with ArchTeller where both show the same system. All eight are written now, without model runs | [Examples](#examples) |
 
 The 17 method rules are RULE-002 to 005, 008, 009, 014, 018 to 020, 032, 033, 036, 037 and 040 to 042. The 5 candidates are RULE-010, 015, 025, 030 and 039. For the review of the wording, start with RULE-018, which confused two trial runs, and then the other seven that rest only on the old repository's own notes: RULE-019, 020, 032, 033 and 040 to 042 (lesson 14).
 

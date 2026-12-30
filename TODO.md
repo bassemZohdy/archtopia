@@ -8,7 +8,7 @@ Work packages for the [plan](docs/plans/PLAN.md). The plan is final since 2026-1
 - A tick means merged. Ticks are made on `main` after the merge, not in the pull request, so that parallel branches do not collide here. A package that waits only for a merge can already be built on.
 - **Files** are the only files that it changes. Two packages that can run at the same time never share a file. `S/` stands for `plugins/archtopia/skills/`, and `L/` for `S/architecture-design/`. `SKILL.md#description` means that one line only.
 - The session that opens a pull request merges it once its checks are green and nothing is open on it. Releases and submissions need Bassem's yes.
-- Packages marked **runs models** use Bassem's subscription, within the [number of runs](docs/plans/PLAN.md#how-runs-are-limited) that he allowed. Several can be written at once, but run one at a time, in this order when two are ready: TST-11, ENT-1, ENT-5, ENT-4, TST-5, REV-3, CAT-6, TST-7, TST-9.
+- Packages marked **runs models** use Bassem's subscription, within the [number of runs](docs/plans/PLAN.md#how-runs-are-limited) that he allowed. Several can be written at once, but run one at a time, in this order when two are ready: TST-11, ENT-1, ENT-5, ENT-4, TST-5, REV-3, CAT-6, TST-7, TST-9, EXA-2.
 - The rules for lanes are in the [plan](docs/plans/PLAN.md#stages-and-lanes).
 
 | Lane | Owns | Stage 1 | Stage 2 | Stage 3 | Stage 4 | Stages 5 and 6 |
@@ -20,6 +20,7 @@ Work packages for the [plan](docs/plans/PLAN.md). The plan is final since 2026-1
 | **REV** reverse engineering | `L/specialists/arch-reverse/`, `tests/evals/reverse/` | | 1 | 2, 3 | | |
 | **NAM** names, blocks nothing | `docs/audits/codex-names.md` | 1 | | | | |
 | **TST** tests and tools | `tests/evals/`, `tools/evaluate/` | 1, 11 | 2 | 3 to 6, 10 | 7, 8, 9 | |
+| **EXA** examples, blocks nothing | `examples/`, `tests/examples/` | 1 | | | 2 | 3 |
 | **WEB** page and listing | `site/`, `docs/listing.md` | 1 | | 2 | | 3 |
 | **RET** old repositories | arch-skills, arch-clam | | | | | 1, 2 |
 | **OWN** Bassem | Decisions, accounts, reading | 2, 3, 4, 8, 9, 15, 16 | 5 | 6, 7 | 10 | 11 to 14 |
@@ -98,6 +99,8 @@ OWN-1 closed this stage.
   - *Needs:* a signed-in Codex, so probably Bassem's computer
   - [ ] Plain requests for design, review and readiness, some about existing code, and some that need no skill
   - *Done when:* the skill that Codex picks is recorded for each request. What fails goes to Bassem before the descriptions and the reverse engineering text are finished
+- [ ] **EXA-1** Write the eight [examples](docs/plans/PLAN.md#examples): request, input files, and what a good answer contains. No model. *After:* OWN-1. *Files:* `examples/`, `tests/examples/`
+  - *Done when:* every specialist is in at least one example, a check keeps that right, and no input file gives the findings away
 - [x] **WEB-1** Page for archtopia.dev. *After:* PKG-1. *Files:* `site/`
   - *Done when:* install steps, privacy policy and support are on it, and it opens from the file
 
@@ -191,7 +194,7 @@ CAT-1 and ENT-2 are the scripted moves. They change no wording that needs judgme
   - [ ] Start from `tests/evaluate/example_project.py`: with empty hash fields the tool counts most checks as unknown
   - *Done when:* every difference is explained, and fixed in the text or in the tool
 - [ ] **TST-6** Trial cases. *After:* TST-1, OWN-8. *Files:* `tests/evals/trial/`, `docs/audits/trial-plan.md`
-  - [ ] One design task, one CALM file, the real system, and direct requests such as "review my threat model"
+  - [ ] One design task, one CALM file, the real system, and direct requests such as "review my threat model"; take the first two from the [examples](docs/plans/PLAN.md#examples) `online-shop` and `clinic-booking`, and add `half-built-project`
   - *Done when:* requests, expected results and the way to judge them are committed before any run
 - [x] **TST-10** Cases by area. *After:* TST-1. *Files:* `tests/evals/areas/`
   - [x] The seven [area suites](docs/plans/PLAN.md#test-categories-and-suites), about four cases each, with stack and pattern tags; the old scenarios are raw material
@@ -223,10 +226,18 @@ CAT-1 and ENT-2 are the scripted moves. They change no wording that needs judgme
 - [ ] **PKG-8** Fix or leave out what makes answers worse, and run those cases again (**runs models**). *After:* TST-7, TST-8, TST-9. *Files:* `S/`
   - *Done when:* no case is worse with the plugin, or Bassem accepts it by name
 
+- [ ] **EXA-2** Real answers for the examples (**runs models**: about one run each). *After:* PKG-8, EXA-1. *Files:* `examples/*/answer.md`, `examples/README.md`
+  - *Blocks nothing:* the release does not wait for it
+  - [ ] Take the answers of the trial where they are still valid
+  - *Done when:* each answer names its date and plugin version, and Bassem has read it
+
 ## Stage 5: publish
 
 - [ ] **WEB-3** Put the page online. *After:* WEB-2, OWN-9. *Files:* `site/`
   - *Done when:* the page, the privacy policy and the support address open over HTTPS
+- [ ] **EXA-3** ArchTeller draws the approved shop design, and the page links to the examples. *After:* EXA-2, WEB-3. *Files:* `examples/README.md`, `site/`
+  - *Needs:* Bassem's yes for the change in ArchTeller, which is made there
+  - *Done when:* both repositories name each other's half, with the commit of the copied file
 - [ ] **PKG-9** Release 1.0.0. *After:* OWN-10, WEB-3. *Files:* `CHANGELOG.md`, `README.md`, `plugins/archtopia/.claude-plugin/plugin.json`, `plugins/archtopia/.codex-plugin/plugin.json`
   - [ ] Set the version, check the listing links, write the changelog, tag
   - *Done when:* installs from the tag work in Claude Code, Codex and with `npx skills add`
