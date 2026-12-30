@@ -1,6 +1,6 @@
 # Archtopia plan
 
-- **Status:** Draft. All decisions are answered; Bassem has to confirm the plan as final. No content moves and no code is written before that.
+- **Status:** Final. Confirmed by Bassem on 2026-12-30. Work runs in parallel lanes, as [TODO.md](../../TODO.md) lists them.
 - **Date:** 2026-12-30
 - **Sources read:** arch-skills at `2a62d93`, arch-clam at `26e9e0e`, archteller at `6e1d5e6`
 - **Mapping study:** [arch-skills and arch-clam](../studies/arch-skills-arch-clam-mapping-2026-12-30.md), added after the first draft. See [section 6](#6-the-8-decisions-of-the-mapping-study).
@@ -453,7 +453,7 @@ If the directory refuses Archtopia, the old repositories stay as they are. Fix a
 
 ### Still open
 
-No decision is open. Bassem still has to confirm the plan as final.
+No decision is open.
 
 ### Answered by Bassem on 2026-12-30
 
@@ -470,7 +470,7 @@ The 17 method rules are RULE-002 to 005, 008, 009, 014, 018 to 020, 032, 033, 03
 
 ### Suggested option applied
 
-Bassem wrote "go with suggested options". These follow the recommendation on that basis. He can still change any of them before the plan is final.
+Bassem wrote "go with suggested options". These follow the recommendation on that basis. They became final with the plan.
 
 | # | Decision | Applied |
 | --- | --- | --- |

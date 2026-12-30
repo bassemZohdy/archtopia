@@ -1,6 +1,6 @@
 # TODO
 
-Work packages for the [plan](docs/plans/PLAN.md). **Nothing below stage 0 may start before Bassem says that the plan is final.**
+Work packages for the [plan](docs/plans/PLAN.md). The plan is final since 2026-12-30. Packages run in parallel wherever their **After** allows it.
 
 ## How to read this
 
@@ -29,7 +29,7 @@ OWN-1 → PKG-2 → OWN-3 and OWN-4 → ENT-2 → PKG-5 → SPC-1 → OWN-6 → 
 
 Listed first because the lanes wait for them. **Holds up** says what stands still without it.
 
-- [ ] **OWN-1** Confirm that the plan is final. *After:* nothing. *Holds up:* everything
+- [x] **OWN-1** Confirm that the plan is final. *After:* nothing. *Holds up:* everything
 - [ ] **OWN-2** Set a cost limit for runs that use models. *After:* OWN-1. *Holds up:* TST-1 and every run that uses a model
 - [ ] **OWN-3** Try the placeholder plugin in Claude chat, in Cowork and in a signed-in Codex: can one skill read a file of another? *After:* PKG-2. *Holds up:* stage 2
 - [ ] **OWN-4** Run **Validate** on the placeholder plugin in the Claude portal, without submitting: is the name accepted? *After:* PKG-2. *Holds up:* stage 2
@@ -50,7 +50,7 @@ Listed first because the lanes wait for them. **Holds up** says what stands stil
 - [x] Six review rounds, with the [lessons from the old repositories](docs/studies/lessons-from-old-repositories.md)
 - [x] Break the work into packages and lanes
 
-OWN-1 closes this stage.
+OWN-1 closed this stage.
 
 ## Stage 1: skeleton
 
