@@ -75,14 +75,15 @@ OWN-1 closed this stage.
   - [x] Check file count and size, names, symlinks, UTF-8, LF, front matter, paths out of the folder, secrets
   - [x] Run on Linux and Windows; pin actions to commit SHAs; run every folder under `tests/` with the packages that it asks for, so that no other lane edits this workflow
   - *Done when:* CI is green, and each check has failed once on a deliberate fault
-- [ ] **TST-1** Test runner. *After:* PKG-4. *Files:* `tools/run_evals.py`, `tests/run_evals/`, `tests/evals/suites.json`, `tests/evals/choice/`
-  - [ ] Copy the plugin and the chosen cases to a temporary folder and start `claude plugin eval`; keep its report local
-  - [ ] Choose by category, suite, stack, pattern or changed files; print the number of runs first, and refuse more than allowed
-  - [ ] Check all case files in CI without a model: one category, one suite, known tags, and what has no case yet
-  - [ ] Write down requests for the choice of skill: the old ones, new ones in a user's words, and some that need no skill
-  - [ ] Write the three smoke cases; one of them reads a file of another skill
+- [x] **TST-1** Test runner. *After:* PKG-4. *Files:* `tools/run_evals.py`, `tests/run_evals/`, `tests/evals/suites.json`, `tests/evals/choice/`
+  - [x] Copy the plugin and the chosen cases to a temporary folder and start `claude plugin eval`; keep its report local
+  - [x] Choose by category, suite, stack, pattern or changed files; print the number of runs first, and refuse more than allowed
+  - [x] Check all case files in CI without a model: one category, one suite, known tags, and what has no case yet
+  - [x] Write down requests for the choice of skill: the old ones, new ones in a user's words, and some that need no skill
+  - [x] Write the three smoke cases; one of them reads a file of another skill
   - *Done when:* the tests pass with a stand-in for `claude`, a dry run lists the ten cases of TST-11, and nothing is left inside the plugin folder. No model runs here
 - [ ] **TST-11** Usage trial (**runs models**). *After:* TST-1, OWN-2. *Files:* `docs/audits/usage-trial.md`
+  - [ ] Start with one of the ten, `smoke-review`: it shows whether signing in and reading the tokens work. Go on only then
   - [ ] One model, ten cases, once each, with the plugin only: the three smoke cases, five plain requests, two that need no skill
   - *Done when:* tokens, time and result per case are recorded, with the plan's usage before and after as Bassem reads it, and an estimate for smoke, sanity and regression
 - [ ] **ENT-1** Descriptions (**runs models**). *After:* OWN-16. *Files:* `S/*/SKILL.md#description`
@@ -103,11 +104,13 @@ CAT-1 and ENT-2 are the scripted moves. They change no wording that needs judgme
 
 - [ ] **CAT-1** Import the catalog. *After:* PKG-3, OWN-3, OWN-4. *Files:* `tools/import_arch_clam.py`, `L/catalog/**/*.json`
   - *Done when:* 104 controls, 26 patterns, 22 standards and the decorator examples are identical to the pinned commit
-- [ ] **ENT-2** Import the skills. *After:* PKG-3, TST-2, OWN-3, OWN-4. *Files:* `tools/import_arch_skills.py`, `S/*/SKILL.md`, `S/*/references/`, `S/*/assets/`, `L/framework/`, `L/specialists/`, `tools/evaluate/data/project-schema.json`
+- [ ] **ENT-2** Import the skills. *After:* PKG-3, TST-2, OWN-3, OWN-4. *Files:* `tools/import_arch_skills.py`, `S/*/SKILL.md`, `S/*/references/`, `S/*/assets/`, `L/framework/`, `L/specialists/`, `tools/evaluate/data/project-schema.json`, `tests/evals/choice/smoke-design/`, `tests/evals/choice/smoke-readiness/`
   - [ ] Copy `project-schema.json` byte for byte to `L/framework/`, then delete the copy in `tools/evaluate/data/`
+  - [ ] Give the two smoke cases new words from the real files; a test fails until then
   - [ ] The steps listed in the [plan](docs/plans/PLAN.md#first-a-scripted-move-then-the-edits); keep the descriptions that are already here
   - *Done when:* a second run changes nothing, and a comparison with the script-free live edition shows only the planned differences
-- [ ] **CAT-2** Indexes. *After:* CAT-1. *Files:* `tools/build_indexes.py`, `tests/indexes/`, `L/catalog/**/index.md`, `L/catalog/patterns/guidance.json`
+- [ ] **CAT-2** Indexes. *After:* CAT-1. *Files:* `tools/build_indexes.py`, `tests/indexes/`, `L/catalog/**/index.md`, `L/catalog/patterns/guidance.json`, `tests/evals/choice/smoke-review/`
+  - [ ] Give that smoke case new words from the real index; a test fails until then
   - [ ] Move the pattern guidance from the Markdown table into JSON
   - [ ] Generate the main and group indexes; mark the 42 controls without a source "own rule"
   - *Done when:* the main index is under 12 KB, and CI fails on a stale or oversized index
@@ -145,14 +148,15 @@ CAT-1 and ENT-2 are the scripted moves. They change no wording that needs judgme
 - [ ] **REV-2** Rewrite `arch-reverse` for code at any stage. *After:* PKG-5, REV-1. *Files:* `L/specialists/arch-reverse/`
   - [ ] The two marks, the layout of the result and the rules in the [plan](docs/plans/PLAN.md#reverse-engineering-for-code-at-any-stage), and the ten proposals of the old trial
   - *Done when:* the text check is clean, each of the ten proposals is in or refused with a reason, and the text says what to deliver for finished code, half-built code and an early skeleton
-- [ ] **REV-3** Run the three examples (**runs models**). *After:* REV-2, ENT-3, OWN-16. *Files:* `docs/audits/reverse-trial.md`
+- [ ] **REV-3** Run the three examples (**runs models**). *After:* REV-2, ENT-3, OWN-16. *Files:* `docs/audits/reverse-trial.md`, `tests/evals/reverse/`
+  - [ ] The tool reads only folders inside a case, so write case folders that hold a copy of each project
   - [ ] With and without the plugin, asking in a user's words and not naming the stage
   - *Done when:*
     - Finished: every expected part and link is found, and the contradicting document is reported
     - Half built: the stub, the unused part, the README-only part and the missing file each carry the right mark, and none is shown as built
     - Early skeleton: the result names what exists and the open questions, and invents no part
     - All three: each part and link cites its place in the files
-- [ ] **ENT-3** `architecture-design` and the framework. *After:* CAT-2, CAT-4, PKG-5. *Files:* `L/SKILL.md`, `L/references/`, `L/assets/`, `L/framework/`
+- [ ] **ENT-3** `architecture-design` and the framework. *After:* CAT-2, CAT-4, PKG-5. *Files:* `L/SKILL.md`, `L/references/`, `L/assets/`, `L/framework/`, `tests/evals/choice/smoke-design/`, `tests/evals/choice/smoke-readiness/`
   - [ ] Leave `project-schema.json` as it is: each change makes earlier reports stale
   - [ ] List the 33 specialists with their paths near the top; go straight to one when the request is for one
   - [ ] Replace script steps and hashes in the workflow, the records and the checkpoint templates
@@ -172,7 +176,8 @@ CAT-1 and ENT-2 are the scripted moves. They change no wording that needs judgme
   - [ ] Steps to write, mark and validate a CALM file; one composite pattern for a design with several (decision 17); decorators on request (decision 16)
   - [ ] Handover to ArchTeller, with Mermaid as the fallback
   - *Done when:* a file written by these steps passes `calm validate --strict`
-- [ ] **CAT-6** The four CALM cases (**runs models**). *After:* CAT-5, ENT-3, OWN-16. *Files:* `tests/evals/calm/`
+- [ ] **CAT-6** The four CALM cases (**runs models**). *After:* CAT-5, ENT-3, OWN-16. *Files:* `tests/evals/calm/`, `tools/run_evals.py`, `tests/run_evals/`
+  - [ ] These cases write files and call `calm`. The runner refuses such cases today, so add a narrow permission for them
   - *Done when:* no CLI, valid file, broken file, and file edited after validation each leave the right status
 - [ ] **TST-3** Evaluation cases. *After:* TST-1. *Files:* `tests/evals/readiness/`
   - *Done when:* the 52 old cases are rewritten or dropped with a reason, and the expected answers are committed before ENT-5 runs them
