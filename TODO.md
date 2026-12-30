@@ -85,7 +85,7 @@ CAT-1 and ENT-2 are the scripted moves. They change no wording that needs judgme
 
 - [ ] **CAT-1** Import the catalog. *After:* PKG-3, PKG-4, OWN-3, OWN-4. *Files:* `tools/import_arch_clam.py`, `L/catalog/**/*.json`
   - *Done when:* 104 controls, 26 patterns, 22 standards and the decorator examples are identical to the pinned commit
-- [ ] **ENT-2** Import the skills. *After:* PKG-3, PKG-4, OWN-3, OWN-4. *Files:* `tools/import_arch_skills.py`, `S/*/SKILL.md`, `S/*/references/`, `S/*/assets/`, `L/framework/`, `L/specialists/`, `tools/evaluate/data/project-schema.json`
+- [ ] **ENT-2** Import the skills. *After:* PKG-3, TST-2, OWN-3, OWN-4. *Files:* `tools/import_arch_skills.py`, `S/*/SKILL.md`, `S/*/references/`, `S/*/assets/`, `L/framework/`, `L/specialists/`, `tools/evaluate/data/project-schema.json`
   - [ ] Copy `project-schema.json` byte for byte to `L/framework/`, then delete the copy in `tools/evaluate/data/`
   - [ ] The steps listed in the [plan](docs/plans/PLAN.md#first-a-scripted-move-then-the-edits); keep the descriptions that are already here
   - *Done when:* a second run changes nothing, and a comparison with the script-free live edition shows only the planned differences
