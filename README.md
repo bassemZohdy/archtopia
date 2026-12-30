@@ -12,5 +12,6 @@ Archtopia will combine two repositories, which stay in use until its plugin is a
 The skills will be text only: using them needs no Python, Node or CALM command line tool.
 
 - [Plan](docs/plans/PLAN.md), with the [open decisions](docs/plans/PLAN.md#10-open-decisions)
+- [Mapping study](docs/studies/arch-skills-arch-clam-mapping-2026-12-30.md) of the two repositories
 - [Tasks](TODO.md)
 - [Decision records](docs/adr/)

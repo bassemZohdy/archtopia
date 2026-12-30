@@ -4,9 +4,8 @@ Tasks for the [plan](docs/plans/PLAN.md). **Only phase 0 may start now.** The re
 
 ## Phase 0: finish the plan
 
-- [ ] **Bassem:** share the mapping study `arch-skills-mapping-2026-12-30.md` (decision 1)
-- [ ] Replace section 6 of the plan with the study's 8 decisions, and check `by-skill.md` against it
-- [ ] **Bassem:** answer decisions 2 to 13
+- [x] Add the [mapping study](docs/studies/arch-skills-arch-clam-mapping-2026-12-30.md) and use its 8 decisions in section 6 (decision 1)
+- [ ] **Bassem:** answer decisions 2 to 17
 - [ ] Record the answers in the plan and the ADRs, and set the plan to "Final"
 
 ## Phase 1: skeleton
@@ -21,6 +20,7 @@ Tasks for the [plan](docs/plans/PLAN.md). **Only phase 0 may start now.** The re
 
 - [ ] Import controls, patterns, standards and decorators from a pinned arch-clam commit
 - [ ] Move the catalog checks, and confirm that they pass as they do in arch-clam
+- [ ] Move the pattern guidance from the Markdown table into a JSON file
 - [ ] Generate the main index and the group indexes; check for stale and oversized files
 - [ ] Write `calm.md` and `by-skill.md`
 - [ ] Prepare a test branch with the catalog and the unedited skills, at full size
@@ -32,6 +32,7 @@ Tasks for the [plan](docs/plans/PLAN.md). **Only phase 0 may start now.** The re
 - [ ] Move `arch-evaluate` as decided (decision 3)
 - [ ] Remove every step that needs a script
 - [ ] Add catalog steps, and what to say when the library is missing
+- [ ] Add the method checklist to `arch-review` as decided (decision 5)
 - [ ] Move the structure, link and scenario tests
 
 ## Phase 4: specialists
@@ -45,6 +46,7 @@ Tasks for the [plan](docs/plans/PLAN.md). **Only phase 0 may start now.** The re
 
 - [ ] Write the steps for writing, marking and validating a CALM file
 - [ ] Test the four cases: no CLI, valid file, broken file, file edited after validation
+- [ ] Test how control addresses resolve, with and without a pattern (decision 12)
 - [ ] Add the handover to ArchTeller and the Mermaid fallback
 
 ## Phase 6: trial

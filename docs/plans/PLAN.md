@@ -3,7 +3,7 @@
 - **Status:** Draft, waiting for Bassem. No content moves and no code is written before it is final.
 - **Date:** 2026-12-30
 - **Sources read:** arch-skills at `2a62d93`, arch-clam at `26e9e0e`, archteller at `6e1d5e6`
-- **Not read:** the mapping study `arch-skills-mapping-2026-12-30.md`. It was not reachable from the session that wrote this plan. See [section 6](#6-the-8-decisions-of-the-mapping-study).
+- **Mapping study:** [arch-skills and arch-clam](../studies/arch-skills-arch-clam-mapping-2026-12-30.md), added after the first draft. See [section 6](#6-the-8-decisions-of-the-mapping-study).
 
 Items marked **Agreed** were settled with Bassem on 2026-12-30. Everything else is a proposal.
 
@@ -75,7 +75,7 @@ Each step is one pull request. Content is copied from a pinned commit, which the
 | 26 patterns | `catalog/patterns/` | Schemas unchanged |
 | 22 standards (12 component, 10 decorator) | `catalog/standards/` | Schemas unchanged; relative references checked |
 | 10 decorator examples, 2 example architectures, 1 flow | `catalog/decorators/` | Unchanged |
-| The four guide READMEs | Group indexes and `calm.md` | Split; the 65 KB controls guide is too large to load at once |
+| The four guide READMEs | Group indexes, `calm.md`, and a JSON file with the pattern guidance | Split; the 65 KB controls guide is too large to load at once |
 | `build_catalog.py`, `check_examples.py`, `catalog.test.mjs` | `tools/`, `tests/` | Paths changed; the generator writes the indexes |
 | `package.json`, `consumer.test.mjs`, tarball release | Not moved | They serve the npm package |
 
@@ -89,7 +89,7 @@ Each step is one pull request. Content is copied from a pinned commit, which the
 | Scenario manifests, fixtures, structure and link tests | `tests/`, `tools/` | Adapted to the new paths |
 | Behavioral runner, diagram and source audits | `tools/` | Maintainer and CI use only |
 | Runtime scripts: `dap*.py`, `scripts/dap/`, `review_*.py`, `validate_math.py` | Not moved | [Decision 4](#10-open-decisions) |
-| `review-catalog/`: 42 rules, 14 criteria | Not moved in version 1 | [Decision 5](#10-open-decisions) |
+| `review-catalog/`: 42 rules, 14 criteria | Not moved as a catalog; method rules become a checklist | [Decision 5](#10-open-decisions) |
 | 32 `awesome-architecture.md` link lists (75 KB) | Not moved | [Decision 9](#10-open-decisions) |
 | `plugins/`, `directory/`, `build_packages.py`, `build_plugin.py` | Not moved | Generated copies and their builders are no longer needed |
 | Audits and plans | Not moved | They stay readable in the archived repository |
@@ -131,7 +131,7 @@ A skill reads at most three levels, and stops as soon as it has enough ([ADR-000
 
 ### First version of `by-skill.md`
 
-To be checked against the mapping study. "Index" means level 1 only, then what the task needs.
+Checked against the pattern table of the [mapping study](../studies/arch-skills-arch-clam-mapping-2026-12-30.md). "Index" means level 1 only, then what the task needs.
 
 | Skill | Controls | Patterns | Standards and decorators |
 | --- | --- | --- | --- |
@@ -142,19 +142,19 @@ To be checked against the mapping study. "Index" means level 1 only, then what t
 | compliance | CMP; SEC data-protection | None | STD-003, STD-004, STD-011, DEC-003, DEC-004 |
 | governance | CMP | None | STD-001, DEC-001, DEC-003, DEC-004 |
 | api | ARC; SEC identity-access | PAT-004, 005, 008, 023 | STD-002 |
-| integration | ARC; SEC communications | PAT-004 to 008 | STD-002, STD-010 |
+| integration | ARC; SEC communications | PAT-004 to 008, 011, 022 | STD-002, STD-010 |
 | event | ARC | PAT-009 to 013, 015, 016, 021, 022 | STD-002 |
-| microservices | ARC, OPS | PAT-004, 005, 012, 013, 018, 019, 023 | STD-001, STD-002 |
-| data | ARC; SEC data-protection | PAT-014 to 017 | STD-003, STD-011 |
+| microservices | ARC, OPS | PAT-004, 005, 012, 013, 018 to 020, 023 | STD-001, STD-002 |
+| data | ARC; SEC data-protection | PAT-012, 014 to 017, 021 | STD-003, STD-011 |
 | ddd | ARC | PAT-002, 006 | STD-001 |
 | patterns | ARC | Index, then one group | None |
 | principles, antipatterns, refactoring | ARC | PAT-001, 002 | None |
 | migration | ARC, OPS | PAT-006, 007 | None |
-| resilience | OPS; SEC availability-recovery, execution-safety | PAT-009, 018 to 020 | STD-007, STD-008 |
+| resilience | OPS; SEC availability-recovery, execution-safety | PAT-009, 012, 018 to 020 | STD-007, STD-008 |
 | observability | OPS; SEC monitoring-response | PAT-020 | STD-007, DEC-007 |
-| perf | PERF | PAT-009, 010, 014, 017 | STD-005, STD-006, DEC-005, DEC-006 |
+| perf | PERF, SEC-039 | PAT-009, 010, 014, 017 | STD-005, STD-006, DEC-005, DEC-006 |
 | cost | ARC (ARC-008) | None | DEC-002 |
-| devops | OPS; SEC release-assurance | None | DEC-008, DEC-010 |
+| devops | OPS; SEC release-assurance | PAT-020 | DEC-008, DEC-010 |
 | cloud | OPS; SEC platform-protection, availability-recovery | None | STD-007, STD-008 |
 | features | OPS | None | DEC-008 |
 | metrics | PERF, OPS | None | DEC-005, DEC-006 |
@@ -209,18 +209,26 @@ Rules for the skills:
 
 ## 6. The 8 decisions of the mapping study
 
-**The study's text was not available, so this section cannot say what its 8 decisions were.** The table below is not that list. It holds the 8 questions that come up when both repositories are read side by side, and how the agreement of 2026-12-30 changes them. [Decision 1](#10-open-decisions) asks Bassem for the study, so that this table can be replaced before the plan is final.
+The [mapping study](../studies/arch-skills-arch-clam-mapping-2026-12-30.md) was written for two separate repositories. It compared the 42 review rules with the 104 controls: 7 say the same, 13 overlap in part, and 22 have no control. In the other direction, 82 controls have no rule. Its 8 decisions, under Archtopia:
 
-| # | Question from rereading both repositories | Still open? | Answer now |
+| # | Study decision | Study's suggestion | Under Archtopia |
 | --- | --- | --- | --- |
-| 1 | Do the two repositories stay separate, with one depending on the other? | No | One repository (agreed) |
-| 2 | How do the skills get the catalog: npm package, copy or link? | Mostly no | Plain files in the plugin (agreed); an npm package is [decision 11](#10-open-decisions) |
-| 3 | Is the CALM CLI required? | No | Optional, with marked output (agreed) |
-| 4 | Do Python helpers ship with the skills? | Partly | Text only (agreed); what replaces them is [decisions 3 and 4](#10-open-decisions) |
-| 5 | How do the 42 review rules relate to the 104 controls? | Yes | [Decision 5](#10-open-decisions) |
-| 6 | Which skill uses which controls and patterns? | Yes | Proposal in section 4 |
-| 7 | When do the skills write CALM, and when Markdown and Mermaid? | Yes | [Decision 6](#10-open-decisions) |
-| 8 | Who draws the CALM file? | No | ArchTeller if installed (agreed), else Mermaid |
+| 1 | Where the bridge between the repositories lives | An adapter in arch-skills | **Settled.** One repository needs no adapter, pinned package or second catalog |
+| 2 | What P1, P2 and P3 mean to the skills | A starting profile that the user adjusts | **Applies:** [decision 14](#10-open-decisions) |
+| 3 | Which side wins for the 7 same pairs | The control wins, the rule is the fallback | **Settled if you accept [decision 5](#10-open-decisions).** The catalog is always there, so the control is used and no fallback is needed |
+| 4 | Which outcome rules become controls | 6 candidates | **Applies, but later.** Version 1 adds no controls; part of [decision 5](#10-open-decisions) |
+| 5 | Evidence in CALM files at design time | Keep controls out of the file until evidence exists | **Applies:** [decision 15](#10-open-decisions) |
+| 6 | One format for review records | The arch-skills assessment is the source; CALM decorators are an export | **Applies, simpler:** [decision 16](#10-open-decisions). The scripts that read the old format do not move |
+| 7 | Designs that combine several patterns | One composite project pattern | **Applies:** [decision 17](#10-open-decisions) |
+| 8 | Calling the CALM CLI, a Python fallback, and copying the CALM schemas | Use the CLI when present | **Settled.** The CLI is optional (agreed). Text-only skills have no Python fallback, so the schemas need not be copied and their license is no question |
+
+Also taken from the study:
+
+- The pattern guidance exists only in a Markdown table. The index generator needs it as data, so phase 2 moves it into a JSON file beside the patterns.
+- Two patterns have no matching guidance in the skills: PAT-009 queue-based load leveling and PAT-025 model gateway. The catalog fills both gaps.
+- Capacity (SEC-039) and backup (SEC-040) are filed under security. `perf` and `resilience` must load them by ID.
+
+Two notes on reading it: the study counts 16 method rules and 6 outcome candidates among the 22 rules without a control, but names only 5 whole rules as candidates (RULE-010, 015, 025, 030, 039). The rest of its list is parts of RULE-022 and RULE-023. It also says that ArchTeller ignores controls, interfaces and decorators; ArchTeller's current guide says that it shows them.
 
 ## 7. Publishing
 
@@ -311,7 +319,8 @@ If the directory refuses Archtopia, the old repositories stay as they are. Fix a
 | The library is missing when one skill is installed alone | The skill says so and does not invent controls |
 | The model claims checks that did not run | The mark in section 5, `unvalidated` by default; trial cases in phase 6 |
 | Text-only skills lose checks that the scripts did | [Decisions 3 and 4](#10-open-decisions); no computed scores or gates are claimed |
-| Two sources of rules contradict each other | [Decision 5](#10-open-decisions); only the 104 controls ship first |
+| Two sources of rules contradict each other | [Decision 5](#10-open-decisions); the 104 controls are the only outcome rules |
+| A CALM file claims evidence that does not exist | [Decision 15](#10-open-decisions) |
 | CALM moves past 1.4 | The release is named in each file and in `calm.md`; a new release is its own change |
 
 ## 10. Open decisions
@@ -320,16 +329,20 @@ If the directory refuses Archtopia, the old repositories stay as they are. Fix a
 
 | # | Decision | Recommendation | Blocks |
 | --- | --- | --- | --- |
-| 1 | **Mapping study.** Can you paste or commit the study, so that section 6 uses its real 8 decisions? | Yes, before anything else | 0 |
+| 1 | **Mapping study.** Add it and use its 8 decisions | **Done** on 2026-12-30 | - |
 | 2 | **Entry points.** Three public skills with 33 specialists inside, or all 36 listed? | Three. It is what arch-skills ships today. No separate expert edition in version 1 | 1 |
 | 3 | **`arch-evaluate` without scripts.** Its scores and readiness result are computed in Python. Keep it as a manual check, or leave it out? | Keep it. It reports missing evidence, but gives no score and never says "ready" | 3 |
 | 4 | **Python helpers** for process records, review profiles and decision math. Drop them, or keep them as a separate optional tool? | Drop them from version 1. They stay in the archived repository; bring them back only if someone uses them | 3 |
-| 5 | **The 42 review rules** overlap the 104 controls, and no domain owner has reviewed them. Merge, ship both, or leave out? | Leave them out of version 1. Map them to the controls later; you review the rules that have no match | 2 |
+| 5 | **The 42 review rules.** The study finds 7 the same as a control, 13 partly covered and 22 with no control. Merge, ship both, or leave out? | Do not ship the rule catalog. For the 7, use the control. Keep the method rules (how to write and review a design) as a short checklist in `arch-review`, after you review their wording. Decide on the partial rules and the new-control candidates after version 1 | 3 |
 | 6 | **When to write CALM.** Always, on request, or by offer? | On request, or when the project already has CALM files. Otherwise offer it once at the end of a design | 5 |
 | 7 | **Old listing.** How long do both plugins stay listed after Archtopia is accepted? | 30 days, then delist and archive | 8 |
 | 8 | **Git history.** Copy the files and name the source commit, or import the full history? | Copy. The old repositories stay readable | 2 |
 | 9 | **32 "awesome architecture" link lists.** Keep or drop? | Drop. They are community links, not evidence, and take 75 KB | 4 |
 | 10 | **OpenAI's directory.** Submit there too, and under which identity? | Yes, but after the Claude listing; your individual identity | 7 |
 | 11 | **npm package for the catalog.** Does any project use `calm-common` today? | If none does, plain files only. If one does, it stays on 0.2.0 until a package is really needed | 2 |
-| 12 | **Address of a control in a CALM file.** `requirement-url` needs a stable target. Copy the used files into the user's project, or host them at archtopia.dev? | Copy into the project: it works offline and pins the version. Host them later | 5 |
+| 12 | **Address of a control in a CALM file.** `requirement-url` needs a stable target. Copy the used files into the user's project, or host them at archtopia.dev? | Copy into the project: it works offline and pins the version. Host them later. Phase 5 must fix the folder to run from: without `-p`, CALM CLI 1.78.0 looks for relative addresses from the current folder, not from the file | 5 |
 | 13 | **archtopia.dev.** What is there at launch? | One page with install steps, the privacy policy and support. It must be up before the submission if the manifest links to it | 7 |
+| 14 | **Meaning of P1, P2 and P3** (study 2). Binding, or a suggested order? The controls guide says not to go live with an applicable P2 control unverified; the skills say that the organization decides how strict a rule is | A suggested order. The user's own obligations and profile decide what is mandatory; the skills report an open P1 or P2 but do not block | 2 |
+| 15 | **Controls in a CALM file before there is evidence** (study 5). `calm validate` rejects a control without an evidence reference (checked with 1.78.0), and a placeholder would pass and look like evidence | Leave such controls out of the CALM file. List the selected controls in the design document until evidence exists | 5 |
+| 16 | **Review results** (study 6). The skills say `pass`, `fail`, `unknown`; the CALM decorator says `met`, `not-met`, `pending`. Which is the source? | The skills' words, in the Markdown review. Write a decorator only on request: pass to met, fail to not-met, unknown to pending. `not-applicable` needs a reason and a person who decided it | 3 |
+| 17 | **Designs with several patterns** (study 7). Each pattern fixes its exact parts, so a combined design fails against any single one | Validate without a pattern by default. On request, write one composite project pattern, as arch-clam's guide recommends | 5 |
