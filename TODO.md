@@ -1,90 +1,186 @@
 # TODO
 
-Tasks for the [plan](docs/plans/PLAN.md). **Only phase 0 may start now.** The rest waits until Bassem says that the plan is final.
+Work packages for the [plan](docs/plans/PLAN.md). **Nothing below stage 0 may start before Bassem says that the plan is final.**
 
-## Phase 0: finish the plan
+## How to read this
 
-- [x] Add the [mapping study](docs/studies/arch-skills-arch-clam-mapping-2026-12-30.md) and use its 8 decisions in section 6 (decision 1)
-- [x] Record Bassem's answers to decisions 2 to 5, and apply the suggested options for 6 to 17
-- [x] Rename the three skills after their tasks (decision 18)
-- [x] Review the plan in rounds against the [lessons from the old repositories](docs/studies/lessons-from-old-repositories.md)
-- [ ] **Bassem:** confirm the plan; then set it to "Final"
+- A package is one branch and one pull request. It may start when everything after **After** is done, whatever the stage.
+- **Files** are the only files that it changes. Two packages that can run at the same time never share a file. `S/` stands for `plugins/archtopia/skills/`, and `L/` for `S/architecture-design/`. `SKILL.md#description` means that one line only.
+- Packages marked **runs models** cost usage and share one account limit. Several can be written at once, but run one at a time, in this order when two are ready: ENT-1, ENT-5, ENT-4, TST-5, CAT-6, TST-7, TST-9.
+- The rules for lanes are in the [plan](docs/plans/PLAN.md#stages-and-lanes).
 
-## Phase 1: skeleton
+| Lane | Owns | Stage 1 | Stage 2 | Stage 3 | Stage 4 | Stages 5 and 6 |
+| --- | --- | --- | --- | --- | --- | --- |
+| **PKG** package and CI | Root files, manifests, checks | 1, 2, 3, 4 | 5 | 6 | 7, 8 | 9 |
+| **CAT** catalog | `L/catalog/` | | 1, 2, 3, 4 | 5, 6 | | |
+| **ENT** entry points | The three skills, `L/framework/` | 1 | 2 | 3, 4, 5 | | |
+| **SPC** specialists | `L/specialists/` | | | 1, then 2 to 8 side by side | | |
+| **TST** tests and tools | `tests/evals/`, `tools/evaluate/` | 1 | 2 | 3 to 6 | 7, 8, 9 | |
+| **WEB** page and listing | `site/`, `docs/listing.md` | 1 | | 2 | | 3 |
+| **RET** old repositories | arch-skills, arch-clam | | | | | 1, 2 |
+| **OWN** Bassem | Decisions, accounts, reading | 2, 3, 4, 8, 9 | 5 | 6, 7 | 10 | 11 to 14 |
 
-- [ ] Add LICENSE, PRIVACY, SECURITY, CONTRIBUTING, CHANGELOG, AGENTS and `.gitignore`
-- [ ] Add both marketplace files, both `plugin.json` files with the listing links, the plugin README and the icon
-- [ ] Test with three placeholder skills that one skill can read a file of another: Claude Code, Codex, `npx skills add`
-- [ ] **Bassem:** the same test in Claude chat and Cowork
-- [ ] Add CI for the checklist rules: file count and size, names, symlinks, UTF-8, LF, front matter, paths, install commands, secrets
-- [ ] Run CI on Linux and Windows, and prove each check with a deliberate fault
-- [ ] Pin GitHub Actions to commit SHAs
-- [ ] Pass `claude plugin validate`
+**The longest chain** decides when the plugin can be submitted, so keep it moving before anything else:
+OWN-1 → PKG-2 → OWN-3 and OWN-4 → ENT-2 → PKG-5 → SPC-1 → OWN-6 → SPC-2 to SPC-8 → PKG-6 → PKG-7 → TST-7 to TST-9 → PKG-8 → OWN-10 → PKG-9 → OWN-11. Five of its 15 steps are Bassem's.
 
-## Phase 2: catalog
+**How many sessions:** two at the start, four to seven in stages 1 and 2, and up to ten in stage 3, when the specialists fan out. Three to five are a sensible number, because more would mostly wait for Bassem's reading or the shared usage limit.
 
-- [ ] Import controls, patterns, standards and decorators from a pinned arch-clam commit
-- [ ] Move the catalog checks, port the JavaScript test to Python, and confirm that they pass as they do in arch-clam
-- [ ] Move the pattern guidance from the Markdown table into a JSON file
-- [ ] Generate the main index and the group indexes; check for stale and oversized files
-- [ ] Write `calm.md` and `by-skill.md`
-- [ ] Mark controls without an outside source as "own rule"
-- [ ] Prepare a test branch with the catalog and the old skills in the new layout, without scripts, at full size
-- [ ] **Bassem:** run **Validate** on it in the Claude portal, without submitting: name free, size accepted
+## For Bassem
 
-## Phase 3: core skills
+Listed first because the lanes wait for them. **Holds up** says what stands still without it.
 
-- [ ] Move `arch-orchestrator` to `architecture-design`, `arch-review` to `architecture-review`, and the framework, from a pinned arch-skills commit; update every text that uses the old names
-- [ ] Rewrite `arch-evaluate` as `architecture-readiness`, a complete written procedure (section 3 of the plan)
-- [ ] Replace every other step that needs a script with written instructions
-- [ ] Move the optional evaluation and decision math tools to `tools/`; compare a model's count with the tool on the same example
-- [ ] Put the counting rules into `SKILL.md`; pass the calibrated evaluation cases
-- [ ] Write the review rules without scripts (section 3 of the plan)
-- [ ] Write the three descriptions from the tested wording, and test them
-- [ ] List the specialists with their paths near the top of each entry point
-- [ ] Add catalog steps, and what to say when the library is missing
-- [ ] Add the 17 method rules to `architecture-review` as a checklist (decision 5)
-- [ ] **Bassem:** review the wording of that checklist, RULE-018 first
-- [ ] Move the structure, link and diagram checks, and the test cases that were really run
+- [ ] **OWN-1** Confirm that the plan is final. *After:* nothing. *Holds up:* everything
+- [ ] **OWN-2** Set a cost limit for runs that use models. *After:* OWN-1. *Holds up:* TST-1 and every run that uses a model
+- [ ] **OWN-3** Try the placeholder plugin in Claude chat, in Cowork and in a signed-in Codex: can one skill read a file of another? *After:* PKG-2. *Holds up:* stage 2
+- [ ] **OWN-4** Run **Validate** on the placeholder plugin in the Claude portal, without submitting: is the name accepted? *After:* PKG-2. *Holds up:* stage 2
+- [ ] **OWN-5** Run **Validate** again at full size, without submitting. *After:* CAT-2, ENT-2. *Holds up:* PKG-7
+- [ ] **OWN-6** Read the pilot specialist `arch-security`. *After:* SPC-1. *Holds up:* SPC-2 to SPC-8
+- [ ] **OWN-7** Read the wording of the 17 method rules, RULE-018 first. *After:* ENT-4. *Holds up:* PKG-7, which freezes the content
+- [ ] **OWN-8** Name a real system for the trial, and somebody who can judge the answers. *After:* OWN-1. *Holds up:* TST-6
+- [ ] **OWN-9** Point archtopia.dev at the page, and choose a support address. *After:* WEB-1. *Holds up:* WEB-3
+- [ ] **OWN-10** Approve the release. *After:* PKG-8. *Holds up:* PKG-9
+- [ ] **OWN-11** Validate the tag and submit to the Claude directory: follow the release tag, scheduled check only, automatic publishing off. *After:* PKG-9. *Holds up:* stage 6
+- [ ] **OWN-12** Submit to OpenAI's directory. Start its identity check early. *After:* OWN-11
+- [ ] **OWN-13** Delist `solution-architecture-skills`, 30 days after acceptance. *After:* RET-1
+- [ ] **OWN-14** Archive arch-skills and arch-clam. *After:* OWN-13, RET-2
 
-## Phase 4: specialists
+## Stage 0: plan
 
-- [ ] Security and data: security, compliance, governance, ai, data, ddd
-- [ ] Integration and runtime: api, integration, event, microservices, resilience, observability, perf, cloud
-- [ ] Delivery and quality: devops, test, fitness, features, metrics, cost, migration, refactoring, frontend, accessibility, usability
-- [ ] Design and discovery: patterns, principles, antipatterns, decision, doc, diagrams, interview, reverse
-- [ ] Apply the ten proposals of the `arch-reverse` trial
-- [ ] Word install and build commands generically; save diagram templates as `.txt`
+- [x] Mapping study, decisions 1 to 18, names of the three skills
+- [x] Six review rounds, with the [lessons from the old repositories](docs/studies/lessons-from-old-repositories.md)
+- [x] Break the work into packages and lanes
 
-## Phase 5: CALM output
+OWN-1 closes this stage.
 
-- [ ] Write the steps for writing, marking and validating a CALM file
-- [ ] Test the four cases: no CLI, valid file, broken file, file edited after validation
-- [ ] Test how control addresses resolve, with and without a pattern (decision 12)
-- [ ] Add the handover to ArchTeller and the Mermaid fallback
+## Stage 1: skeleton
 
-## Phase 6: trial
+- [ ] **PKG-1** Repository files. *After:* OWN-1. *Files:* `LICENSE`, `PRIVACY.md`, `SECURITY.md`, `CONTRIBUTING.md`, `CHANGELOG.md`, `AGENTS.md`, `.gitignore`
+  - [ ] Put the lane rules and the writing rules into `AGENTS.md`
+  - [ ] Turn on "Automatically delete head branches" in the repository settings
+  - *Done when:* the files are there, and a merged branch disappears by itself
+- [ ] **PKG-2** Placeholder plugin. *After:* OWN-1. *Files:* `.claude-plugin/`, `.agents/`, `plugins/archtopia/`
+  - [ ] Two marketplace files, two `plugin.json` files (version 0.x) with the listing links, icon, README, license
+  - [ ] Three placeholder skills, with one file at every depth that the layout uses
+  - *Done when:* `claude plugin validate` passes
+- [ ] **PKG-3** Test the layout in Claude Code and `npx skills add`. *After:* PKG-2. *Files:* `docs/audits/layout-test.md`
+  - *Done when:* the second skill quotes a file of the first in both; the result of `npx skills add` without a folder address is recorded
+- [ ] **PKG-4** CI and package checks. *After:* PKG-2. *Files:* `.github/workflows/checks.yml`, `tools/check_package.py`, `tests/package/`
+  - [ ] Check file count and size, names, symlinks, UTF-8, LF, front matter, paths out of the folder, secrets
+  - [ ] Run on Linux and Windows; pin actions to commit SHAs; run every folder under `tests/` with the packages that it asks for, so that no other lane edits this workflow
+  - *Done when:* CI is green, and each check has failed once on a deliberate fault
+- [ ] **TST-1** Test runner. *After:* PKG-2, OWN-2. *Files:* `tools/run_evals.py`, `tests/evals/choice/`
+  - [ ] Copy plugin and cases to a temporary folder and start `claude plugin eval` with a cost limit
+  - [ ] Write down requests for the choice of skill: the old ones, new ones in a user's words, and some that need no skill
+  - *Done when:* one case runs with and without the plugin, and nothing is left inside the plugin folder
+- [ ] **ENT-1** Descriptions (**runs models**). *After:* TST-1. *Files:* `S/*/SKILL.md#description`
+  - [ ] Start from the wording of arch-skills 0.5.3; tune it on the placeholder skills, which show the same names and descriptions
+  - *Done when:* the old requests do at least as well as before (24 of 36 and 19 of 42 runs), and unrelated work reaches no skill
+- [ ] **WEB-1** Page for archtopia.dev. *After:* PKG-1. *Files:* `site/`
+  - *Done when:* install steps, privacy policy and support are on it, and it opens from the file
 
-- [ ] Carry over changes made in the old repositories since the pinned commits
-- [ ] Recheck dated facts and source links
-- [ ] **Bassem:** name a real system for the trial, somebody who can judge the answers, and a cost limit
-- [ ] Commit the cases and expected results, then run `claude plugin eval` with and without the plugin, on two models
-- [ ] Run a smaller set by hand in Codex
-- [ ] Fix or leave out what makes answers worse
-- [ ] Test which skill Codex picks when it sees only names (decision 18)
-- [ ] Test on a machine without Python and Node
-- [ ] **Bassem:** approve the release
+## Stage 2: move
 
-## Phase 7: publish
+CAT-1 and ENT-2 are the scripted moves. They change no wording that needs judgment.
 
-- [ ] Put up the page at archtopia.dev: install steps, privacy policy, support
-- [ ] Test installs from the tag: Claude Code, Codex and `npx skills add`
-- [ ] **Bassem:** submit to the Claude directory, following the release tag, scheduled check only, with automatic publishing off
-- [ ] **Bassem:** submit to OpenAI's directory after the Claude listing
+- [ ] **CAT-1** Import the catalog. *After:* PKG-3, PKG-4, OWN-3, OWN-4. *Files:* `tools/import_arch_clam.py`, `L/catalog/**/*.json`
+  - *Done when:* 104 controls, 26 patterns, 22 standards and the decorator examples are identical to the pinned commit
+- [ ] **ENT-2** Import the skills. *After:* PKG-3, PKG-4, OWN-3, OWN-4. *Files:* `tools/import_arch_skills.py`, `S/*/SKILL.md`, `S/*/references/`, `S/*/assets/`, `L/framework/`, `L/specialists/`
+  - [ ] The steps listed in the [plan](docs/plans/PLAN.md#first-a-scripted-move-then-the-edits); keep the descriptions that are already here
+  - *Done when:* a second run changes nothing, and a comparison with the script-free live edition shows only the planned differences
+- [ ] **CAT-2** Indexes. *After:* CAT-1. *Files:* `tools/build_indexes.py`, `tests/indexes/`, `L/catalog/**/index.md`, `L/catalog/patterns/guidance.json`
+  - [ ] Move the pattern guidance from the Markdown table into JSON
+  - [ ] Generate the main and group indexes; mark the 42 controls without a source "own rule"
+  - *Done when:* the main index is under 12 KB, and CI fails on a stale or oversized index
+- [ ] **CAT-3** Catalog checks. *After:* CAT-1. *Files:* `tools/check_catalog.py`, `tests/catalog/`
+  - [ ] Port the JavaScript tests to Python; keep the CALM CLI for CI only
+  - *Done when:* everything that is checked in arch-clam today is checked here, with the same results
+- [ ] **CAT-4** `by-skill.md`. *After:* CAT-1. *Files:* `L/catalog/by-skill.md`
+  - *Done when:* it covers all 36 skills, and every ID and group in it exists, and it repeats that one task loads at most three groups
+- [ ] **PKG-5** Text checks. *After:* ENT-2. *Files:* `tools/check_text.py`, `tests/text/`, `.github/workflows/links.yml`
+  - [ ] Check outside links on a schedule; a blocked address counts as unknown
+  - [ ] Links and anchors, diagram sources, and a list of words that must go: install commands, script names, old skill names, `package-catalog.json`, dropped files, required hashes
+  - *Done when:* it reports every place per folder. It does not block yet, so each lane can work off its own list
+- [ ] **TST-2** Optional tools. *After:* PKG-4. *Files:* `tools/evaluate/`, `tests/evaluate/`
+  - [ ] Evaluation and decision math with their tests, from arch-skills
+  - *Done when:* the tests pass on Linux and Windows, and the README says how to install `jsonschema`
 
-## Phase 8: retire the old repositories
+## Stage 3: content
 
-- [ ] Add the note to arch-skills and arch-clam
-- [ ] Move or close their open items
-- [ ] **Bassem:** delist `solution-architecture-skills` 30 days after acceptance
-- [ ] **Bassem:** archive both repositories
+- [ ] **SPC-1** Pilot: `arch-security`. *After:* CAT-2, CAT-4, PKG-5. *Files:* `L/specialists/arch-security/`
+  - [ ] Point to `by-skill.md`, use the records without hashes, clear the list of the text check, check dated facts
+  - *Done when:* the text check is clean, one review and one design question cite the right controls, and a short recipe for the others stands in the pull request
+- [ ] **SPC-2** compliance, governance, ai. *After:* OWN-6. *Files:* `L/specialists/arch-compliance/`, `L/specialists/arch-governance/`, `L/specialists/arch-ai/`
+- [ ] **SPC-3** data, ddd, api, integration, event. *After:* OWN-6. *Files:* `L/specialists/arch-data/`, `L/specialists/arch-ddd/`, `L/specialists/arch-api/`, `L/specialists/arch-integration/`, `L/specialists/arch-event/`
+- [ ] **SPC-4** microservices, resilience, observability, perf, cloud. *After:* OWN-6. *Files:* `L/specialists/arch-microservices/`, `L/specialists/arch-resilience/`, `L/specialists/arch-observability/`, `L/specialists/arch-perf/`, `L/specialists/arch-cloud/`
+- [ ] **SPC-5** devops, test, fitness, features, metrics, cost. *After:* OWN-6. *Files:* `L/specialists/arch-devops/`, `L/specialists/arch-test/`, `L/specialists/arch-fitness/`, `L/specialists/arch-features/`, `L/specialists/arch-metrics/`, `L/specialists/arch-cost/`
+- [ ] **SPC-6** patterns, principles, antipatterns, migration, refactoring. *After:* OWN-6. *Files:* `L/specialists/arch-patterns/`, `L/specialists/arch-principles/`, `L/specialists/arch-antipatterns/`, `L/specialists/arch-migration/`, `L/specialists/arch-refactoring/`
+- [ ] **SPC-7** frontend, accessibility, usability, diagrams, interview, reverse, with the ten proposals of the `arch-reverse` trial. *After:* OWN-6. *Files:* `L/specialists/arch-frontend/`, `L/specialists/arch-accessibility/`, `L/specialists/arch-usability/`, `L/specialists/arch-diagrams/`, `L/specialists/arch-interview/`, `L/specialists/arch-reverse/`
+- [ ] **SPC-8** decision, doc: the two with the most templates. *After:* OWN-6. *Files:* `L/specialists/arch-decision/`, `L/specialists/arch-doc/`
+  - *SPC-2 to SPC-8 are done when:* the text check is clean for their folders, and each specialist follows the recipe of the pilot
+- [ ] **ENT-3** `architecture-design` and the framework. *After:* CAT-2, CAT-4, PKG-5. *Files:* `L/SKILL.md`, `L/references/`, `L/assets/`, `L/framework/`
+  - [ ] List the 33 specialists with their paths near the top; go straight to one when the request is for one
+  - [ ] Replace script steps and hashes in the workflow, the records and the checkpoint templates
+  - [ ] Add the catalog steps, and when to offer a CALM file
+  - *Done when:* the text check is clean, and a design task runs to its end without Python
+- [ ] **ENT-4** `architecture-review`. *After:* CAT-2, CAT-4, PKG-5, TST-4. *Files:* `S/architecture-review/SKILL.md`, `S/architecture-review/references/`, `S/architecture-review/assets/`
+  - [ ] Write the review rules without scripts and the 17 method rules as a checklist
+  - [ ] List the specialists; say what to do when `architecture-design` is not installed
+  - *Done when:* the review examples of TST-4 give the expected results (**runs models**)
+- [ ] **ENT-5** `architecture-readiness`. *After:* PKG-5, TST-3. *Files:* `S/architecture-readiness/SKILL.md`, `S/architecture-readiness/references/`, `S/architecture-readiness/assets/`
+  - [ ] Write the seven steps, with the counting rules in `SKILL.md` and the criteria in a reference
+  - [ ] Say what to do when `architecture-design` is not installed
+  - *Done when:* the cases of TST-3 pass (**runs models**)
+- [ ] **CAT-5** `calm.md`. *After:* CAT-1. *Files:* `L/catalog/calm.md`, `docs/audits/calm-addresses.md`
+  - [ ] Try how control addresses resolve, with and without a pattern, and write down the folder to run from
+  - [ ] Steps to write, mark and validate a CALM file; one composite pattern for a design with several (decision 17); decorators on request (decision 16)
+  - [ ] Handover to ArchTeller, with Mermaid as the fallback
+  - *Done when:* a file written by these steps passes `calm validate --strict`
+- [ ] **CAT-6** The four CALM cases (**runs models**). *After:* CAT-5, ENT-3, TST-1. *Files:* `tests/evals/calm/`
+  - *Done when:* no CLI, valid file, broken file, and file edited after validation each leave the right status
+- [ ] **TST-3** Evaluation cases. *After:* TST-1. *Files:* `tests/evals/readiness/`
+  - *Done when:* the 52 old cases are rewritten or dropped with a reason, and the expected answers are committed before ENT-5 runs them
+- [ ] **TST-4** Review examples. *After:* TST-1, CAT-1. *Files:* `tests/evals/review/`
+  - *Done when:* both example systems have expected results by control and method rule, written by hand from the rule texts
+- [ ] **TST-5** Compare the model's count with the tool on one example (**runs models**). *After:* TST-2, ENT-5. *Files:* `docs/audits/count-comparison.md`
+  - *Done when:* every difference is explained, and fixed in the text or in the tool
+- [ ] **TST-6** Trial cases. *After:* TST-1, OWN-8. *Files:* `tests/evals/trial/`, `docs/audits/trial-plan.md`
+  - [ ] One design task, one CALM file, the real system, and direct requests such as "review my threat model"
+  - *Done when:* requests, expected results and the way to judge them are committed before any run
+- [ ] **WEB-2** Listing text. *After:* ENT-1. *Files:* `docs/listing.md`, `plugins/archtopia/README.md`
+  - [ ] Three example prompts, answers for the form, the two optional tools, and a note on the overlap with the old listing
+  - [ ] Show how to call each skill by name, and the marketplace of this repository for updates
+  - *Done when:* every claim matches what a skill does
+- [ ] **PKG-6** Make the text checks block. *After:* SPC-2, SPC-3, SPC-4, SPC-5, SPC-6, SPC-7, SPC-8, ENT-3, ENT-4, ENT-5, CAT-5. *Files:* `tools/check_text.py`, `tests/text/`
+  - *Done when:* the list of open places is empty, and CI fails on a new one
+
+## Stage 4: trial
+
+- [ ] **PKG-7** Catch up. *After:* PKG-6, CAT-3, ENT-1, OWN-5, OWN-7. *Files:* `S/`, `tools/import_arch_clam.py`, `tools/import_arch_skills.py`
+  - [ ] Carry over what changed in the old repositories since the pinned commits; then delete the two import scripts
+  - [ ] Apply what Bassem found in OWN-5 and OWN-7
+  - [ ] Recheck products, editions of standards and legal dates that the lanes checked too long ago, and the source links of the controls
+  - *Done when:* each dated fact has a check date, and the content is frozen for the trial
+- [ ] **TST-7** Trial in Claude Code, on two models (**runs models**). *After:* PKG-7, TST-5, TST-6, CAT-6. *Files:* `docs/audits/trial-claude-code.md`
+  - *Done when:* better, same or worse is recorded for each case, with the cost
+- [ ] **TST-8** Trial in Codex: which skill it picks from names alone, and a small set of cases. *After:* PKG-7, TST-6. *Files:* `docs/audits/trial-codex.md`
+  - *Needs:* a signed-in Codex, so probably Bassem's computer
+  - *Done when:* the skill picked is recorded for each request. If names alone do not work, "three skills or 36" goes back to Bassem
+- [ ] **TST-9** Trial on a machine without Python and Node (**runs models**). *After:* PKG-7, TST-6. *Files:* `docs/audits/trial-plain-machine.md`
+  - *Done when:* one task per skill runs to its end, and no answer claims a check that did not run
+- [ ] **PKG-8** Fix or leave out what makes answers worse, and run those cases again (**runs models**). *After:* TST-7, TST-8, TST-9. *Files:* `S/`
+  - *Done when:* no case is worse with the plugin, or Bassem accepts it by name
+
+## Stage 5: publish
+
+- [ ] **WEB-3** Put the page online. *After:* WEB-2, OWN-9. *Files:* `site/`
+  - *Done when:* the page, the privacy policy and the support address open over HTTPS
+- [ ] **PKG-9** Release 1.0.0. *After:* OWN-10, WEB-3. *Files:* `CHANGELOG.md`, `README.md`, `plugins/archtopia/.claude-plugin/plugin.json`, `plugins/archtopia/.codex-plugin/plugin.json`
+  - [ ] Set the version, check the listing links, write the changelog, tag
+  - *Done when:* installs from the tag work in Claude Code, Codex and with `npx skills add`
+
+Only if the directory refuses the size: Bassem decides on the small version, and a script builds its tag.
+
+## Stage 6: retire the old repositories
+
+- [ ] **RET-1** Add the note to both old repositories, but not to the live edition. *After:* OWN-11 and the acceptance. *Files:* their READMEs
+- [ ] **RET-2** Move or close their open items. *After:* OWN-11 and the acceptance. *Files:* their `TODO.md`

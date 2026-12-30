@@ -56,10 +56,23 @@
 | 24 | Counts in documents went stale and needed tests of their own | Do not write down counts that nothing checks | 9 |
 | 25 | 42 of the 104 controls name no outside source | Say so in a finding, or add a source | 4 |
 
-## Review rounds of the plan
+## Review rounds of the plan and its tasks
 
 | Round | Question | Main changes |
 | --- | --- | --- |
 | 1 | Which lessons does the plan miss? | Skill descriptions; improvements waiting since the live text froze; review and counting rules; a real trial; a smaller version in reserve; the own marketplace for updates; a corrected size (1.2 MB, not 1 MB) |
 | 2 | Does the changed plan contradict itself or the sources? | Script cases dropped from the evaluation tests; new expected results for the review examples; the readiness skill promises no verdict; the old listing stays untouched; one version number; specialists keep their names |
-| 3 | What could still break the whole layout? | The path between two skills is tested in every host in phase 1, before anything moves |
+| 3 | What could still break the whole layout? | The path between two skills is tested in every host in stage 1, before anything moves |
+| 4 | Does the plan match the files that have to move? | Hashes that only a script can compute are replaced by revisions; three framework files stay behind; the pointers to the "package root", which will not exist, become fixed paths |
+| 5 | What stops several sessions from working at once? | A scripted move first, then edits in separate folders; shared files have one owner; one pilot specialist before the other 32 |
+| 6 | What waits for people, accounts or the outside world? | The portal checks the name in stage 1, before the move; the cost limit comes before the first model run; the page, the real system and OpenAI's identity check start early |
+
+The tasks in [TODO.md](../../TODO.md) then went through five rounds. A script read the file and tested the lanes:
+
+| Round | Question | Main changes |
+| --- | --- | --- |
+| 1 | Is each package one pull request with a clear end? | 42 packages in 7 lanes, each with its files and an exit check, and 14 steps for Bassem |
+| 2 | Do packages that can run together share a file? | One clash found and removed: the last content update now waits for the descriptions |
+| 3 | Are the dependencies right and complete? | Model runs could start without a cost limit, and the content could be frozen before Bassem had read the checklist. Both fixed; four needless dependencies removed |
+| 4 | Is the longest chain as short as it can be? | `by-skill.md` no longer waits for the indexes: 15 steps instead of 16 to the submission. The specialists are split into seven even packages after the pilot |
+| 5 | Is anything missing or listed twice? | All 33 specialists appear exactly once; every plan decision that needs work has a package; no circular dependency |

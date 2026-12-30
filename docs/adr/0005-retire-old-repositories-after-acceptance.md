@@ -22,5 +22,5 @@ arch-skills has a live listing in the Claude plugin directory. The new plugin ma
 
 ## Consequences
 
-- Until then, urgent fixes may be needed in two places. Phase 6 compares the old repositories with the pinned commits.
+- Until then, urgent fixes may be needed in two places. Stage 4 compares the old repositories with the pinned commits.
 - For a while both plugins offer skills for the same tasks; the note tells users to remove the old one.
