@@ -1,0 +1,325 @@
+/* Archtopia site. No web fonts and no outside files: the privacy page says so. */
+
+:root {
+  color-scheme: light dark;
+  --teal: #123e42;
+  --teal-text: #d9e8e5;
+  --stone: #f4ecdc;
+  --keystone: #ff8a4c;
+  --page: #f3f8f7;
+  --ink: #17292b;
+  --quiet: #4a6063;
+  --link: #0b5f66;
+  --line: #bfd0ce;
+  --code: #e2ecea;
+  /* Optima and Candara take their shapes from letters cut in stone. */
+  --font: Optima, Candara, "Gill Sans Nova", Calibri, "Noto Sans", sans-serif;
+  --mono: ui-monospace, "Cascadia Code", Menlo, Consolas, "DejaVu Sans Mono", monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #0a2326;
+    --ink: #dfebe9;
+    --quiet: #a3bab8;
+    --link: #84d3d3;
+    --line: #2c5054;
+    --code: #15383c;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font: 1.125rem/1.6 var(--font);
+  overflow-wrap: break-word;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+p,
+ul,
+dl,
+pre {
+  margin: 0;
+}
+
+p,
+dd,
+li {
+  text-wrap: pretty;
+}
+
+a {
+  color: var(--link);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  text-decoration-thickness: 3px;
+}
+
+:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+code,
+pre {
+  font-family: var(--mono);
+  font-size: 0.9375rem;
+}
+
+.wrap {
+  width: min(66rem, 100% - 2.5rem);
+  margin-inline: auto;
+}
+
+.skip {
+  position: absolute;
+  left: 1rem;
+  top: -5rem;
+  z-index: 2;
+  padding: 0.5rem 1rem;
+  background: var(--stone);
+  color: var(--teal);
+}
+
+.skip:focus {
+  top: 1rem;
+  outline-color: var(--keystone);
+}
+
+/* Teal band at the top of both pages */
+
+.band {
+  background: var(--teal);
+  color: var(--teal-text);
+}
+
+.band a {
+  color: inherit;
+}
+
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem 1.5rem;
+  padding-block: 1.25rem;
+}
+
+.name {
+  font-size: 1.375rem;
+  font-weight: 700;
+  color: var(--stone);
+}
+
+.band a.name {
+  color: var(--stone);
+  text-decoration: none;
+}
+
+.bar ul {
+  display: flex;
+  gap: 1.25rem;
+  padding: 0;
+  list-style: none;
+}
+
+.bar li a {
+  display: inline-block;
+  padding-block: 0.375rem;
+}
+
+/* The arch. Its feet stand on the lower edge of the band. */
+
+.arch {
+  display: block;
+  width: 15rem;
+  margin: 1rem auto 0;
+}
+
+.arch .stone {
+  fill: var(--stone);
+}
+
+.arch .key {
+  fill: var(--keystone);
+}
+
+.opening {
+  padding-block: 2rem 3rem;
+  text-align: center;
+}
+
+.opening h1 {
+  color: var(--stone);
+  font-size: clamp(2.125rem, 9vw, 3.25rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+}
+
+.opening p {
+  max-width: 33rem;
+  margin: 1.25rem auto 0;
+  text-wrap: balance;
+}
+
+.opening .status {
+  color: var(--stone);
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+/* Wide enough: the text moves into the opening of the arch. */
+
+@media (min-width: 62rem) {
+  .hero {
+    position: relative;
+    width: min(66rem, 100% - 2.5rem);
+    margin-inline: auto;
+  }
+
+  .arch {
+    width: 100%;
+    margin: 0;
+  }
+
+  .opening {
+    position: absolute;
+    inset: 46% 17% auto;
+    width: auto;
+    padding: 0;
+  }
+
+  .opening h1 {
+    font-size: min(3rem, 4.6vw);
+  }
+}
+
+/* Sections: heading on the left, text on the right */
+
+section {
+  padding-block: 3rem;
+  border-top: 1px solid var(--line);
+}
+
+main > section:first-of-type {
+  border-top: 0;
+}
+
+section h2 {
+  font-size: 1.75rem;
+}
+
+.body {
+  max-width: 42rem;
+  margin-top: 1.25rem;
+}
+
+@media (min-width: 62rem) {
+  section {
+    display: grid;
+    grid-template-columns: 18rem minmax(0, 1fr);
+    gap: 3rem;
+    padding-block: 4rem;
+  }
+
+  .body {
+    margin-top: 0.25rem;
+  }
+}
+
+.body > * + * {
+  margin-top: 1.25rem;
+}
+
+.body h3 {
+  margin-top: 2rem;
+  font-size: 1.25rem;
+}
+
+.body h3 + *,
+.body pre + pre {
+  margin-top: 0.5rem;
+}
+
+.body ul {
+  padding-left: 1.25rem;
+}
+
+.body li + li {
+  margin-top: 0.5rem;
+}
+
+dt {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+dd {
+  margin: 0.125rem 0 0;
+}
+
+dd + dt {
+  margin-top: 1.25rem;
+}
+
+pre {
+  padding: 0.875rem 1rem;
+  background: var(--code);
+  border-radius: 4px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* Privacy page */
+
+.title {
+  padding-block: 1.5rem 3rem;
+}
+
+.title h1 {
+  color: var(--stone);
+  font-size: clamp(2.125rem, 9vw, 3.25rem);
+  line-height: 1.1;
+}
+
+.title p {
+  max-width: 42rem;
+  margin-top: 1rem;
+}
+
+footer {
+  border-top: 1px solid var(--line);
+  padding-block: 2rem 3rem;
+  color: var(--quiet);
+}
+
+footer p + p {
+  margin-top: 0.5rem;
+}
