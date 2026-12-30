@@ -46,7 +46,7 @@ archtopia/
 │       │       ├── calm.md                how to write, mark and validate CALM output
 │       │       ├── controls/<group>/index.md, *.requirement.json
 │       │       ├── patterns/<group>/index.md, *.pattern.json
-│       │       ├── standards/index.md, <group>/*.standard.json
+│       │       ├── standards/index.md, <group>/*.standard.json, decorators/<group>/*.standard.json
 │       │       └── decorators/index.md, <group>/*.decorator.json, examples/
 │       ├── architecture-review/SKILL.md  references/  assets/
 │       └── architecture-readiness/SKILL.md  references/  assets/
@@ -203,7 +203,7 @@ Rules for working in lanes:
 - `by-skill.md` alone says what a specialist loads. The specialists point to it and do not repeat it.
 - One specialist, `arch-security`, is done first and read by Bassem. The other 32 follow its form.
 - Runs that cost model usage share one account limit, so only one package runs them at a time.
-- Each package ticks only its own lines in `TODO.md`. The changelog is written once, at the release.
+- A package does not change `TODO.md`. Its lines are ticked on `main` after the merge. The changelog is written once, at the release.
 
 ### The trial
 

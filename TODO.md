@@ -5,6 +5,7 @@ Work packages for the [plan](docs/plans/PLAN.md). The plan is final since 2026-1
 ## How to read this
 
 - A package is one branch and one pull request. It may start when everything after **After** is done, whatever the stage.
+- A tick means merged. Ticks are made on `main` after the merge, not in the pull request, so that parallel branches do not collide here. A package that waits only for a merge can already be built on.
 - **Files** are the only files that it changes. Two packages that can run at the same time never share a file. `S/` stands for `plugins/archtopia/skills/`, and `L/` for `S/architecture-design/`. `SKILL.md#description` means that one line only.
 - Packages marked **runs models** cost usage and share one account limit. Several can be written at once, but run one at a time, in this order when two are ready: ENT-1, ENT-5, ENT-4, TST-5, CAT-6, TST-7, TST-9.
 - The rules for lanes are in the [plan](docs/plans/PLAN.md#stages-and-lanes).
@@ -18,7 +19,7 @@ Work packages for the [plan](docs/plans/PLAN.md). The plan is final since 2026-1
 | **TST** tests and tools | `tests/evals/`, `tools/evaluate/` | 1 | 2 | 3 to 6 | 7, 8, 9 | |
 | **WEB** page and listing | `site/`, `docs/listing.md` | 1 | | 2 | | 3 |
 | **RET** old repositories | arch-skills, arch-clam | | | | | 1, 2 |
-| **OWN** Bassem | Decisions, accounts, reading | 2, 3, 4, 8, 9 | 5 | 6, 7 | 10 | 11 to 14 |
+| **OWN** Bassem | Decisions, accounts, reading | 2, 3, 4, 8, 9, 15 | 5 | 6, 7 | 10 | 11 to 14 |
 
 **The longest chain** decides when the plugin can be submitted, so keep it moving before anything else:
 OWN-1 → PKG-2 → OWN-3 and OWN-4 → ENT-2 → PKG-5 → SPC-1 → OWN-6 → SPC-2 to SPC-8 → PKG-6 → PKG-7 → TST-7 to TST-9 → PKG-8 → OWN-10 → PKG-9 → OWN-11. Five of its 15 steps are Bassem's.
@@ -43,6 +44,7 @@ Listed first because the lanes wait for them. **Holds up** says what stands stil
 - [ ] **OWN-12** Submit to OpenAI's directory. Start its identity check early. *After:* OWN-11
 - [ ] **OWN-13** Delist `solution-architecture-skills`, 30 days after acceptance. *After:* RET-1
 - [ ] **OWN-14** Archive arch-skills and arch-clam. *After:* OWN-13, RET-2
+- [ ] **OWN-15** In the repository settings, turn on "Automatically delete head branches" and "Private vulnerability reporting". *After:* OWN-1. *Holds up:* nothing; until then merged branches are deleted by hand
 
 ## Stage 0: plan
 
@@ -56,8 +58,7 @@ OWN-1 closed this stage.
 
 - [ ] **PKG-1** Repository files. *After:* OWN-1. *Files:* `LICENSE`, `PRIVACY.md`, `SECURITY.md`, `CONTRIBUTING.md`, `CHANGELOG.md`, `AGENTS.md`, `.gitignore`
   - [ ] Put the lane rules and the writing rules into `AGENTS.md`
-  - [ ] Turn on "Automatically delete head branches" in the repository settings
-  - *Done when:* the files are there, and a merged branch disappears by itself
+  - *Done when:* the files are there, and their links resolve
 - [ ] **PKG-2** Placeholder plugin. *After:* OWN-1. *Files:* `.claude-plugin/`, `.agents/`, `plugins/archtopia/`
   - [ ] Two marketplace files, two `plugin.json` files (version 0.x) with the listing links, icon, README, license
   - [ ] Three placeholder skills, with one file at every depth that the layout uses
