@@ -1,0 +1,22 @@
+{
+  "name": "archtopia",
+  "version": "0.1.0",
+  "description": "Text-only skills for software architecture: design a solution architecture, review a design, and report which readiness gates a baseline meets. In preparation: this version holds placeholder skills that only test the plugin layout.",
+  "author": {
+    "name": "Bassem Zohdy"
+  },
+  "homepage": "https://github.com/bassemZohdy/archtopia",
+  "repository": "https://github.com/bassemZohdy/archtopia",
+  "license": "MIT",
+  "keywords": [
+    "architecture",
+    "software-architecture",
+    "design-review",
+    "adr",
+    "agent-skills"
+  ],
+  "icon": "./.claude-plugin/icon.png",
+  "documentationUrl": "https://github.com/bassemZohdy/archtopia#readme",
+  "supportUrl": "https://github.com/bassemZohdy/archtopia/issues",
+  "privacyPolicyUrl": "https://github.com/bassemZohdy/archtopia/blob/main/PRIVACY.md"
+}

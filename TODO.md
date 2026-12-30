@@ -58,9 +58,9 @@ OWN-1 closed this stage.
   - [ ] Put the lane rules and the writing rules into `AGENTS.md`
   - [ ] Turn on "Automatically delete head branches" in the repository settings
   - *Done when:* the files are there, and a merged branch disappears by itself
-- [ ] **PKG-2** Placeholder plugin. *After:* OWN-1. *Files:* `.claude-plugin/`, `.agents/`, `plugins/archtopia/`
-  - [ ] Two marketplace files, two `plugin.json` files (version 0.x) with the listing links, icon, README, license
-  - [ ] Three placeholder skills, with one file at every depth that the layout uses
+- [x] **PKG-2** Placeholder plugin. *After:* OWN-1. *Files:* `.claude-plugin/`, `.agents/`, `plugins/archtopia/`
+  - [x] Two marketplace files, two `plugin.json` files (version 0.x) with the listing links, icon, README, license
+  - [x] Three placeholder skills, with one file at every depth that the layout uses
   - *Done when:* `claude plugin validate` passes
 - [ ] **PKG-3** Test the layout in Claude Code and `npx skills add`. *After:* PKG-2. *Files:* `docs/audits/layout-test.md`
   - *Done when:* the second skill quotes a file of the first in both; the result of `npx skills add` without a folder address is recorded

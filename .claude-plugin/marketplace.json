@@ -1,0 +1,14 @@
+{
+  "name": "archtopia",
+  "description": "Archtopia: text-only skills for software architecture. In preparation.",
+  "owner": {
+    "name": "Bassem Zohdy"
+  },
+  "plugins": [
+    {
+      "name": "archtopia",
+      "source": "./plugins/archtopia",
+      "description": "Text-only skills for software architecture: design a solution architecture, review a design, and report which readiness gates a baseline meets. In preparation: this version holds placeholder skills that only test the plugin layout."
+    }
+  ]
+}
