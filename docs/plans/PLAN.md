@@ -131,7 +131,7 @@ The scripts stay in `tools/` until the last comparison with the old repositories
 
 The live edition could not be changed, so improvements piled up (lesson 2). All of them go in now:
 
-- The ten wording proposals of the [`arch-reverse` trial](https://github.com/bassemZohdy/arch-skills/blob/main/docs/audits/2026-12-25-arch-reverse-trial.md#where-the-instructions-fall-short), such as a fixed layout for the result.
+- The ten wording proposals of the [`arch-reverse` trial](https://github.com/bassemZohdy/arch-skills/blob/main/docs/audits/2026-12-25-arch-reverse-trial.md#where-the-instructions-fall-short), such as a fixed layout for the result. They are part of the lane for [reverse engineering](#reverse-engineering-for-code-at-any-stage).
 - The clearer way to find a bundled specialist, from the [trial of skill choice](https://github.com/bassemZohdy/arch-skills/blob/main/docs/audits/2026-12-25-skill-choice-trial.md#proposals).
 - Package-manager and build commands in `arch-api`, `arch-devops`, `arch-doc` and `arch-fitness` worded generically. They are examples for the user's project, and the plugin runs none of them (lesson 3).
 
@@ -180,6 +180,28 @@ The review scripts do not move, but the rules that their trials produced do (les
 - In a repeated review, keep an earlier "does not apply" only while the text that it cites is still there.
 - An accepted decision record is not rewritten. A new one replaces it, once somebody with authority accepts it.
 
+### Reverse engineering, for code at any stage
+
+`arch-reverse` builds the architecture from existing code. Bassem asked for this to work on code that is finished, half built or barely started ([decision 19](#10-decisions)). The old text assumes a finished system, and its trial used three finished programs. So it gets its own lane, REV:
+
+- **The stage is found, not assumed.** The skill reads it from the code, part by part, because one project can hold finished and unfinished parts. It asks only when the answer changes the result.
+- **Two separate marks.** *How do we know?* `observed`, `inferred` or `unknown`, as today. *How far is it built?*
+
+| Mark | Meaning |
+| --- | --- |
+| `built` | The code is there and something uses it |
+| `partly built` | A stub, a "to do", a fixed return value, or code that nothing calls yet |
+| `planned` | Only a document, a comment or an interface names it |
+| `missing` | The code needs it, but it is not in the files. It may be unbuilt or just not included, so the skill asks |
+
+- **Unfinished is not a defect.** The result describes what is there. It does not count an unbuilt part as a finding or fill the gap with a typical architecture.
+- **Diagrams show the difference:** planned and missing parts are drawn dashed and labelled.
+- **It leads into a design.** For an early skeleton the result is short: what exists, what the code already fixes, and the open questions. `architecture-design` can go on from there when the user wants it. What it then proposes stays separate from what the code shows.
+- The ten proposals of the old trial go in too, among them one fixed layout for the result. The marks stand in the Markdown result, and the JSON record format does not change.
+- As before, it only reads. It does not run the project's code or install anything.
+
+**A specialist, not a fourth public skill.** Decision 2 allows more than three only for a limitation, and none is shown for this task. For a skeleton, recovering and designing are one conversation, so a separate skill would split it. The description of `architecture-design` names the task. Codex is the risk, because it shows only names: TST-8 tests requests about existing code there. If they do not reach `architecture-design`, a fourth skill goes to Bassem.
+
 ### Stages and lanes
 
 Work runs in **lanes** that own separate folders, so several sessions can work at once without touching the same file. **Stages** are the points where all lanes have to agree. A package starts as soon as the packages it names are done; it does not wait for the whole stage. The packages, their order and their files are in [TODO.md](../../TODO.md).
@@ -201,7 +223,7 @@ Rules for working in lanes:
 - One package is one branch and one pull request. It changes only the files that it lists.
 - A shared file has one owner lane. Another lane that needs a change there asks for it in its pull request.
 - `by-skill.md` alone says what a specialist loads. The specialists point to it and do not repeat it.
-- One specialist, `arch-security`, is done first and read by Bassem. The other 32 follow its form.
+- One specialist, `arch-security`, is done first and read by Bassem. The others follow its form; `arch-reverse` has its own lane and text.
 - Runs that cost model usage share one account limit, so only one package runs them at a time.
 - A package does not change `TODO.md`. Its lines are ticked on `main` after the merge. The changelog is written once, at the release.
 
@@ -465,6 +487,7 @@ No decision is open.
 | 4 | Language of the helpers | Pick the more suitable one, Python or TypeScript | Python, in `tools/` ([ADR-0006](../adr/0006-python-for-optional-tools-and-ci.md)) |
 | 5 | The 42 review rules | Tune it based on the study, use the suggested option | The rule catalog does not ship. 7 rules: the control is used. 17 method rules: a checklist in `architecture-review`. 13 partial matches and 5 candidates for new controls: after version 1 |
 | 18 | Names of the three skills | Rename them after their tasks | `architecture-design` (was `arch-orchestrator`), `architecture-review` (was `arch-review`) and `architecture-readiness` (was `arch-evaluate`). Reason: Codex CLI shows the model only names ([Codex guide](https://learn.chatgpt.com/docs/build-skills.md)) |
+| 19 | Reverse engineering | A lane of its own: analyse existing code at any stage, finished or not, and build the architecture from it | [Section 3](#reverse-engineering-for-code-at-any-stage), lane REV. It stays a specialist of `architecture-design`; that part is a proposal that follows from decision 2 |
 
 The 17 method rules are RULE-002 to 005, 008, 009, 014, 018 to 020, 032, 033, 036, 037 and 040 to 042. The 5 candidates are RULE-010, 015, 025, 030 and 039. For the review of the wording, start with RULE-018, which confused two trial runs, and then the other seven that rest only on the old repository's own notes: RULE-019, 020, 032, 033 and 040 to 042 (lesson 14).
 

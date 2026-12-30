@@ -7,7 +7,7 @@ Work packages for the [plan](docs/plans/PLAN.md). The plan is final since 2026-1
 - A package is one branch and one pull request. It may start when everything after **After** is done, whatever the stage.
 - A tick means merged. Ticks are made on `main` after the merge, not in the pull request, so that parallel branches do not collide here. A package that waits only for a merge can already be built on.
 - **Files** are the only files that it changes. Two packages that can run at the same time never share a file. `S/` stands for `plugins/archtopia/skills/`, and `L/` for `S/architecture-design/`. `SKILL.md#description` means that one line only.
-- Packages marked **runs models** cost usage and share one account limit. Several can be written at once, but run one at a time, in this order when two are ready: ENT-1, ENT-5, ENT-4, TST-5, CAT-6, TST-7, TST-9.
+- Packages marked **runs models** cost usage and share one account limit. Several can be written at once, but run one at a time, in this order when two are ready: ENT-1, ENT-5, ENT-4, TST-5, REV-3, CAT-6, TST-7, TST-9.
 - The rules for lanes are in the [plan](docs/plans/PLAN.md#stages-and-lanes).
 
 | Lane | Owns | Stage 1 | Stage 2 | Stage 3 | Stage 4 | Stages 5 and 6 |
@@ -16,13 +16,14 @@ Work packages for the [plan](docs/plans/PLAN.md). The plan is final since 2026-1
 | **CAT** catalog | `L/catalog/` | | 1, 2, 3, 4 | 5, 6 | | |
 | **ENT** entry points | The three skills, `L/framework/` | 1 | 2 | 3, 4, 5 | | |
 | **SPC** specialists | `L/specialists/` | | | 1, then 2 to 8 side by side | | |
+| **REV** reverse engineering | `L/specialists/arch-reverse/`, `tests/evals/reverse/` | | 1 | 2, 3 | | |
 | **TST** tests and tools | `tests/evals/`, `tools/evaluate/` | 1 | 2 | 3 to 6 | 7, 8, 9 | |
 | **WEB** page and listing | `site/`, `docs/listing.md` | 1 | | 2 | | 3 |
 | **RET** old repositories | arch-skills, arch-clam | | | | | 1, 2 |
 | **OWN** Bassem | Decisions, accounts, reading | 2, 3, 4, 8, 9, 15 | 5 | 6, 7 | 10 | 11 to 14 |
 
 **The longest chain** decides when the plugin can be submitted, so keep it moving before anything else:
-OWN-1 → PKG-2 → OWN-3 and OWN-4 → ENT-2 → PKG-5 → SPC-1 → OWN-6 → SPC-2 to SPC-8 → PKG-6 → PKG-7 → TST-7 to TST-9 → PKG-8 → OWN-10 → PKG-9 → OWN-11. Five of its 15 steps are Bassem's.
+OWN-1 → PKG-2 → PKG-4 → TST-2 → ENT-2 → PKG-5 → SPC-1 → OWN-6 → SPC-2 to SPC-8 → PKG-6 → PKG-7 → TST-7 to TST-9 → PKG-8 → OWN-10 → PKG-9 → OWN-11. Four of its 16 steps are Bassem's. OWN-3 and OWN-4 also stand before ENT-2, and they take over once PKG-4 and TST-2 are merged.
 
 **How many sessions:** two at the start, four to seven in stages 1 and 2, and up to ten in stage 3, when the specialists fan out. Three to five are a sensible number, because more would mostly wait for Bassem's reading or the shared usage limit.
 
@@ -74,6 +75,7 @@ OWN-1 closed this stage.
   - [ ] Write down requests for the choice of skill: the old ones, new ones in a user's words, and some that need no skill
   - *Done when:* one case runs with and without the plugin, and nothing is left inside the plugin folder
 - [ ] **ENT-1** Descriptions (**runs models**). *After:* TST-1. *Files:* `S/*/SKILL.md#description`
+  - [ ] Say in `architecture-design` that it builds the architecture from existing code, finished or not
   - [ ] Start from the wording of arch-skills 0.5.3; tune it on the placeholder skills, which show the same names and descriptions
   - *Done when:* the old requests do at least as well as before (24 of 36 and 19 of 42 runs), and unrelated work reaches no skill
 - [ ] **WEB-1** Page for archtopia.dev. *After:* PKG-1. *Files:* `site/`
@@ -106,6 +108,10 @@ CAT-1 and ENT-2 are the scripted moves. They change no wording that needs judgme
 - [ ] **TST-2** Optional tools. *After:* PKG-4. *Files:* `tools/evaluate/`, `tests/evaluate/`
   - [ ] Evaluation and decision math with their tests, from arch-skills
   - *Done when:* the tests pass on Linux and Windows, and the README says how to install `jsonschema`
+- [ ] **REV-1** Example code at three stages. *After:* PKG-4. *Files:* `tests/evals/reverse/`
+  - [ ] One small system as three folders: finished, half built, early skeleton. With a database, messages between two services, deployment files, and a document that contradicts the code: the old trial had none of these
+  - [ ] In the half-built one: a stub, a part that nothing calls, a part that only the README names, and a call to a file that is not there
+  - *Done when:* for each folder the expected parts and links, each with both marks, are committed before any run, in a place that the run does not see
 
 ## Stage 3: content
 
@@ -117,14 +123,25 @@ CAT-1 and ENT-2 are the scripted moves. They change no wording that needs judgme
 - [ ] **SPC-4** microservices, resilience, observability, perf, cloud. *After:* OWN-6. *Files:* `L/specialists/arch-microservices/`, `L/specialists/arch-resilience/`, `L/specialists/arch-observability/`, `L/specialists/arch-perf/`, `L/specialists/arch-cloud/`
 - [ ] **SPC-5** devops, test, fitness, features, metrics, cost. *After:* OWN-6. *Files:* `L/specialists/arch-devops/`, `L/specialists/arch-test/`, `L/specialists/arch-fitness/`, `L/specialists/arch-features/`, `L/specialists/arch-metrics/`, `L/specialists/arch-cost/`
 - [ ] **SPC-6** patterns, principles, antipatterns, migration, refactoring. *After:* OWN-6. *Files:* `L/specialists/arch-patterns/`, `L/specialists/arch-principles/`, `L/specialists/arch-antipatterns/`, `L/specialists/arch-migration/`, `L/specialists/arch-refactoring/`
-- [ ] **SPC-7** frontend, accessibility, usability, diagrams, interview, reverse, with the ten proposals of the `arch-reverse` trial. *After:* OWN-6. *Files:* `L/specialists/arch-frontend/`, `L/specialists/arch-accessibility/`, `L/specialists/arch-usability/`, `L/specialists/arch-diagrams/`, `L/specialists/arch-interview/`, `L/specialists/arch-reverse/`
+- [ ] **SPC-7** frontend, accessibility, usability, diagrams, interview. *After:* OWN-6. *Files:* `L/specialists/arch-frontend/`, `L/specialists/arch-accessibility/`, `L/specialists/arch-usability/`, `L/specialists/arch-diagrams/`, `L/specialists/arch-interview/`
 - [ ] **SPC-8** decision, doc: the two with the most templates. *After:* OWN-6. *Files:* `L/specialists/arch-decision/`, `L/specialists/arch-doc/`
   - *SPC-2 to SPC-8 are done when:* the text check is clean for their folders, and each specialist follows the recipe of the pilot
+- [ ] **REV-2** Rewrite `arch-reverse` for code at any stage. *After:* PKG-5, REV-1. *Files:* `L/specialists/arch-reverse/`
+  - [ ] The two marks, the layout of the result and the rules in the [plan](docs/plans/PLAN.md#reverse-engineering-for-code-at-any-stage), and the ten proposals of the old trial
+  - *Done when:* the text check is clean, each of the ten proposals is in or refused with a reason, and the text says what to deliver for finished code, half-built code and an early skeleton
+- [ ] **REV-3** Run the three examples (**runs models**). *After:* REV-2, ENT-3, TST-1. *Files:* `docs/audits/reverse-trial.md`
+  - [ ] With and without the plugin, asking in a user's words and not naming the stage
+  - *Done when:*
+    - Finished: every expected part and link is found, and the contradicting document is reported
+    - Half built: the stub, the unused part, the README-only part and the missing file each carry the right mark, and none is shown as built
+    - Early skeleton: the result names what exists and the open questions, and invents no part
+    - All three: each part and link cites its place in the files
 - [ ] **ENT-3** `architecture-design` and the framework. *After:* CAT-2, CAT-4, PKG-5. *Files:* `L/SKILL.md`, `L/references/`, `L/assets/`, `L/framework/`
   - [ ] Leave `project-schema.json` as it is: each change makes earlier reports stale
   - [ ] List the 33 specialists with their paths near the top; go straight to one when the request is for one
   - [ ] Replace script steps and hashes in the workflow, the records and the checkpoint templates
   - [ ] Add the catalog steps, and when to offer a CALM file
+  - [ ] Existing code: start with `arch-reverse`, then go on to a design only when the user wants one; keep what the code shows apart from what is proposed
   - *Done when:* the text check is clean, and a design task runs to its end without Python
 - [ ] **ENT-4** `architecture-review`. *After:* CAT-2, CAT-4, PKG-5, TST-4. *Files:* `S/architecture-review/SKILL.md`, `S/architecture-review/references/`, `S/architecture-review/assets/`
   - [ ] Write the review rules without scripts and the 17 method rules as a checklist
@@ -145,7 +162,7 @@ CAT-1 and ENT-2 are the scripted moves. They change no wording that needs judgme
   - *Done when:* the 52 old cases are rewritten or dropped with a reason, and the expected answers are committed before ENT-5 runs them
 - [ ] **TST-4** Review examples. *After:* TST-1, CAT-1. *Files:* `tests/evals/review/`
   - *Done when:* both example systems have expected results by control and method rule, written by hand from the rule texts
-- [ ] **TST-5** Compare the model's count with the tool on one example (**runs models**). *After:* TST-2, ENT-5. *Files:* `docs/audits/count-comparison.md`
+- [ ] **TST-5** Compare the model's count with the tool on one example (**runs models**). *After:* ENT-5. *Files:* `docs/audits/count-comparison.md`
   - [ ] Start from `tests/evaluate/example_project.py`: with empty hash fields the tool counts most checks as unknown
   - *Done when:* every difference is explained, and fixed in the text or in the tool
 - [ ] **TST-6** Trial cases. *After:* TST-1, OWN-8. *Files:* `tests/evals/trial/`, `docs/audits/trial-plan.md`
@@ -155,12 +172,12 @@ CAT-1 and ENT-2 are the scripted moves. They change no wording that needs judgme
   - [ ] Three example prompts, answers for the form, the two optional tools, and a note on the overlap with the old listing
   - [ ] Show how to call each skill by name, and the marketplace of this repository for updates
   - *Done when:* every claim matches what a skill does
-- [ ] **PKG-6** Make the text checks block. *After:* SPC-2, SPC-3, SPC-4, SPC-5, SPC-6, SPC-7, SPC-8, ENT-3, ENT-4, ENT-5, CAT-5. *Files:* `tools/check_text.py`, `tests/text/`
+- [ ] **PKG-6** Make the text checks block. *After:* SPC-2, SPC-3, SPC-4, SPC-5, SPC-6, SPC-7, SPC-8, REV-2, ENT-3, ENT-4, ENT-5, CAT-5. *Files:* `tools/check_text.py`, `tests/text/`
   - *Done when:* the list of open places is empty, and CI fails on a new one
 
 ## Stage 4: trial
 
-- [ ] **PKG-7** Catch up. *After:* PKG-6, CAT-3, ENT-1, OWN-5, OWN-7. *Files:* `S/`, `tools/import_arch_clam.py`, `tools/import_arch_skills.py`
+- [ ] **PKG-7** Catch up. *After:* PKG-6, REV-3, CAT-3, ENT-1, OWN-5, OWN-7. *Files:* `S/`, `tools/import_arch_clam.py`, `tools/import_arch_skills.py`
   - [ ] Carry over what changed in the old repositories since the pinned commits; then delete the two import scripts
   - [ ] Apply what Bassem found in OWN-5 and OWN-7
   - [ ] Recheck products, editions of standards and legal dates that the lanes checked too long ago, and the source links of the controls
@@ -168,8 +185,9 @@ CAT-1 and ENT-2 are the scripted moves. They change no wording that needs judgme
 - [ ] **TST-7** Trial in Claude Code, on two models (**runs models**). *After:* PKG-7, TST-5, TST-6, CAT-6. *Files:* `docs/audits/trial-claude-code.md`
   - *Done when:* better, same or worse is recorded for each case, with the cost
 - [ ] **TST-8** Trial in Codex: which skill it picks from names alone, and a small set of cases. *After:* PKG-7, TST-6. *Files:* `docs/audits/trial-codex.md`
+  - [ ] Include requests about existing code: finished, half built and barely started
   - *Needs:* a signed-in Codex, so probably Bassem's computer
-  - *Done when:* the skill picked is recorded for each request. If names alone do not work, "three skills or 36" goes back to Bassem
+  - *Done when:* the skill picked is recorded for each request. If names alone do not work, "three skills or 36" goes back to Bassem. If only the requests about existing code fail, the question is a fourth skill
 - [ ] **TST-9** Trial on a machine without Python and Node (**runs models**). *After:* PKG-7, TST-6. *Files:* `docs/audits/trial-plain-machine.md`
   - *Done when:* one task per skill runs to its end, and no answer claims a check that did not run
 - [ ] **PKG-8** Fix or leave out what makes answers worse, and run those cases again (**runs models**). *After:* TST-7, TST-8, TST-9. *Files:* `S/`
