@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: old-payment-provider-down
+context:
+  add_dirs: [files]

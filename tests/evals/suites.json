@@ -1,0 +1,20 @@
+{
+  "suites": {
+    "choice": ["architecture-design", "architecture-readiness", "architecture-review"],
+    "areas/trust": ["arch-security", "arch-compliance", "arch-governance", "arch-ai"],
+    "areas/integration": ["arch-data", "arch-ddd", "arch-api", "arch-integration", "arch-event"],
+    "areas/runtime": ["arch-microservices", "arch-resilience", "arch-observability", "arch-perf", "arch-cloud"],
+    "areas/delivery": ["arch-devops", "arch-test", "arch-fitness", "arch-features", "arch-metrics", "arch-cost"],
+    "areas/evolution": ["arch-patterns", "arch-principles", "arch-antipatterns", "arch-migration", "arch-refactoring"],
+    "areas/experience": ["arch-frontend", "arch-accessibility", "arch-usability"],
+    "areas/documents": ["arch-decision", "arch-doc", "arch-diagrams", "arch-interview"],
+    "review": ["architecture-review"],
+    "readiness": ["architecture-readiness"],
+    "reverse": ["arch-reverse"],
+    "calm": ["architecture-design"],
+    "trial": ["architecture-design", "architecture-readiness", "architecture-review"]
+  },
+  "stacks": ["java", "typescript", "python"],
+  "patterns": ["ai", "data", "integration", "messaging", "resilience", "structure"],
+  "labels": ["usage-trial", "old-plain", "old-review"]
+}
