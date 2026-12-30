@@ -4,6 +4,7 @@
 - **Date:** 2026-12-30
 - **Sources read:** arch-skills at `2a62d93`, arch-clam at `26e9e0e`, archteller at `6e1d5e6`
 - **Mapping study:** [arch-skills and arch-clam](../studies/arch-skills-arch-clam-mapping-2026-12-30.md), added after the first draft. See [section 6](#6-the-8-decisions-of-the-mapping-study).
+- **Lessons:** [what the old repositories taught](../studies/lessons-from-old-repositories.md), with the evidence. Numbers such as "lesson 8" point there.
 
 Items marked **Agreed** were settled with Bassem on 2026-12-30. [Section 10](#10-decisions) lists his later answers. Everything else is a proposal.
 
@@ -37,7 +38,7 @@ archtopia/
 │   └── skills/
 │       ├── architecture-design/
 │       │   ├── SKILL.md  references/  assets/
-│       │   ├── specialists/<name>/instructions.md, references/, assets/     33 specialists
+│       │   ├── specialists/arch-<topic>/instructions.md, references/, assets/   33 specialists
 │       │   ├── framework/                 record and contribution contracts
 │       │   └── catalog/
 │       │       ├── index.md               every control, pattern, standard and decorator, one line each
@@ -50,7 +51,7 @@ archtopia/
 │       ├── architecture-review/SKILL.md  references/  assets/
 │       └── architecture-readiness/SKILL.md  references/  assets/
 ├── tools/                                 index generator, checks and optional helpers (Python)
-├── tests/                                 scenarios, fixtures, catalog tests
+├── tests/                                 eval cases, fixtures, catalog and package tests
 ├── docs/                                  plans, ADRs, audits
 └── .github/workflows/
 ```
@@ -58,10 +59,22 @@ archtopia/
 Why it looks like this:
 
 - **The library sits inside `architecture-design`.** Installers based on skills.sh copy skill folders only, so a folder beside `skills/` would be lost. The live edition of arch-skills already has `arch-review` read `../arch-orchestrator/...`, and the Claude directory accepted it. The cost: `architecture-review` installed alone has no library. Its text must say so and tell the user to install all three.
-- **Specialists use `instructions.md`, not `SKILL.md`,** so hosts list three skills and not 36 ([decision 2](#10-decisions)). A request for one specialist, such as "review my threat model", goes straight to it, without an interview.
+- **Specialists use `instructions.md`, not `SKILL.md`,** so hosts list three skills and not 36 ([decision 2](#10-decisions)). A request for one specialist, such as "review my threat model", goes straight to it, without an interview. They keep their `arch-` names, because their texts refer to each other by them in hundreds of places.
 - **A subfolder, not the repository root.** Users get only the plugin folder, so tests and docs stay out of their install and out of the directory's file limits.
+- **Each entry point lists the specialists with their paths near the top** (lesson 11). A model that has to look for them searches for separate skills that do not exist.
+- **One version number** for the plugin and its catalog, starting at 1.0.0 with the first release. arch-skills had separate ones for two plugins, the framework, the records, the rubric and the evaluator. IDs of controls and patterns are never reused.
+- **No `.gitattributes`** (lesson 7). The tools write LF, and CI checks that every committed text file has LF.
 
-**Estimated size:** about 360 files and 1 MB of text. The directory holds a plugin over 512 files or with a non-image file over 256 KiB; neither applies. arch-skills was built around a cap of 500 KiB of text per plugin. Today's checklist does not mention one, so the portal's **Validate** has to confirm it early (phase 2). If the cap still exists, cut in this order: pattern JSON, decorator examples, deep-dive references.
+### Size, and a smaller version in reserve
+
+The full plugin has about 360 files and 1.2 MB of text: 0.6 MB of skills, 0.4 MB of catalog JSON, and the framework and indexes. This is within the current checklist (512 files, 256 KiB per file). But arch-skills had to stay under 500 KiB of text, and nothing says whether that cap is gone (lesson 4).
+
+| Version | Holds | Size |
+| --- | --- | --- |
+| Full | Everything in the layout above | About 1.2 MB |
+| Small | All instructions, the framework, the files of the three entry points and the catalog indexes. No specialist references and no catalog JSON | About 480 KiB |
+
+Submit the full version. If it is refused for its size, submit the small one and tell users that the marketplace of this repository has the full one. The small version can review and advise with the catalog. It cannot write CALM controls or use CALM patterns, so its text must not promise that. It needs no second folder: it is a tag on a branch where a script has deleted those files, because a submission can change its tag but not its folder. Bassem decides if it comes to this.
 
 ## 3. What moves, and in what order
 
@@ -83,17 +96,36 @@ Each step is one pull request. Content is copied from a pinned commit, which the
 
 | What | Goes to | Change |
 | --- | --- | --- |
-| `arch-orchestrator`, `arch-review`, `arch-evaluate` | `skills/architecture-design`, `architecture-review`, `architecture-readiness` | Renamed in every text that names them. Script passages removed; catalog and CALM steps added |
+| `arch-orchestrator`, `arch-review`, `arch-evaluate` | `skills/architecture-design`, `architecture-review`, `architecture-readiness` | Renamed in every text that names them. Script passages and build markers removed; catalog and CALM steps added; [descriptions](#descriptions) from the tested wording |
 | 33 specialists | `specialists/` | `SKILL.md` becomes `instructions.md`; a short catalog section added |
 | `framework/` contracts and record templates | `framework/` | Validator commands removed |
-| Scenario manifests, fixtures, structure and link tests | `tests/`, `tools/` | Adapted to the new paths |
-| Behavioral runner, diagram and source audits | `tools/` | Maintainer and CI use only |
+| 11 diagram templates (`.mmd`, `.puml`, `.drawio`) | With their specialist | Saved as `.txt`, as in the live edition (lesson 5) |
+| Structure, link and diagram checks | `tools/`, `tests/` | Adapted to the new paths; CI use only |
+| Test cases that were really run: 52 for the evaluation, those for skill choice, and the two example systems of the review fixtures | `tests/` | Rewritten as eval cases. Evaluation cases about a script's exit code are dropped. The expected review results are rewritten for controls and the checklist, because the old ones name rules that do not move |
+| The other scenarios, behavioral runner, source audit, DAP adapter tests | Not moved | No live baseline was ever recorded with them (lesson 16). `claude plugin eval` replaces the runner. The scenarios can serve as raw material |
 | Evaluation and decision math: `dap_validate.py`, `dap_manifest.py`, `scripts/dap/`, `validate_math.py` | `tools/` | Optional helpers, outside the plugin ([decision 4](#10-decisions)) |
 | Other runtime scripts: `review_*.py`, `dap_adapter.py`, `dap_checkpoint.py`, `dap_publish.py`, `dap_rtm.py` | Not moved | The review scripts need the rule catalog; the rest wrote process files that the skills now write as text |
 | `review-catalog/`: 42 rules, 14 criteria | Not moved as a catalog; method rules become a checklist | [Decision 5](#10-decisions) |
 | 32 `awesome-architecture.md` link lists (75 KB) | Not moved | [Decision 9](#10-decisions) |
 | `plugins/`, `directory/`, `build_packages.py`, `build_plugin.py` | Not moved | Generated copies and their builders are no longer needed |
 | Audits and plans | Not moved | They stay readable in the archived repository |
+
+### Improvements that go into the first version
+
+The live edition could not be changed, so improvements piled up (lesson 2). All of them go in now:
+
+- The ten wording proposals of the [`arch-reverse` trial](https://github.com/bassemZohdy/arch-skills/blob/main/docs/audits/2026-12-25-arch-reverse-trial.md#where-the-instructions-fall-short), such as a fixed layout for the result.
+- The clearer way to find a bundled specialist, from the [trial of skill choice](https://github.com/bassemZohdy/arch-skills/blob/main/docs/audits/2026-12-25-skill-choice-trial.md#proposals).
+- Package-manager and build commands in `arch-api`, `arch-devops`, `arch-doc` and `arch-fitness` worded generically. They are examples for the user's project, and the plugin runs none of them (lesson 3).
+
+### Descriptions
+
+In hosts that show it, the description decides whether a skill is used at all (lesson 8). So:
+
+- Start from the descriptions of arch-skills 0.5.3, with the new names. They name single tasks and plain questions.
+- Each says what the skill does, when to use it, and which of the other two to use instead. Under 1,024 characters. Nothing that the skill cannot do: `architecture-readiness` reports which gates are met and does not promise a verdict.
+- Test them again, because the names changed: the requests of the old trials for comparison, new ones in a user's own words, and some that need no skill. The old requests must do at least as well as before (24 of 36 and 19 of 42 runs), and unrelated work must never reach a skill.
+- The README shows how to call each skill by name, for models that do not pick one themselves (lesson 9).
 
 ### Evaluation without scripts
 
@@ -107,23 +139,47 @@ Each step is one pull request. Content is copied from a pinned commit, which the
 6. Label the result "counted by the model, not computed". Never call a baseline "ready": that word is kept for the optional tool, which also checks file hashes and trace links.
 7. If the evaluation is too large to finish, report the part that was checked and give no overall score.
 
+The rules for counting, weights, "not applicable" and rounding stand in `SKILL.md` itself, not in a reference: with that change the old skill went from 33 to 42 of 42 test cases (lesson 12). The calibrated cases that move must pass before phase 3 ends.
+
 When the user has the optional tool and runs it, its report replaces the count. If the two differ, say so.
+
+### Review without scripts
+
+The review scripts do not move, but the rules that their trials produced do (lesson 13). `architecture-review` says:
+
+- `fail` when the material itself shows the problem, `unknown` when it says nothing. Never fill a gap with a guess.
+- The statement of a control or rule decides. Its evidence list only says what can show it.
+- For a rule about "each" of something, list all cases first. One failing case is a `fail`.
+- Compare the dates of approvals and exceptions with today, and name what has expired.
+- In a repeated review, keep an earlier "does not apply" only while the text that it cites is still there.
+- An accepted decision record is not rewritten. A new one replaces it, once somebody with authority accepts it.
 
 ### Phases
 
 | Phase | Work | Done when |
 | --- | --- | --- |
 | 0. Plan | Bassem answers the decisions and confirms the plan | This plan says "Final" |
-| 1. Skeleton | License, policies, manifests, CI | `claude plugin validate` passes on a plugin with one placeholder skill |
-| 2. Catalog | Import arch-clam, generate the indexes, write `calm.md`; Bassem runs the portal's **Validate** on a test branch that also holds the unedited skills, so that the full size is tested | All schemas pass the checks they pass today; indexes match the schemas; the size question is answered |
-| 3. Core skills | Move the three entry points and the framework; replace the script passages with written procedures; move the optional tools | They work with no Python or Node installed |
-| 4. Specialists | Move the 33 specialists in four groups: security and data; integration and runtime; delivery and quality; design and discovery | Every link resolves; `by-skill.md` covers all 36 |
+| 1. Skeleton | License, policies, manifests, CI | `claude plugin validate` passes on a plugin with three placeholder skills, and in each host the second skill can read a file of the first: Claude Code, Claude chat and Cowork, Codex, `npx skills add` |
+| 2. Catalog | Import arch-clam, generate the indexes, write `calm.md`; Bassem runs the portal's **Validate** on a test branch that also holds the old skills in the new layout, without scripts, so that the full size is tested | All schemas pass the checks they pass today; indexes match the schemas; **Validate** has no blocking finding at full size |
+| 3. Core skills | Move the three entry points and the framework; replace the script passages with written procedures; write the descriptions; move the optional tools | They work with no Python or Node installed; the evaluation cases pass |
+| 4. Specialists | Move the 33 specialists in four groups: security and data; integration and runtime; delivery and quality; design and discovery | Every link resolves; `by-skill.md` covers all 36; the improvements above are in |
 | 5. CALM output | Write, mark and validate CALM; hand over to ArchTeller | The four cases in section 5 are tested |
-| 6. Trial | Real runs on Claude Code and Codex, with and without the plugin; skill choice with names only in Codex | Results recorded; Bassem approves the release |
+| 6. Trial | Recheck dated facts and links, then the [trial](#the-trial) in Claude Code and Codex | Results recorded; Bassem approves the release |
 | 7. Publish | Section 7 | The Claude directory lists Archtopia |
 | 8. Retire | Section 8 | Both old repositories are archived |
 
-The catalog comes before the skills because the skills link to it.
+The catalog comes before the skills because the skills link to it. Phase 1 tests the path between two skills first, because the whole layout rests on it and the old repositories record no test of it. If a host fails, the layout is settled again before anything moves.
+
+### The trial
+
+The old repositories never measured whether a skill makes the result better (lessons 16, 18 and 19). This trial does, before the submission:
+
+- **In Claude Code:** `claude plugin eval` runs each case three times with and three times without the plugin, without personal settings. Its case folder has to be inside the plugin, so a script copies plugin and cases to a temporary folder. The cases never ship.
+- **In Codex:** by hand, a smaller set, mainly skill choice from names alone.
+- **Cases:** the evaluation cases, the two review fixtures, skill choice, one design task, one CALM file, and one real system of more than toy size that Bassem or somebody else knows well enough to judge the answers.
+- **First the expectations, then the runs.** Requests and expected results are committed before the first run. At least two models, one of them small.
+- **Result:** where the plugin makes answers better, the same or worse, and what it costs in tokens. If a specialist makes answers worse, it is fixed or left out before the submission. The runs use Bassem's plan or API budget, so they get a cost limit that he sets.
+- **Freshness:** right before the trial, recheck products, editions of standards and legal dates in the skills, and the source links of the controls (lesson 22). The last check in arch-skills was on 2026-11-06, with parts on 2026-12-23.
 
 **Fixes in the old repositories during the move:** only urgent ones. Before phase 6, compare both with the pinned commits and carry over what changed.
 
@@ -141,17 +197,17 @@ A skill reads at most three levels, and stops as soon as it has enough ([ADR-000
 - There are 16 control groups: architecture, compliance, performance, operational and 12 security groups.
 - **Budget:** one specialist task loads at most the main index and three group files. CI fails when an index passes its size limit.
 - The indexes are generated from the schemas, and CI fails when they are stale. Nobody edits them by hand.
-- A finding cites the ID, such as `SEC-004`, and the catalog version.
+- A finding cites the ID, such as `SEC-004`, and the Archtopia version. The group index gives the source of each control. 42 of the 104 name none and are marked "own rule", so that a finding does not sound like an outside standard (lesson 25).
 - Priorities order the review. They do not decide what applies, and a P3 control is not optional.
 
 ### First version of `by-skill.md`
 
-Checked against the pattern table of the [mapping study](../studies/arch-skills-arch-clam-mapping-2026-12-30.md). "Index" means level 1 only, then what the task needs.
+Checked against the pattern table of the [mapping study](../studies/arch-skills-arch-clam-mapping-2026-12-30.md). "Index" means level 1 only, then what the task needs. Specialists are listed without `arch-`.
 
 | Skill | Controls | Patterns | Standards and decorators |
 | --- | --- | --- | --- |
-| orchestrator, review | Index, then groups in scope, P1 first | Index | Index |
-| evaluate | None | None | DEC-003 |
+| `architecture-design`, `architecture-review` | Index, then groups in scope, P1 first | Index | Index |
+| `architecture-readiness` | None | None | DEC-003 |
 | security | SEC: identity-access, communications, data-protection, platform-protection, application-assurance | None | STD-009, STD-010, DEC-009 |
 | ai | SEC: capability-governance, model-safety, knowledge-memory, execution-safety | PAT-024 to 026 | STD-012 |
 | compliance | CMP; SEC data-protection | None | STD-003, STD-004, STD-011, DEC-003, DEC-004 |
@@ -188,7 +244,7 @@ A CALM file that nobody checked must never look checked ([ADR-0003](../adr/0003-
 {
   "metadata": {
     "archtopia": {
-      "catalog-version": "0.1.0",
+      "version": "1.0.0",
       "validation": {
         "status": "unvalidated",
         "reason": "calm CLI not installed",
@@ -249,11 +305,14 @@ Two notes on reading it: the study counts 16 method rules and 6 outcome candidat
 
 ### What the history of the old listings teaches
 
-arch-skills and ArchTeller each have a plugin live in the Claude directory. Both repositories record that later versions were refused, even when only the version number changed. The current documentation describes updates as normal. Until an update has gone through, plan for the first accepted version to stay for a long time:
+arch-skills and ArchTeller each have a plugin live in the Claude directory. Both repositories record that later versions were refused, even when only the version number changed. ArchTeller's had passed validation and the security scan before. The current documentation describes updates as normal. Until an update has gone through, plan for the first accepted version to stay for a long time (lessons 1 to 7):
 
 - Submit once, with the complete content. Do not submit a small version to extend later.
-- **Let the directory follow a release tag, not `main`.** Every commit on a followed branch is scanned as a new version, and this repository pushes docs straight to `main`.
-- Turn off automatic publishing of new versions.
+- **Let the directory follow a release tag, not `main`,** and choose "Scheduled check only". A new version then means changing the tag on the Settings tab. Turn automatic publishing off.
+- **Updates reach users through this repository's own marketplace,** which needs no review: `/plugin marketplace add bassemZohdy/archtopia` in Claude Code, and the same for Codex. The README offers it next to the directory. What is planned for after version 1 may reach only those users.
+- A green **Validate** is needed, but it is not an acceptance. The policy review comes after the submission.
+- If the first version is refused, decide first whether to appeal. After an edit or a new submission, that decision cannot be appealed any more. While an appeal is open, do not change the tag.
+- State plainly what the plugin does. Do not reword it to get past a check.
 
 ### Claude plugin directory
 
@@ -266,7 +325,7 @@ Checked against the [pre-submission checklist](https://claude.com/docs/plugins/p
 | No symlinks, submodules or LFS files | Blocks where loaded | CI check |
 | No `.DS_Store` and similar files | Blocks | `.gitignore` and CI check |
 | Names valid on Windows and macOS; plain folder names | Validation stops | CI check |
-| No `export-ignore`, `export-subst` or content filters in `.gitattributes` | Validation stops | arch-skills has a `.gitattributes`; do not copy it unread |
+| No `export-ignore`, `export-subst` or attributes that rewrite contents in `.gitattributes` | Validation stops | No `.gitattributes` at all; line endings are checked in CI |
 | Repository under 50 MiB and 10,000 files | Validation stops | Far below |
 | Name in lowercase, distinctive, not taken, no look-alike | Blocks or held | `archtopia`; confirm in the portal in phase 2 |
 | `description`, `author`, `version` set; version raised per release | Warning | Set in phase 1 |
@@ -275,13 +334,19 @@ Checked against the [pre-submission checklist](https://claude.com/docs/plugins/p
 | At most 512 files; each non-image file under 256 KiB; no other binaries | Held | About 360 files; CI limit |
 | Text files in UTF-8 | Refused after submission in some cases | CI check |
 | Valid front matter; `description` is one text | Blocks | CI check on the three `SKILL.md` files |
-| No package launchers or installs | Blocks or held | None. Skills only use tools that are already installed. Command examples in references are checked too |
+| No package launchers or installs | Blocks or held | None. Skills only use tools that are already installed. Command examples in references are checked too: a CI word list finds them |
 | Hooks and MCP servers | Several rules | None |
 | No credentials, examples included | Blocks | Secret scan in CI |
 | README describes all that the plugin runs, sends or fetches | Security scan | It lists the two optional tools, `calm` and `archteller` |
-| Output compared with and without the plugin; loaded on each surface | Recommended | Phase 6 |
+| Output compared with and without the plugin; loaded on each surface | Recommended | [The trial](#the-trial) |
 
-Also needed: a public privacy policy, a support link, three example prompts and answers to the form's data questions. The [directory policy](https://support.claude.com/en/articles/13145358-anthropic-software-directory-policy) applies as well. The checklist has no icon rule; arch-skills records that the icon is read once, when the listing is created, so it must be in the first version.
+Also needed: a public privacy policy, a support link, three example prompts and answers to the form's data questions. arch-skills records that the icon and the listing links in `plugin.json` (homepage, documentation, support, privacy policy) are read once, when the listing is created. So they must be right in the first version, and archtopia.dev must be online before it.
+
+The [directory policy](https://support.claude.com/en/articles/13145358-anthropic-software-directory-policy) applies as well. Three of its rules shape the text:
+
+- A description matches what the skill really does, and does not conflict with other plugins in the directory. The old listing overlaps on purpose for a while; say so in the submission.
+- A skill does not make Claude use other software unless the user wants it. So `calm` runs only when the user works with CALM, and ArchTeller only when the user wants a picture.
+- No hidden instructions. So no comments in skill files outside code examples; the old build markers go.
 
 **Verified status** is needed only to run packages from npm or PyPI. Archtopia runs none. It needs a paid plan and a proven domain, so archtopia.dev could serve later.
 
@@ -306,14 +371,14 @@ There is no submission: a repository appears once people install from it with `n
 1. CI is green, and phase 6 is approved by Bassem.
 2. Set the version in both `plugin.json` files and the changelog. Tag it.
 3. Install from the tag in Claude Code and Codex, and with `npx skills`.
-4. Run the portal's **Validate** on the tag, fix everything it reports, then submit.
+4. Run the portal's **Validate** on the tag, fix everything it reports under a new patch version and tag, then submit.
 5. Submit to OpenAI if decided.
 
 ## 8. Retiring the old repositories
 
 Only after the Claude directory lists Archtopia ([ADR-0005](../adr/0005-retire-old-repositories-after-acceptance.md)):
 
-1. Add a note at the top of both READMEs, and in the plugin README of arch-skills, that points to Archtopia.
+1. Add a note at the top of both READMEs, and in the README of the full plugin in arch-skills, that points to Archtopia. The listed edition stays untouched: a change to its text would probably be refused (lesson 1). Its users see the change only when it is delisted.
 2. Tell users to remove the old plugin first: both offer skills for the same tasks and would compete for the same requests.
 3. Close or move open issues and TODO items.
 4. Wait 30 days ([decision 7](#10-decisions)). Then delist `solution-architecture-skills`. People who installed it stop getting updates, and their copy may be removed.
@@ -326,12 +391,19 @@ If the directory refuses Archtopia, the old repositories stay as they are. Fix a
 - TODO and docs edits go straight to `main`. Everything else goes through a branch and a pull request.
 - Every pull request gets Auto-fix turned on, and its branch is removed after the merge to `main`.
 - GitHub Actions are pinned to commit SHAs. CI needs no secrets on pull requests.
+- CI runs on Linux and Windows, because line endings and sort order broke builds before (lesson 20).
+- Each check has a test in which it fails on a deliberate fault (lesson 17).
+- Outside links are checked on a schedule. A blocked address counts as unknown, not as dead.
+- No new schema, tool or record type before somebody needs it (lesson 23).
+- `TODO.md` holds open work only once the plan is final; finished work goes to the changelog. Documents name no counts that nothing checks.
 
 | Risk | Answer |
 | --- | --- |
 | The directory refuses the plugin or later updates | Complete first version, tag, no launchers; old listing stays until acceptance |
-| A size cap on text still exists | Portal check in phase 2, before the skills move; order of cuts in section 2 |
+| A size cap on text still exists, and **Validate** does not show it | The small version in section 2 is defined in advance; a refused first version can be fixed and submitted again |
 | The library is missing when one skill is installed alone | The skill says so and does not invent controls |
+| The plugin does not improve answers | [The trial](#the-trial) measures it before the submission |
+| Facts in the skills go out of date and the directory refuses the fix | Recheck right before the submission; updates through the own marketplace |
 | The model claims checks that did not run | The mark in section 5, `unvalidated` by default; trial cases in phase 6 |
 | Text-only skills lose checks that the scripts did | The written evaluation procedure and the optional tool; a model's count is labelled as such |
 | Codex does not find the right skill by name | [Decision 18](#10-decisions) and a test in phase 6 |
@@ -356,7 +428,7 @@ No decision is open. Bassem still has to confirm the plan as final.
 | 5 | The 42 review rules | Tune it based on the study, use the suggested option | The rule catalog does not ship. 7 rules: the control is used. 17 method rules: a checklist in `architecture-review`. 13 partial matches and 5 candidates for new controls: after version 1 |
 | 18 | Names of the three skills | Rename them after their tasks | `architecture-design` (was `arch-orchestrator`), `architecture-review` (was `arch-review`) and `architecture-readiness` (was `arch-evaluate`). Reason: Codex CLI shows the model only names ([Codex guide](https://learn.chatgpt.com/docs/build-skills.md)) |
 
-The 17 method rules are RULE-002 to 005, 008, 009, 014, 018 to 020, 032, 033, 036, 037 and 040 to 042. The 5 candidates are RULE-010, 015, 025, 030 and 039.
+The 17 method rules are RULE-002 to 005, 008, 009, 014, 018 to 020, 032, 033, 036, 037 and 040 to 042. The 5 candidates are RULE-010, 015, 025, 030 and 039. For the review of the wording, start with RULE-018, which confused two trial runs, and then the other seven that rest only on the old repository's own notes: RULE-019, 020, 032, 033 and 040 to 042 (lesson 14).
 
 ### Suggested option applied
 
