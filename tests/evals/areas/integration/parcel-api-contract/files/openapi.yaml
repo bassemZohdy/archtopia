@@ -1,0 +1,37 @@
+openapi: 3.1.0
+info:
+  title: Parcel API for partners
+  version: "1.4"
+paths:
+  /shipments:
+    get:
+      summary: Shipments of the partner
+      parameters:
+        - { name: status, in: query, schema: { enum: [open, delivered, all], default: open } }
+        - { name: cursor, in: query, schema: { type: string } }
+      responses:
+        "200": { description: One page of shipments and the cursor of the next page }
+  /scans:
+    get:
+      summary: All scans of the partner's parcels, newest first
+      parameters:
+        - { name: page, in: query, schema: { type: integer, minimum: 1, default: 1 } }
+        - { name: size, in: query, schema: { type: integer, maximum: 200, default: 50 } }
+      responses:
+        "200": { description: One page of scans }
+  /payouts:
+    post:
+      summary: Pay out the collected cash on delivery to the partner's account
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [amount, currency]
+              properties:
+                amount: { type: string, pattern: '^\d+\.\d{2}$' }
+                currency: { type: string, enum: [EUR] }
+      responses:
+        "201": { description: The payout is on its way }
+        "409": { description: The amount is higher than what we collected }

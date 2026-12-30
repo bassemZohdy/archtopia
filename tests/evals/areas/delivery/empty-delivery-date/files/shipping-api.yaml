@@ -1,0 +1,18 @@
+openapi: 3.1.0
+info: { title: Shipping, version: 3.0.0 }
+paths:
+  /shipments/{order}:
+    get:
+      parameters:
+        - { name: order, in: path, required: true, schema: { type: string } }
+      responses:
+        "200":
+          description: The shipment of an order
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [order, delivery_date]
+                properties:
+                  order: { type: string }
+                  delivery_date: { type: string, format: date }

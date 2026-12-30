@@ -1,0 +1,7 @@
+module,used_by,uses,share_of_abstract_types,changes_last_quarter
+pricing,18,2,0.05,64
+currency,22,0,0.00,1
+checkout,3,12,0.10,41
+plugin-api,6,2,0.90,3
+reports,0,7,0.00,12
+old-export,0,0,0.00,0

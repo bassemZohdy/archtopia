@@ -1,0 +1,8 @@
+groups:
+  - name: tickets
+    rules:
+      # each instance calculates and exports purchase_seconds_p95 itself
+      - alert: PurchasesSlow
+        expr: avg(purchase_seconds_p95{app="tickets"}) > 2
+        for: 10m
+        labels: { severity: page }

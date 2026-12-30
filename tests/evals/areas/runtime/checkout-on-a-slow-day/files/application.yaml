@@ -1,0 +1,7 @@
+server:
+  tomcat:
+    threads:
+      max: 40
+payment:
+  url: https://api.payments.example/v2
+  read-timeout: 5s

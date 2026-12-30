@@ -1,0 +1,6 @@
+routes:
+  - path: /carrier
+    upstream: https://api.carrier.example
+    timeout: 4s
+    attempts_in_total: 4
+    try_again_on: [timeout, "502", "503", "504"]
