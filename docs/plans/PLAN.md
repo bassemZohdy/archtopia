@@ -1,11 +1,11 @@
 # Archtopia plan
 
-- **Status:** Draft, waiting for Bassem. No content moves and no code is written before it is final.
+- **Status:** Draft. Decision 18 is open, and Bassem has to confirm the plan as final. No content moves and no code is written before that.
 - **Date:** 2026-12-30
 - **Sources read:** arch-skills at `2a62d93`, arch-clam at `26e9e0e`, archteller at `6e1d5e6`
 - **Mapping study:** [arch-skills and arch-clam](../studies/arch-skills-arch-clam-mapping-2026-12-30.md), added after the first draft. See [section 6](#6-the-8-decisions-of-the-mapping-study).
 
-Items marked **Agreed** were settled with Bassem on 2026-12-30. Everything else is a proposal.
+Items marked **Agreed** were settled with Bassem on 2026-12-30. [Section 10](#10-decisions) lists his later answers and what is still open. Everything else is a proposal.
 
 ## 1. Goal and limits
 
@@ -13,7 +13,7 @@ One repository and one plugin that let an agent design and review architectures,
 
 **Agreed:**
 
-- The skills are text only. Python and Node are used only for validation and CI in this repository.
+- The skills are text only and work without any script. Python and Node are used only for validation and CI in this repository, and for tools that a user may run but never has to.
 - The CALM CLI is optional. With it, a skill runs `calm validate`; without it, the model reads the catalog as plain references.
 - ArchTeller stays in its own repository and is used as a renderer when it is installed.
 - The `calm-common` npm package is not carried over as it is. Plain files come first.
@@ -49,7 +49,7 @@ archtopia/
 │       │       └── decorators/index.md, <group>/*.decorator.json, examples/
 │       ├── arch-review/SKILL.md  references/  assets/
 │       └── arch-evaluate/SKILL.md  references/  assets/
-├── tools/                                 index generator and checks (Python, Node)
+├── tools/                                 index generator, checks and optional helpers (Python)
 ├── tests/                                 scenarios, fixtures, catalog tests
 ├── docs/                                  plans, ADRs, audits
 └── .github/workflows/
@@ -58,14 +58,14 @@ archtopia/
 Why it looks like this:
 
 - **The library sits inside `arch-orchestrator`.** Installers based on skills.sh copy skill folders only, so a folder beside `skills/` would be lost. The live edition of arch-skills already has `arch-review` read `../arch-orchestrator/...`, and the Claude directory accepted it. The cost: `arch-review` installed alone has no library. Its text must say so and tell the user to install all three.
-- **Specialists use `instructions.md`, not `SKILL.md`,** so hosts list three skills and not 36 ([decision 2](#10-open-decisions)).
+- **Specialists use `instructions.md`, not `SKILL.md`,** so hosts list three skills and not 36 ([decision 2](#10-decisions)). A request for one specialist, such as "review my threat model", goes straight to it, without an interview.
 - **A subfolder, not the repository root.** Users get only the plugin folder, so tests and docs stay out of their install and out of the directory's file limits.
 
 **Estimated size:** about 360 files and 1 MB of text. The directory holds a plugin over 512 files or with a non-image file over 256 KiB; neither applies. arch-skills was built around a cap of 500 KiB of text per plugin. Today's checklist does not mention one, so the portal's **Validate** has to confirm it early (phase 2). If the cap still exists, cut in this order: pattern JSON, decorator examples, deep-dive references.
 
 ## 3. What moves, and in what order
 
-Each step is one pull request. Content is copied from a pinned commit, which the pull request names. The old repositories keep the history ([decision 8](#10-open-decisions)).
+Each step is one pull request. Content is copied from a pinned commit, which the pull request names. The old repositories keep the history ([decision 8](#10-decisions)).
 
 ### From arch-clam
 
@@ -76,7 +76,7 @@ Each step is one pull request. Content is copied from a pinned commit, which the
 | 22 standards (12 component, 10 decorator) | `catalog/standards/` | Schemas unchanged; relative references checked |
 | 10 decorator examples, 2 example architectures, 1 flow | `catalog/decorators/` | Unchanged |
 | The four guide READMEs | Group indexes, `calm.md`, and a JSON file with the pattern guidance | Split; the 65 KB controls guide is too large to load at once |
-| `build_catalog.py`, `check_examples.py`, `catalog.test.mjs` | `tools/`, `tests/` | Paths changed; the generator writes the indexes |
+| `build_catalog.py`, `check_examples.py`, `catalog.test.mjs` | `tools/`, `tests/` | Paths changed; the generator writes the indexes; the JavaScript test is ported to Python |
 | `package.json`, `consumer.test.mjs`, tarball release | Not moved | They serve the npm package |
 
 ### From arch-skills
@@ -88,23 +88,38 @@ Each step is one pull request. Content is copied from a pinned commit, which the
 | `framework/` contracts and record templates | `framework/` | Validator commands removed |
 | Scenario manifests, fixtures, structure and link tests | `tests/`, `tools/` | Adapted to the new paths |
 | Behavioral runner, diagram and source audits | `tools/` | Maintainer and CI use only |
-| Runtime scripts: `dap*.py`, `scripts/dap/`, `review_*.py`, `validate_math.py` | Not moved | [Decision 4](#10-open-decisions) |
-| `review-catalog/`: 42 rules, 14 criteria | Not moved as a catalog; method rules become a checklist | [Decision 5](#10-open-decisions) |
-| 32 `awesome-architecture.md` link lists (75 KB) | Not moved | [Decision 9](#10-open-decisions) |
+| Evaluation and decision math: `dap_validate.py`, `dap_manifest.py`, `scripts/dap/`, `validate_math.py` | `tools/` | Optional helpers, outside the plugin ([decision 4](#10-decisions)) |
+| Other runtime scripts: `review_*.py`, `dap_adapter.py`, `dap_checkpoint.py`, `dap_publish.py`, `dap_rtm.py` | Not moved | The review scripts need the rule catalog; the rest wrote process files that the skills now write as text |
+| `review-catalog/`: 42 rules, 14 criteria | Not moved as a catalog; method rules become a checklist | [Decision 5](#10-decisions) |
+| 32 `awesome-architecture.md` link lists (75 KB) | Not moved | [Decision 9](#10-decisions) |
 | `plugins/`, `directory/`, `build_packages.py`, `build_plugin.py` | Not moved | Generated copies and their builders are no longer needed |
 | Audits and plans | Not moved | They stay readable in the archived repository |
+
+### Evaluation without scripts
+
+`arch-evaluate` describes the whole procedure in its text and references, so that a model can follow it and a person can check it ([decision 3](#10-decisions)):
+
+1. Fix what is evaluated: the files and a revision, such as a Git commit.
+2. List every check that applies, with an ID. The lists of criteria move from the rubric into a reference file.
+3. Give each check `pass`, `fail` or `unknown`, with the place of the evidence. Without evidence it is `unknown`. `not_applicable` needs a reason and a person who decided it.
+4. Count per dimension and show both numbers, for example "14 of 20". Work out the weighted score in the open, step by step. A dimension with nothing to count has no score, and then there is no overall score.
+5. List the readiness gates as met, not met or unknown.
+6. Label the result "counted by the model, not computed". Never call a baseline "ready": that word is kept for the optional tool, which also checks file hashes and trace links.
+7. If the evaluation is too large to finish, report the part that was checked and give no overall score.
+
+When the user has the optional tool and runs it, its report replaces the count. If the two differ, say so.
 
 ### Phases
 
 | Phase | Work | Done when |
 | --- | --- | --- |
-| 0. Plan | Bassem answers the decisions in section 10 | This plan says "Final" |
+| 0. Plan | Bassem answers decision 18 and confirms the plan | This plan says "Final" |
 | 1. Skeleton | License, policies, manifests, CI | `claude plugin validate` passes on a plugin with one placeholder skill |
 | 2. Catalog | Import arch-clam, generate the indexes, write `calm.md`; Bassem runs the portal's **Validate** on a test branch that also holds the unedited skills, so that the full size is tested | All schemas pass the checks they pass today; indexes match the schemas; the size question is answered |
-| 3. Core skills | Move the three entry points and the framework; remove the script passages | They work with no Python or Node installed |
+| 3. Core skills | Move the three entry points and the framework; replace the script passages with written procedures; move the optional tools | They work with no Python or Node installed |
 | 4. Specialists | Move the 33 specialists in four groups: security and data; integration and runtime; delivery and quality; design and discovery | Every link resolves; `by-skill.md` covers all 36 |
 | 5. CALM output | Write, mark and validate CALM; hand over to ArchTeller | The four cases in section 5 are tested |
-| 6. Trial | Real runs on Claude Code and Codex, with and without the plugin | Results recorded; Bassem approves the release |
+| 6. Trial | Real runs on Claude Code and Codex, with and without the plugin; skill choice with names only in Codex | Results recorded; Bassem approves the release |
 | 7. Publish | Section 7 | The Claude directory lists Archtopia |
 | 8. Retire | Section 8 | Both old repositories are archived |
 
@@ -214,12 +229,12 @@ The [mapping study](../studies/arch-skills-arch-clam-mapping-2026-12-30.md) was 
 | # | Study decision | Study's suggestion | Under Archtopia |
 | --- | --- | --- | --- |
 | 1 | Where the bridge between the repositories lives | An adapter in arch-skills | **Settled.** One repository needs no adapter, pinned package or second catalog |
-| 2 | What P1, P2 and P3 mean to the skills | A starting profile that the user adjusts | **Applies:** [decision 14](#10-open-decisions) |
-| 3 | Which side wins for the 7 same pairs | The control wins, the rule is the fallback | **Settled if you accept [decision 5](#10-open-decisions).** The catalog is always there, so the control is used and no fallback is needed |
-| 4 | Which outcome rules become controls | 6 candidates | **Applies, but later.** Version 1 adds no controls; part of [decision 5](#10-open-decisions) |
-| 5 | Evidence in CALM files at design time | Keep controls out of the file until evidence exists | **Applies:** [decision 15](#10-open-decisions) |
-| 6 | One format for review records | The arch-skills assessment is the source; CALM decorators are an export | **Applies, simpler:** [decision 16](#10-open-decisions). The scripts that read the old format do not move |
-| 7 | Designs that combine several patterns | One composite project pattern | **Applies:** [decision 17](#10-open-decisions) |
+| 2 | What P1, P2 and P3 mean to the skills | A starting profile that the user adjusts | **Applies:** [decision 14](#10-decisions) |
+| 3 | Which side wins for the 7 same pairs | The control wins, the rule is the fallback | **Settled** by [decision 5](#10-decisions). The catalog is always there, so the control is used and no fallback is needed |
+| 4 | Which outcome rules become controls | 6 candidates | **Applies, but later.** Version 1 adds no controls; part of [decision 5](#10-decisions) |
+| 5 | Evidence in CALM files at design time | Keep controls out of the file until evidence exists | **Applies:** [decision 15](#10-decisions) |
+| 6 | One format for review records | The arch-skills assessment is the source; CALM decorators are an export | **Applies, simpler:** [decision 16](#10-decisions). The scripts that read the old format do not move |
+| 7 | Designs that combine several patterns | One composite project pattern | **Applies:** [decision 17](#10-decisions) |
 | 8 | Calling the CALM CLI, a Python fallback, and copying the CALM schemas | Use the CLI when present | **Settled.** The CLI is optional (agreed). Text-only skills have no Python fallback, so the schemas need not be copied and their license is no question |
 
 Also taken from the study:
@@ -275,7 +290,7 @@ Also needed: a public privacy policy, a support link, three example prompts and 
 ### Codex
 
 1. **Marketplace in this repository,** as arch-skills does it: `codex plugin marketplace add bassemZohdy/archtopia`. It needs no review. Codex caches by version, so raise the version on each change.
-2. **OpenAI's plugin directory** ([guide](https://developers.openai.com/plugins/deploy/submission)): upload a ZIP, pass the checks and the review, then publish. It needs a verified individual or business identity. Each update is a new ZIP and a new review. An MCP server cannot currently be added later to a skills-only plugin ([decision 10](#10-open-decisions)).
+2. **OpenAI's plugin directory** ([guide](https://developers.openai.com/plugins/deploy/submission)): upload a ZIP, pass the checks and the review, then publish. It needs a verified individual or business identity. Each update is a new ZIP and a new review. An MCP server cannot currently be added later to a skills-only plugin ([decision 10](#10-decisions)).
 
 ### skills.sh
 
@@ -299,9 +314,9 @@ There is no submission: a repository appears once people install from it with `n
 Only after the Claude directory lists Archtopia ([ADR-0005](../adr/0005-retire-old-repositories-after-acceptance.md)):
 
 1. Add a note at the top of both READMEs, and in the plugin README of arch-skills, that points to Archtopia.
-2. Tell users to remove the old plugin first: both have skills named `arch-review`, `arch-orchestrator` and `arch-evaluate`.
+2. Tell users to remove the old plugin first: both offer skills for the same tasks, and under the same names if decision 18 keeps them.
 3. Close or move open issues and TODO items.
-4. Wait for the agreed time ([decision 7](#10-open-decisions)). Then delist `solution-architecture-skills`. People who installed it stop getting updates, and their copy may be removed.
+4. Wait 30 days ([decision 7](#10-decisions)). Then delist `solution-architecture-skills`. People who installed it stop getting updates, and their copy may be removed.
 5. Archive both repositories. Existing links and Git installs keep working; nothing can be pushed any more.
 
 If the directory refuses Archtopia, the old repositories stay as they are. Fix and resubmit, or bring the question back to Bassem.
@@ -318,31 +333,59 @@ If the directory refuses Archtopia, the old repositories stay as they are. Fix a
 | A size cap on text still exists | Portal check in phase 2, before the skills move; order of cuts in section 2 |
 | The library is missing when one skill is installed alone | The skill says so and does not invent controls |
 | The model claims checks that did not run | The mark in section 5, `unvalidated` by default; trial cases in phase 6 |
-| Text-only skills lose checks that the scripts did | [Decisions 3 and 4](#10-open-decisions); no computed scores or gates are claimed |
-| Two sources of rules contradict each other | [Decision 5](#10-open-decisions); the 104 controls are the only outcome rules |
-| A CALM file claims evidence that does not exist | [Decision 15](#10-open-decisions) |
+| Text-only skills lose checks that the scripts did | The written evaluation procedure and the optional tool; a model's count is labelled as such |
+| Codex does not find the right skill by name | [Decision 18](#10-decisions) and a test in phase 6 |
+| Two sources of rules contradict each other | [Decision 5](#10-decisions); the 104 controls are the only outcome rules |
+| A CALM file claims evidence that does not exist | [Decision 15](#10-decisions) |
 | CALM moves past 1.4 | The release is named in each file and in `calm.md`; a new release is its own change |
 
-## 10. Open decisions
+## 10. Decisions
 
-"Blocks" names the first phase that needs the answer.
+### Still open
 
 | # | Decision | Recommendation | Blocks |
 | --- | --- | --- | --- |
-| 1 | **Mapping study.** Add it and use its 8 decisions | **Done** on 2026-12-30 | - |
-| 2 | **Entry points.** Three public skills with 33 specialists inside, or all 36 listed? | Three. It is what arch-skills ships today. No separate expert edition in version 1 | 1 |
-| 3 | **`arch-evaluate` without scripts.** Its scores and readiness result are computed in Python. Keep it as a manual check, or leave it out? | Keep it. It reports missing evidence, but gives no score and never says "ready" | 3 |
-| 4 | **Python helpers** for process records, review profiles and decision math. Drop them, or keep them as a separate optional tool? | Drop them from version 1. They stay in the archived repository; bring them back only if someone uses them | 3 |
-| 5 | **The 42 review rules.** The study finds 7 the same as a control, 13 partly covered and 22 with no control. Merge, ship both, or leave out? | Do not ship the rule catalog. For the 7, use the control. Keep the method rules (how to write and review a design) as a short checklist in `arch-review`, after you review their wording. Decide on the partial rules and the new-control candidates after version 1 | 3 |
-| 6 | **When to write CALM.** Always, on request, or by offer? | On request, or when the project already has CALM files. Otherwise offer it once at the end of a design | 5 |
-| 7 | **Old listing.** How long do both plugins stay listed after Archtopia is accepted? | 30 days, then delist and archive | 8 |
-| 8 | **Git history.** Copy the files and name the source commit, or import the full history? | Copy. The old repositories stay readable | 2 |
-| 9 | **32 "awesome architecture" link lists.** Keep or drop? | Drop. They are community links, not evidence, and take 75 KB | 4 |
-| 10 | **OpenAI's directory.** Submit there too, and under which identity? | Yes, but after the Claude listing; your individual identity | 7 |
-| 11 | **npm package for the catalog.** Does any project use `calm-common` today? | If none does, plain files only. If one does, it stays on 0.2.0 until a package is really needed | 2 |
-| 12 | **Address of a control in a CALM file.** `requirement-url` needs a stable target. Copy the used files into the user's project, or host them at archtopia.dev? | Copy into the project: it works offline and pins the version. Host them later. Phase 5 must fix the folder to run from: without `-p`, CALM CLI 1.78.0 looks for relative addresses from the current folder, not from the file | 5 |
-| 13 | **archtopia.dev.** What is there at launch? | One page with install steps, the privacy policy and support. It must be up before the submission if the manifest links to it | 7 |
-| 14 | **Meaning of P1, P2 and P3** (study 2). Binding, or a suggested order? The controls guide says not to go live with an applicable P2 control unverified; the skills say that the organization decides how strict a rule is | A suggested order. The user's own obligations and profile decide what is mandatory; the skills report an open P1 or P2 but do not block | 2 |
-| 15 | **Controls in a CALM file before there is evidence** (study 5). `calm validate` rejects a control without an evidence reference (checked with 1.78.0), and a placeholder would pass and look like evidence | Leave such controls out of the CALM file. List the selected controls in the design document until evidence exists | 5 |
-| 16 | **Review results** (study 6). The skills say `pass`, `fail`, `unknown`; the CALM decorator says `met`, `not-met`, `pending`. Which is the source? | The skills' words, in the Markdown review. Write a decorator only on request: pass to met, fail to not-met, unknown to pending. `not-applicable` needs a reason and a person who decided it | 3 |
-| 17 | **Designs with several patterns** (study 7). Each pattern fixes its exact parts, so a combined design fails against any single one | Validate without a pattern by default. On request, write one composite project pattern, as arch-clam's guide recommends | 5 |
+| 18 | **Names of the three skills.** Since version 0.176.0, Codex CLI shows the model only skill names, not descriptions ([Codex guide](https://learn.chatgpt.com/docs/build-skills.md)). `arch-orchestrator` does not say what it does. Keep the old names, or name the skills after their tasks? | Rename: `architecture-design`, `architecture-review` and `architecture-readiness`. This also ends the name clash with the old plugin. This plan uses the old names until you decide | 1 |
+
+### Answered by Bassem on 2026-12-30
+
+| # | Decision | Answer | In this plan |
+| --- | --- | --- | --- |
+| 1 | Mapping study | Add it | Done |
+| 2 | Three public skills or 36 | Three, unless a limitation makes 36 better | Three. One limitation was found, see [below](#three-skills-or-36-what-limits-there-are) |
+| 3 | `arch-evaluate` without scripts | The procedure is well defined in the skill and its references; scripts are optional | [Section 3](#evaluation-without-scripts) |
+| 4 | Language of the helpers | Pick the more suitable one, Python or TypeScript | Python, in `tools/` ([ADR-0006](../adr/0006-python-for-optional-tools-and-ci.md)) |
+| 5 | The 42 review rules | Tune it based on the study, use the suggested option | The rule catalog does not ship. 7 rules: the control is used. 17 method rules: a checklist in `arch-review`. 13 partial matches and 5 candidates for new controls: after version 1 |
+
+The 17 method rules are RULE-002 to 005, 008, 009, 014, 018 to 020, 032, 033, 036, 037 and 040 to 042. The 5 candidates are RULE-010, 015, 025, 030 and 039.
+
+### Suggested option applied
+
+Bassem wrote "go with suggested options". These follow the recommendation on that basis. He can still change any of them before the plan is final.
+
+| # | Decision | Applied |
+| --- | --- | --- |
+| 6 | When to write CALM | On request, or when the project already has CALM files. Otherwise offer it once at the end of a design |
+| 7 | Old listing | Stays 30 days after acceptance, then delist and archive |
+| 8 | Git history | Copy the files and name the source commit |
+| 9 | 32 "awesome architecture" link lists | Dropped: community links, not evidence |
+| 10 | OpenAI's directory | Submit after the Claude listing, under Bassem's individual identity |
+| 11 | npm package for the catalog | Plain files only. If a project uses `calm-common` today, it stays on 0.2.0 |
+| 12 | Address of a control in a CALM file | Copy the used files into the project; host them later. Phase 5 fixes the folder to run from: without `-p`, CALM CLI 1.78.0 looks for relative addresses from the current folder, not from the file |
+| 13 | archtopia.dev at launch | One page with install steps, the privacy policy and support, online before the submission |
+| 14 | Meaning of P1, P2 and P3 (study 2) | A suggested order. The user's own obligations and profile decide what is mandatory; the skills report an open P1 or P2 but do not block |
+| 15 | Controls in a CALM file before there is evidence (study 5) | Left out of the CALM file and listed in the design document. `calm validate` rejects a control without an evidence reference (checked with 1.78.0), and a placeholder would pass and look like evidence |
+| 16 | Review results (study 6) | `pass`, `fail`, `unknown` in the Markdown review. A CALM decorator only on request: pass to met, fail to not-met, unknown to pending. `not-applicable` needs a reason and a person who decided it |
+| 17 | Designs with several patterns (study 7) | Validate without a pattern by default. On request, write one composite project pattern |
+
+### Three skills or 36: what limits there are
+
+| Host | Limit | Better with |
+| --- | --- | --- |
+| Claude Code | Skill descriptions share about 1% of the context window; when there are too many, some are dropped. All names stay ([guide](https://code.claude.com/docs/en/skills.md)) | Three: 36 descriptions take over 10,000 characters |
+| Codex CLI, 0.176.0 and later | The model sees names and locations only, unless the user changes a setting | 36, or three names that say what they do |
+| Claude plugin directory | 512 files, 256 KiB per file | No difference, as long as the library exists once |
+
+The [trial in arch-skills](https://github.com/bassemZohdy/arch-skills/blob/main/docs/audits/2026-12-26-skill-choice-program-trial.md) shows no clear winner on choice: with three skills and the improved description, 24 of 36 plain requests reached the right skill. With 36 skills it was 28 of 48, and the small model used them hardly at all. The requests were not the same, so the numbers are only a hint. That trial took place in one program that shows descriptions, so it says nothing about Codex today.
+
+So the plan stays with three, and the Codex limit is answered with better names (decision 18). Phase 6 tests this in Codex, including direct requests such as "review my threat model". If the names do not work there, the choice comes back to Bassem before the release.
