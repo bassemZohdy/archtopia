@@ -1,0 +1,4 @@
+queues:
+  print-label:
+    deliveries_in_total: 2
+    delivery_ends_with_error_after: 120s
