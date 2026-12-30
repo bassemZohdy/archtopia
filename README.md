@@ -14,5 +14,6 @@ The skills will be text only: using them needs no Python, Node or CALM command l
 - [Plan](docs/plans/PLAN.md), with the [decisions](docs/plans/PLAN.md#10-decisions)
 - [Mapping study](docs/studies/arch-skills-arch-clam-mapping-2026-12-30.md) of the two repositories
 - [Lessons from the old repositories](docs/studies/lessons-from-old-repositories.md)
+- [Examples](examples/README.md) of requests, still without answers
 - [Tasks](TODO.md)
 - [Decision records](docs/adr/)

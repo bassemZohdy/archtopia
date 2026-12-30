@@ -99,7 +99,7 @@ OWN-1 closed this stage.
   - *Needs:* a signed-in Codex, so probably Bassem's computer
   - [ ] Plain requests for design, review and readiness, some about existing code, and some that need no skill
   - *Done when:* the skill that Codex picks is recorded for each request. What fails goes to Bassem before the descriptions and the reverse engineering text are finished
-- [ ] **EXA-1** Write the [examples](docs/plans/PLAN.md#examples): request, input files, and what a good answer contains. No model. *After:* OWN-1. *Files:* `examples/`, `tests/examples/`
+- [x] **EXA-1** Write the [examples](docs/plans/PLAN.md#examples): request, input files, and what a good answer contains. No model. *After:* OWN-1. *Files:* `examples/`, `tests/examples/`
   - *Done when:* every specialist, every group of the catalog, each stack and each state of code is in at least one example, a check keeps that right, and no input file gives the findings away
 - [x] **WEB-1** Page for archtopia.dev. *After:* PKG-1. *Files:* `site/`
   - *Done when:* install steps, privacy policy and support are on it, and it opens from the file
