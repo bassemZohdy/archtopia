@@ -85,7 +85,8 @@ CAT-1 and ENT-2 are the scripted moves. They change no wording that needs judgme
 
 - [ ] **CAT-1** Import the catalog. *After:* PKG-3, PKG-4, OWN-3, OWN-4. *Files:* `tools/import_arch_clam.py`, `L/catalog/**/*.json`
   - *Done when:* 104 controls, 26 patterns, 22 standards and the decorator examples are identical to the pinned commit
-- [ ] **ENT-2** Import the skills. *After:* PKG-3, PKG-4, OWN-3, OWN-4. *Files:* `tools/import_arch_skills.py`, `S/*/SKILL.md`, `S/*/references/`, `S/*/assets/`, `L/framework/`, `L/specialists/`
+- [ ] **ENT-2** Import the skills. *After:* PKG-3, PKG-4, OWN-3, OWN-4. *Files:* `tools/import_arch_skills.py`, `S/*/SKILL.md`, `S/*/references/`, `S/*/assets/`, `L/framework/`, `L/specialists/`, `tools/evaluate/data/project-schema.json`
+  - [ ] Copy `project-schema.json` byte for byte to `L/framework/`, then delete the copy in `tools/evaluate/data/`
   - [ ] The steps listed in the [plan](docs/plans/PLAN.md#first-a-scripted-move-then-the-edits); keep the descriptions that are already here
   - *Done when:* a second run changes nothing, and a comparison with the script-free live edition shows only the planned differences
 - [ ] **CAT-2** Indexes. *After:* CAT-1. *Files:* `tools/build_indexes.py`, `tests/indexes/`, `L/catalog/**/index.md`, `L/catalog/patterns/guidance.json`
@@ -120,6 +121,7 @@ CAT-1 and ENT-2 are the scripted moves. They change no wording that needs judgme
 - [ ] **SPC-8** decision, doc: the two with the most templates. *After:* OWN-6. *Files:* `L/specialists/arch-decision/`, `L/specialists/arch-doc/`
   - *SPC-2 to SPC-8 are done when:* the text check is clean for their folders, and each specialist follows the recipe of the pilot
 - [ ] **ENT-3** `architecture-design` and the framework. *After:* CAT-2, CAT-4, PKG-5. *Files:* `L/SKILL.md`, `L/references/`, `L/assets/`, `L/framework/`
+  - [ ] Leave `project-schema.json` as it is: each change makes earlier reports stale
   - [ ] List the 33 specialists with their paths near the top; go straight to one when the request is for one
   - [ ] Replace script steps and hashes in the workflow, the records and the checkpoint templates
   - [ ] Add the catalog steps, and when to offer a CALM file
@@ -129,7 +131,7 @@ CAT-1 and ENT-2 are the scripted moves. They change no wording that needs judgme
   - [ ] List the specialists; say what to do when `architecture-design` is not installed
   - *Done when:* the review examples of TST-4 give the expected results (**runs models**)
 - [ ] **ENT-5** `architecture-readiness`. *After:* PKG-5, TST-3. *Files:* `S/architecture-readiness/SKILL.md`, `S/architecture-readiness/references/`, `S/architecture-readiness/assets/`
-  - [ ] Write the seven steps, with the counting rules in `SKILL.md` and the criteria in a reference
+  - [ ] Write the seven steps, with the counting rules in `SKILL.md` and the criteria in a reference, taken from `tools/evaluate/data/criteria-catalog.json`
   - [ ] Say what to do when `architecture-design` is not installed
   - *Done when:* the cases of TST-3 pass (**runs models**)
 - [ ] **CAT-5** `calm.md`. *After:* CAT-1. *Files:* `L/catalog/calm.md`, `docs/audits/calm-addresses.md`
@@ -144,6 +146,7 @@ CAT-1 and ENT-2 are the scripted moves. They change no wording that needs judgme
 - [ ] **TST-4** Review examples. *After:* TST-1, CAT-1. *Files:* `tests/evals/review/`
   - *Done when:* both example systems have expected results by control and method rule, written by hand from the rule texts
 - [ ] **TST-5** Compare the model's count with the tool on one example (**runs models**). *After:* TST-2, ENT-5. *Files:* `docs/audits/count-comparison.md`
+  - [ ] Start from `tests/evaluate/example_project.py`: with empty hash fields the tool counts most checks as unknown
   - *Done when:* every difference is explained, and fixed in the text or in the tool
 - [ ] **TST-6** Trial cases. *After:* TST-1, OWN-8. *Files:* `tests/evals/trial/`, `docs/audits/trial-plan.md`
   - [ ] One design task, one CALM file, the real system, and direct requests such as "review my threat model"

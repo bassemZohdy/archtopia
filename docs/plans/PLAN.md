@@ -63,7 +63,7 @@ Why it looks like this:
 - **Specialists use `instructions.md`, not `SKILL.md`,** so hosts list three skills and not 36 ([decision 2](#10-decisions)). A request for one specialist, such as "review my threat model", goes straight to it, without an interview. They keep their `arch-` names, because their texts refer to each other by them in hundreds of places.
 - **A subfolder, not the repository root.** Users get only the plugin folder, so tests and docs stay out of their install and out of the directory's file limits.
 - **Each entry point lists the specialists with their paths near the top** (lesson 11). A model that has to look for them searches for separate skills that do not exist.
-- **One version number** for the plugin and its catalog, starting at 1.0.0 with the first release. arch-skills had separate ones for two plugins, the framework, the records, the rubric and the evaluator. IDs of controls and patterns are never reused.
+- **One version number** for the plugin and its catalog, starting at 1.0.0 with the first release. arch-skills had separate ones for two plugins, the framework, the records, the rubric and the evaluator. The record format and its rubric keep theirs, because the optional tool checks them. IDs of controls and patterns are never reused.
 - **No `.gitattributes`** (lesson 7). The tools write LF, and CI checks that every committed text file has LF.
 
 ### Size, and a smaller version in reserve
@@ -166,7 +166,7 @@ The old records demand SHA-256 hashes of the assessed files, for example to bind
 
 - Records and reviews name a **revision**: a Git commit, or a version and date that the user gives.
 - "Stale" means that an assessed file changed after that revision.
-- The hash fields stay empty. Only the optional tool fills them.
+- The hash fields stay empty. Only the optional tool computes them, and a person copies them into the records.
 - `architecture-design` explains "DAP" once as the name of the record format. The name stands for a deterministic process, which text-only skills are not.
 
 ### Review without scripts
