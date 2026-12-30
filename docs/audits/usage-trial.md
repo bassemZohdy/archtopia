@@ -1,12 +1,12 @@
 # Usage trial
 
-Date: 2026-12-30. Work package: TST-11 in the [TODO](../../TODO.md). Allowed by Bassem: one model, ten cases, once each.
+Date: 2026-12-30. Work package: TST-11 in the [TODO](../../TODO.md). Allowed by Bassem: one model, ten cases, once each; then six more runs.
 
 ## Result
 
 - **Ten runs, all passed.** Model: Claude Sonnet 5.6, in Claude Code 2.1.358, with the plugin only, on the placeholder plugin 0.1.0 at commit `ddb9a5a`.
 - **All ten together:** 359,475 tokens in, of these 287,741 from the cache; 8,593 tokens out; 74 seconds. At list price that is about 0.41 USD. A subscription is not billed that way.
-- **Five cases ran without their example files,** see [below](#what-went-wrong). Their choice of skill counts, but their tokens are too low.
+- **Five cases ran without their example files,** so their tokens are too low. They were repeated in a [second round](#second-round-six-runs).
 - **Share of the plan's limits:** not known yet. The tool does not report it; Bassem reads it on his usage page.
 
 | Case | Asked for | Skill used | Tokens in | From cache | Out | Seconds |
@@ -30,9 +30,26 @@ Date: 2026-12-30. Work package: TST-11 in the [TODO](../../TODO.md). Allowed by 
 - **The five plain requests reached the right skill,** and the two others reached none. With one run each, that is a good sign and no more.
 - Signing in works inside the tool, and the runner reads the tokens.
 
-## What went wrong
+## Second round: six runs
 
-Five cases have example files. The runner gave them to the model as an extra folder that it may read, but the model was not told and found its working folder empty. It said so and invented nothing. The runner now copies the files into the working folder.
+The same day Bassem allowed six more runs with the same model. Repository commit: `e58a696`. **All six passed.**
+
+In the first round the runner gave five cases their example files as an extra folder that the model may read. The model was not told, found its working folder empty and said so. The runner now copies the files into the working folder. The first five runs repeat those cases.
+
+| Case | Skill used | Files read | Tokens in | From cache | Out | Seconds |
+| --- | --- | --- | --- | --- | --- | --- |
+| `old-recover-architecture` | `architecture-design` | 3 of 3 | 46,766 | 38,094 | 2,952 | 21 |
+| `new-half-built-code` | `architecture-design` | 3 of 3 | 44,374 | 36,623 | 1,872 | 15 |
+| `old-baseline-handover` | `architecture-readiness` | 1 of 1 | 45,188 | 37,795 | 1,460 | 12 |
+| `old-explain-function` | none, as expected | 1 of 1 | 32,233 | 25,614 | 672 | 5 |
+| `old-ten-times-users` | `architecture-review` | 1 of 1 | 45,133 | 37,762 | 1,487 | 12 |
+| [Layout test](layout-test.md#read-by-a-model) after `npx skills add` | `architecture-review` | 11 of 11 | 27,548 | 18,978 | 1,650 | 9 |
+
+- **All six together:** 241,242 tokens in, of these 194,866 from the cache; 10,093 tokens out; 74 seconds; about 0.31 USD at list price.
+- The answers describe the real files. The graders only check the choice of skill, so the content was read by hand and not scored.
+- In `old-recover-architecture` the answer says what the files do not show, instead of guessing how the system runs in production.
+
+**Both rounds:** 16 runs, 600,717 tokens in, 18,686 out, about 0.72 USD at list price.
 
 ## What later runs will need
 

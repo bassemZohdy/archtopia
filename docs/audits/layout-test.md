@@ -4,15 +4,15 @@ Date: 2026-12-30. Work package: PKG-3 in the [TODO](../../TODO.md).
 
 The question: can `architecture-review` and `architecture-readiness` read the shared files inside `architecture-design`, through paths such as `../architecture-design/catalog/index.md`?
 
-This report answers the first half: what each installer puts on disk, and whether the paths lead to the right files there. **No model was run.** Whether a model in each app really reads the files is still open, see [What is not proven](#what-is-not-proven).
+**Yes in Claude Code,** for the plugin and for an install by `npx skills add`. Both were shown with a model, see [Read by a model](#read-by-a-model). Claude chat, Cowork and Codex are still open, see [What is not proven](#what-is-not-proven).
 
 ## Result
 
 | Host or installer | Installs | All files present | Relative paths resolve | Read by a model |
 | --- | --- | --- | --- | --- |
 | Claude Code, plugin from GitHub | Yes | Yes | Yes | Not run yet |
-| Claude Code, plugin from a local folder | Yes | Yes | Yes | Not run yet |
-| `npx skills add`, all three skills, for Claude Code | Yes | Yes | Yes | Not run yet |
+| Claude Code, plugin from a local folder | Yes | Yes | Yes | **Yes**, 3 of 3 runs |
+| `npx skills add`, all three skills, for Claude Code | Yes | Yes | Yes | **Yes**, 1 of 1 run, all 11 files |
 | `npx skills add`, all three skills, for Codex | Yes | Yes | Yes | Not run yet |
 | `npx skills add`, only `architecture-review` | Yes, without a warning | No, the library is missing | No | Not run yet |
 | Codex, plugin from GitHub | Yes, without signing in | Yes | Yes | Not run yet |
@@ -161,20 +161,32 @@ The installed copy is in `<temp>/.codex/plugins/cache/archtopia/archtopia/0.1.0/
 
 It stops at the first request to a model. That needs an account.
 
+## Read by a model
+
+Claude Sonnet 5.6 in Claude Code 2.1.358 on Linux, the same day.
+
+| Installation | Request | Result |
+| --- | --- | --- |
+| Plugin from a local folder, in `claude plugin eval` | The three [smoke cases](../../tests/evals/choice/README.md) | `architecture-review` and `architecture-readiness` each quoted a file of `architecture-design` |
+| `npx skills add bassemZohdy/archtopia`, `skills` 1.13.1, in an empty project | "Use the architecture-review skill and run its layout test." | All 11 files read, all 11 markers right |
+
+- In the second case only the project's skills were loaded, and only the tools `Skill` and `Read` were available.
+- Nothing asked for a permission, and none was refused.
+- The markers stand only in the files themselves. The model opened each file by its path beside the skill.
+- The tokens are in the [usage trial](usage-trial.md).
+
 ## What is not proven
 
-- **That a model reads the files.** Correct paths on disk are necessary, but not enough. An app can still refuse to read outside the folder of the skill, ask for permission, or not tell the model where the skill is. The model can also work out the wrong path.
-- **That a model picks the right skill** from a normal request.
+- **That a model reads the files in other apps.** Correct paths on disk are not enough. An app can refuse to read outside the folder of the skill, ask for permission, or not tell the model where the skill is.
+- **Other models.** Only one was tested.
 - **Claude chat and Cowork.** They load plugins in their own way, and nothing here says anything about them.
-- **The default branch.** The commands of the README were only tested with a branch.
 - **Windows and macOS.** Symlinks can behave differently on Windows.
 - **The size of the full plugin.** The placeholder holds only one file or a few at each depth.
 
 ### Still to do
 
-1. **Claude Code, with a model.** This comes with the usage trial (TST-11). Install the plugin, start a new session in an empty folder, and ask: "Use the architecture-review skill and run its layout test." Do the same with `architecture-readiness`. Then repeat both in a project set up with `npx skills add`. Compare the answers with the marker words in the repository, and note every request for permission. PKG-3 is done only after this.
-2. **Claude chat, Cowork and a signed-in Codex** (OWN-3, for Bassem). Ask the same two questions in each app.
-3. **After the merge of the placeholder plugin:** repeat the failed commands on the default branch, including the folder address with `/tree/main/`.
+1. **Claude chat, Cowork and a signed-in Codex** (OWN-3, for Bassem). In each app, start a new session and ask: "Use the architecture-review skill and run its layout test." Compare the answer with the marker words in the repository.
+2. The folder address with `/tree/main/`, for `npx skills add`.
 
 A test passes when the skill returns the right marker for all 11 files. If it reports a file that it could not read, note the number of the file and the reason that it gave.
 

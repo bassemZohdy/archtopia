@@ -67,10 +67,10 @@ OWN-1 closed this stage.
   - [x] Two marketplace files, two `plugin.json` files (version 0.x) with the listing links, icon, README, license
   - [x] Three placeholder skills, with one file at every depth that the layout uses
   - *Done when:* `claude plugin validate` passes
-- [ ] **PKG-3** Test the layout in Claude Code and `npx skills add`. *After:* TST-11. *Files:* `docs/audits/layout-test.md`
+- [x] **PKG-3** Test the layout in Claude Code and `npx skills add`. *After:* TST-11. *Files:* `docs/audits/layout-test.md`
   - [x] Installing, and every path between the skills, without a model: [record](docs/audits/layout-test.md)
   - [x] A model reads the file in Claude Code: shown by the [usage trial](docs/audits/usage-trial.md)
-  - [ ] The same with an install by `npx skills add` (**runs models**: one run)
+  - [x] The same with an install by `npx skills add`: all 11 files read
   - *Done when:* the second skill quotes a file of the first in both; the result of `npx skills add` without a folder address is recorded
 - [x] **PKG-4** CI and package checks. *After:* PKG-2. *Files:* `.github/workflows/checks.yml`, `tools/check_package.py`, `tests/package/`
   - [x] Check file count and size, names, symlinks, UTF-8, LF, front matter, paths out of the folder, secrets
@@ -87,7 +87,7 @@ OWN-1 closed this stage.
   - [x] Start with one of the ten, `smoke-review`: it shows whether signing in and reading the tokens work. Go on only then
   - [x] One model, ten cases, once each, with the plugin only: the three smoke cases, five plain requests, two that need no skill
   - [ ] Bassem's reading of the plan's usage
-  - [ ] Repeat the five cases that ran without their files (**runs models**: five runs)
+  - [x] Repeat the five cases that ran without their files
   - *Done when:* tokens, time and result per case are recorded, with the plan's usage before and after as Bassem reads it, and an estimate for smoke, sanity and regression
 - [ ] **ENT-1** Descriptions (**runs models**). *After:* OWN-16. *Files:* `S/*/SKILL.md#description`
   - [ ] Say in `architecture-design` that it builds the architecture from existing code, finished or not
