@@ -100,6 +100,7 @@ CAT-1 and ENT-2 are the scripted moves. They change no wording that needs judgme
 - [ ] **PKG-5** Text checks. *After:* ENT-2. *Files:* `tools/check_text.py`, `tests/text/`, `.github/workflows/links.yml`
   - [ ] Check outside links on a schedule; a blocked address counts as unknown
   - [ ] Links and anchors, diagram sources, and a list of words that must go: install commands, script names, old skill names, `package-catalog.json`, dropped files, required hashes
+  - [ ] HTML comments in the text of a skill, because hidden instructions are not allowed; examples in code blocks may keep theirs
   - *Done when:* it reports every place per folder. It does not block yet, so each lane can work off its own list
 - [ ] **TST-2** Optional tools. *After:* PKG-4. *Files:* `tools/evaluate/`, `tests/evaluate/`
   - [ ] Evaluation and decision math with their tests, from arch-skills
