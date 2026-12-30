@@ -1,0 +1,6 @@
+minute,requests per second,different articles,95 of 100 answers within (ms),errors
+1,50,20,48,0
+2,100,20,44,0
+3,200,20,45,0
+4,200,20,46,0
+5,200,20,45,0

@@ -1,0 +1,162 @@
+{
+  "$schema": "https://calm.finos.org/release/1.4/meta/calm.json",
+  "title": "A parking garage",
+  "nodes": [
+    {
+      "unique-id": "driver",
+      "node-type": "actor",
+      "name": "Driver",
+      "description": "Parks the car."
+    },
+    {
+      "unique-id": "garage",
+      "node-type": "system",
+      "name": "The garage",
+      "description": "Everything at the garage."
+    },
+    {
+      "unique-id": "gate",
+      "node-type": "service",
+      "name": "Gate",
+      "description": "Reads the number plate and opens."
+    },
+    {
+      "unique-id": "spaces",
+      "node-type": "service",
+      "name": "Spaces",
+      "description": "Counts the free places."
+    },
+    {
+      "unique-id": "till",
+      "node-type": "service",
+      "name": "Till",
+      "description": "Works out the price."
+    },
+    {
+      "unique-id": "visits",
+      "node-type": "database",
+      "name": "Visits",
+      "description": "Every car that came and went."
+    },
+    {
+      "unique-id": "bank",
+      "node-type": "ecosystem",
+      "name": "Bank",
+      "description": "Another company. Takes the money."
+    }
+  ],
+  "relationships": [
+    {
+      "unique-id": "driver-gate",
+      "description": "Drives in and out.",
+      "relationship-type": {
+        "interacts": {
+          "actor": "driver",
+          "nodes": [
+            "gate"
+          ]
+        }
+      }
+    },
+    {
+      "unique-id": "gate-spaces",
+      "description": "Asks for a place.",
+      "metadata": {
+        "wire-type": "sync"
+      },
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "gate"
+          },
+          "destination": {
+            "node": "spaces"
+          }
+        }
+      }
+    },
+    {
+      "unique-id": "gate-till",
+      "description": "Asks what is open.",
+      "metadata": {
+        "wire-type": "sync"
+      },
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "gate"
+          },
+          "destination": {
+            "node": "till"
+          }
+        }
+      }
+    },
+    {
+      "unique-id": "gate-visits",
+      "description": "Writes each visit.",
+      "metadata": {
+        "wire-type": "data"
+      },
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "gate"
+          },
+          "destination": {
+            "node": "visits"
+          }
+        }
+      }
+    },
+    {
+      "unique-id": "till-visits",
+      "description": "Reads the time of arrival.",
+      "metadata": {
+        "wire-type": "data"
+      },
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "till"
+          },
+          "destination": {
+            "node": "visits"
+          }
+        }
+      }
+    },
+    {
+      "unique-id": "till-bank",
+      "description": "Takes the money.",
+      "metadata": {
+        "wire-type": "sync"
+      },
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "till"
+          },
+          "destination": {
+            "node": "bank"
+          }
+        }
+      }
+    },
+    {
+      "unique-id": "garage-parts",
+      "description": "What stands inside.",
+      "relationship-type": {
+        "composed-of": {
+          "container": "garage",
+          "nodes": [
+            "gate",
+            "spaces",
+            "till",
+            "visits"
+          ]
+        }
+      }
+    }
+  ]
+}

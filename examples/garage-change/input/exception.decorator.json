@@ -1,0 +1,14 @@
+{
+  "unique-id": "garage-exception-1",
+  "type": "exception-request",
+  "target-type": ["architecture"],
+  "target": ["garage.architecture.json"],
+  "applies-to": ["visits"],
+  "data": {
+    "control-id": "GAR-4",
+    "request-ref": "garage:request-01",
+    "owner-role": "head-of-garage",
+    "expires-on": "2026-11-30",
+    "compensating-measure": "The list of old visits is deleted by hand once a year"
+  }
+}

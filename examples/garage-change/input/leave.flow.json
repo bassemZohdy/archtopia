@@ -1,0 +1,62 @@
+{
+  "$schema": "https://calm.finos.org/release/1.4/meta/flow.json",
+  "unique-id": "leave-the-garage",
+  "name": "Leave the garage",
+  "description": "From the exit to the open gate.",
+  "transitions": [
+    {
+      "relationship-unique-id": "driver-gate",
+      "sequence-number": 1,
+      "description": "The driver stops at the exit"
+    },
+    {
+      "relationship-unique-id": "gate-till",
+      "sequence-number": 2,
+      "description": "The gate asks what is open"
+    },
+    {
+      "relationship-unique-id": "till-visits",
+      "sequence-number": 3,
+      "description": "The till looks up the arrival"
+    },
+    {
+      "relationship-unique-id": "till-visits",
+      "sequence-number": 4,
+      "description": "Arrived at 9:10",
+      "direction": "destination-to-source"
+    },
+    {
+      "relationship-unique-id": "till-bank",
+      "sequence-number": 5,
+      "description": "The till takes 6 euro"
+    },
+    {
+      "relationship-unique-id": "till-bank",
+      "sequence-number": 6,
+      "description": "The bank says yes",
+      "direction": "destination-to-source"
+    },
+    {
+      "relationship-unique-id": "gate-till",
+      "sequence-number": 7,
+      "description": "Nothing is open",
+      "direction": "destination-to-source"
+    },
+    {
+      "relationship-unique-id": "gate-visits",
+      "sequence-number": 8,
+      "description": "The gate writes the end of the visit"
+    },
+    {
+      "relationship-unique-id": "gate-spaces",
+      "sequence-number": 9,
+      "description": "One more place is free"
+    },
+    {
+      "relationship-unique-id": "driver-gate",
+      "sequence-number": 10,
+      "description": "The gate opens",
+      "direction": "destination-to-source"
+    }
+  ]
+}

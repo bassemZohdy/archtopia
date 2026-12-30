@@ -1,0 +1,331 @@
+{
+  "$schema": "https://calm.finos.org/release/1.4/meta/calm.json",
+  "title": "Booking a visit to a clinic",
+  "nodes": [
+    {
+      "unique-id": "text-sender",
+      "node-type": "service",
+      "name": "Text sender",
+      "description": "Sends a text message to a phone.",
+      "metadata": {
+        "owner": "Web team",
+        "tier": "service"
+      }
+    },
+    {
+      "unique-id": "mail-sender",
+      "node-type": "service",
+      "name": "Mail sender",
+      "description": "Sends a mail.",
+      "metadata": {
+        "owner": "Web team",
+        "tier": "service"
+      }
+    },
+    {
+      "unique-id": "patient",
+      "node-type": "actor",
+      "name": "Patient",
+      "description": "Books on a phone or a computer.",
+      "metadata": {
+        "tier": "channel"
+      }
+    },
+    {
+      "unique-id": "clinic",
+      "node-type": "system",
+      "name": "The clinic",
+      "description": "What the clinic runs itself."
+    },
+    {
+      "unique-id": "portal",
+      "node-type": "webclient",
+      "name": "Booking page",
+      "description": "Shows the free times.",
+      "metadata": {
+        "owner": "Web team",
+        "tier": "channel"
+      }
+    },
+    {
+      "unique-id": "booking",
+      "node-type": "service",
+      "name": "Booking",
+      "description": "Keeps a time for a patient, once.",
+      "interfaces": [
+        {
+          "unique-id": "booking-api",
+          "protocol": "HTTPS",
+          "port": 443,
+          "host": "booking.internal.example"
+        }
+      ],
+      "controls": {
+        "signed-in": {
+          "description": "Only a signed-in patient books",
+          "requirements": [
+            {
+              "requirement-url": "https://clinic.example/requirements/signed-in.json",
+              "config": {
+                "control-id": "CL-1",
+                "name": "Signed in",
+                "description": "A visit is booked only after the patient signed in.",
+                "session-minutes": 15
+              }
+            }
+          ]
+        }
+      },
+      "details": {
+        "detailed-architecture": "booking.architecture.json"
+      },
+      "metadata": {
+        "owner": "Visits team",
+        "business-criticality": "high",
+        "technology": "Go",
+        "tier": "service"
+      }
+    },
+    {
+      "unique-id": "calendar",
+      "node-type": "service",
+      "name": "Calendar",
+      "description": "Knows when each doctor is free.",
+      "interfaces": [
+        {
+          "unique-id": "calendar-api",
+          "protocol": "HTTPS",
+          "port": 443,
+          "host": "calendar.internal.example"
+        }
+      ],
+      "metadata": {
+        "owner": "Visits team",
+        "technology": "Java",
+        "tier": "service"
+      }
+    },
+    {
+      "unique-id": "visits",
+      "node-type": "database",
+      "name": "Visits",
+      "description": "Every visit and its state.",
+      "interfaces": [
+        {
+          "unique-id": "visits-sql",
+          "protocol": "TLS",
+          "port": 5432,
+          "host": "visits.internal.example"
+        }
+      ],
+      "controls": {
+        "at-rest": {
+          "description": "The disk is encrypted",
+          "requirements": [
+            {
+              "requirement-url": "https://clinic.example/requirements/at-rest.json",
+              "config": {
+                "control-id": "CL-2",
+                "name": "Encrypted at rest",
+                "description": "Health data is encrypted on the disk.",
+                "cipher": "AES-256"
+              }
+            }
+          ]
+        }
+      },
+      "metadata": {
+        "owner": "Data team",
+        "data-classification": "health data",
+        "technology": "PostgreSQL",
+        "tier": "data"
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "unique-id": "reminder",
+      "description": "How to remind a patient",
+      "relationship-type": {
+        "options": [
+          {
+            "description": "By text message",
+            "nodes": [
+              "text-sender"
+            ],
+            "relationships": [
+              "booking-text"
+            ]
+          },
+          {
+            "description": "By mail",
+            "nodes": [
+              "mail-sender"
+            ],
+            "relationships": [
+              "booking-mail"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "unique-id": "patient-portal",
+      "description": "Picks a free time.",
+      "relationship-type": {
+        "interacts": {
+          "actor": "patient",
+          "nodes": [
+            "portal"
+          ]
+        }
+      }
+    },
+    {
+      "unique-id": "portal-booking",
+      "description": "Asks for a time.",
+      "metadata": {
+        "wire-type": "sync"
+      },
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "portal"
+          },
+          "destination": {
+            "node": "booking",
+            "interfaces": [
+              "booking-api"
+            ]
+          }
+        }
+      },
+      "controls": {
+        "in-transit": {
+          "description": "Encrypted on the way",
+          "requirements": [
+            {
+              "requirement-url": "https://clinic.example/requirements/in-transit.json",
+              "config": {
+                "control-id": "CL-3",
+                "name": "Encrypted in transit",
+                "description": "Every call is encrypted on the way.",
+                "min-tls": "1.2"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "unique-id": "booking-calendar",
+      "description": "Is it free?",
+      "metadata": {
+        "wire-type": "sync"
+      },
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "booking"
+          },
+          "destination": {
+            "node": "calendar",
+            "interfaces": [
+              "calendar-api"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "unique-id": "booking-visits",
+      "description": "Writes the visit.",
+      "metadata": {
+        "wire-type": "data"
+      },
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "booking"
+          },
+          "destination": {
+            "node": "visits",
+            "interfaces": [
+              "visits-sql"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "unique-id": "booking-text",
+      "description": "Reminds by text.",
+      "metadata": {
+        "wire-type": "async"
+      },
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "booking"
+          },
+          "destination": {
+            "node": "text-sender"
+          }
+        }
+      }
+    },
+    {
+      "unique-id": "booking-mail",
+      "description": "Reminds by mail.",
+      "metadata": {
+        "wire-type": "async"
+      },
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "booking"
+          },
+          "destination": {
+            "node": "mail-sender"
+          }
+        }
+      }
+    },
+    {
+      "unique-id": "clinic-parts",
+      "relationship-type": {
+        "composed-of": {
+          "container": "clinic",
+          "nodes": [
+            "portal",
+            "booking",
+            "calendar",
+            "visits",
+            "text-sender",
+            "mail-sender"
+          ]
+        }
+      }
+    }
+  ],
+  "controls": {
+    "access-review": {
+      "description": "Access is reviewed every quarter",
+      "requirements": [
+        {
+          "requirement-url": "https://clinic.example/requirements/access-review.json",
+          "config": {
+            "control-id": "CL-4",
+            "name": "Access review",
+            "description": "The owner checks who has access.",
+            "every": "quarter"
+          }
+        }
+      ]
+    }
+  },
+  "adrs": [
+    "https://decisions.example/0003-one-booking-service",
+    "https://decisions.example/0007-visits-in-one-database"
+  ]
+}

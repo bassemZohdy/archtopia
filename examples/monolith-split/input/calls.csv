@@ -1,0 +1,7 @@
+from,to,kind,times per order
+web,catalogue,call,14
+web,orders,call,3
+orders,catalogue,call,2
+orders,payments,call,1
+payments,orders,writes table orders,1
+payments,orders,reads table order_lines,1
