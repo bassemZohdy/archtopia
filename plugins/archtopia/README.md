@@ -22,10 +22,11 @@ In Claude Code:
 /plugin install archtopia --marketplace bassemZohdy/archtopia
 ```
 
-In Codex, add the marketplace, then install `archtopia` from the plugin list:
+In Codex:
 
 ```text
 codex plugin marketplace add bassemZohdy/archtopia
+codex plugin add archtopia@archtopia
 ```
 
 ## Test the layout
