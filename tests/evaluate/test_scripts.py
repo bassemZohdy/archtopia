@@ -114,6 +114,21 @@ class ScriptTests(unittest.TestCase):
                 self.assertIs(self.report(0, *compare, script="project_manifest.py")["stale"], True)
                 changed.write_bytes(original)
 
+    def test_record_hashes_are_enough_to_make_a_confirmed_project_ready(self):
+        state = "process/state.json"
+        hashes = lambda: self.report(0, self.project, "--record-hashes", script="project_manifest.py")
+        self.change(state, lambda e: (e.update(state_hash=""), e["state"]["stability"].update(before_hash="", after_hash="")))
+        self.assertFalse(self.report(1, self.project)["gate"]["ready"])
+        confirmed = hashes()["requirements_hash"]
+        self.change(state, lambda e: e["state"]["stability"].update(before_hash=confirmed, after_hash=confirmed))
+        self.assertFalse(self.report(1, self.project)["gate"]["ready"])  # the state hash is still missing
+        last = hashes()["state_hash"]
+        self.change(state, lambda e: e.update(state_hash=last))
+        self.assertTrue(self.report(0, self.project)["gate"]["ready"])
+        self.change("requirements.json", lambda r: r[0].update(statement="Something else."))
+        self.assertNotEqual(hashes()["requirements_hash"], confirmed)
+        self.assert_not_run(self.run_script("project_manifest.py", self.project, "--record-hashes", "--compare", "x"))
+
     def test_manifest_hashes_the_exact_bytes(self):
         def hashes():
             files = self.report(0, self.project, script="project_manifest.py")["files"]

@@ -234,6 +234,18 @@ class Snapshot:
             return False
 
 
+def requirements_hash(records):
+    """What people confirm as stable: it stands in stability.before_hash and stability.after_hash."""
+    return content_hash({key: records[key] for key in ("requirements", "constraints", "sources")})
+
+
+def record_hashes(snapshot):
+    """The two hashes in process/state.json that no report shows, computed from the records as they are now."""
+    records = {key: snapshot.json(FILES[key]) for key in ("requirements", "constraints", "sources")}
+    return {"requirements_hash": requirements_hash(records),
+            "state_hash": content_hash(snapshot.json("process/state.json").get("state", {}))}
+
+
 def report_is_stale(root, report):
     try:
         config = report["input_manifest"].get("external_config")

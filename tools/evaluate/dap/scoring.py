@@ -11,7 +11,7 @@ from .contracts import (ContractError, DIMENSIONS, EVALUATOR_VERSION, FILES, KIN
                         read_json, validate_policy, validate_records, validate_versions, validate_weights)
 from .graph import active, trace_coverage
 from .hashing import content_hash
-from .snapshot import Snapshot, normalized
+from .snapshot import Snapshot, normalized, requirements_hash
 
 
 def display_score(exact):
@@ -273,7 +273,7 @@ def _evaluate_project(root, config_path=None):
     if not checkpoint_ok:
         findings.append("checkpoint integrity, schema, versions or subject baseline invalid")
     stability = state.get("stability", {})
-    req_hash = content_hash({k: records[k] for k in ("requirements", "constraints", "sources")})
+    req_hash = requirements_hash(records)
     owners = {r["owner"] for r in records["requirements"] if active(r, config.get("scope"))}
     stability_ok = (stability.get("confirmed") is True and owners.issubset(set(stability.get("participants", [])))
                     and bool(owners) and stability.get("before_hash") == req_hash == stability.get("after_hash")

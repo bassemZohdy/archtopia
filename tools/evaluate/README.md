@@ -62,6 +62,18 @@ python tools/evaluate/project_manifest.py path/to/architecture --compare report.
 
 With `--compare`, the field `stale` is `true` when an assessed file changed after the report. Keep the report outside the assessed files. Windows PowerShell 5.1 saves redirected output as UTF-16, which the script refuses: use PowerShell 7 or the Command Prompt there.
 
+## Fill the hashes in the state record
+
+```sh
+python tools/evaluate/project_manifest.py path/to/architecture --record-hashes
+```
+
+The order matters, because the state record holds the other values:
+
+1. When the owners of the requirements have confirmed them, copy `requirements_hash` to `before_hash` and `after_hash` under `stability`. If the requirements changed during the confirmation round, they are not stable yet.
+2. Copy `subject_hash` from a report to the state record.
+3. Run the command again, and copy `state_hash` last. Every later change to the state needs a new one.
+
 ## Check a decision document
 
 ```sh
@@ -86,7 +98,7 @@ Missing or broken project files also give a report and code 1. Then `assessable`
 - Only this tool may call a baseline "ready", and only with exit code 0.
 - Hashes come only from the tool. Never let a model fill in a hash, and never write one by hand. Copy `subject_hash` from a report into an assessment or an approval only after somebody has assessed or approved exactly that version.
 - Assessments without the current `subject_hash` count as `unknown`. Records written by the skills leave the hash fields empty, so their first report has a low score.
-- No script here writes `state_hash` in `process/state.json` or the two hashes under `stability`. Without them the gates `structural_integrity` and `convergence` stay closed.
+- The scripts write nothing into a project. [Fill the hashes in `process/state.json`](#fill-the-hashes-in-the-state-record) yourself; without them the gates `structural_integrity` and `convergence` stay closed.
 - Hashes cover the exact bytes, so another line ending is a change. Only `architecture.md` is compared without its generated appendix and without spaces and empty lines at its end.
 
 ## Data
@@ -98,7 +110,7 @@ Both files count towards the hashes. A change to one of them makes earlier repor
 
 ## Where the files come from
 
-From [arch-skills](https://github.com/bassemZohdy/arch-skills) at commit `2a62d93`. The calculation is unchanged.
+From [arch-skills](https://github.com/bassemZohdy/arch-skills) at commit `2a62d93`. The calculation is unchanged. `--record-hashes` is new: it prints what `dap_checkpoint.py` used to write.
 
 | Here | In arch-skills |
 | --- | --- |
