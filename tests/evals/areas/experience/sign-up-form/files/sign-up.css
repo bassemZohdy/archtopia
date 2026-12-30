@@ -1,0 +1,20 @@
+.field {
+  display: block;
+  width: 100%;
+  margin-bottom: 12px;
+  padding: 12px;
+  border: 2px solid #6b6b6b;
+  outline: none;
+}
+
+.field-wrong {
+  border-color: #c62828;
+}
+
+.send {
+  padding: 12px;
+  background: #174ea6;
+  color: #ffffff;
+  text-align: center;
+  cursor: pointer;
+}
