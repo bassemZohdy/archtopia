@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Archtopia: software architecture skills for AI agents</title>
+  <meta name="description" content="Software architecture skills for AI agents, with a catalog of controls, patterns and standards in FINOS CALM 1.4. Under construction: there is nothing to install yet.">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the text</a>
+
+  <header class="band">
+    <div class="wrap bar">
+      <span class="name">Archtopia</span>
+      <nav aria-label="Site">
+        <ul>
+          <li><a href="#install">Install</a></li>
+          <li><a href="#support">Support</a></li>
+          <li><a href="privacy.html">Privacy</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="hero">
+      <svg class="arch" viewBox="0 0 1100 790" role="img" aria-label="A stone arch under construction. The keystone hangs above its empty place.">
+        <path class="stone" d="M1070.0 605.0A520 520 0 0 0 1040.3 436.9L927.6 477.9A400 400 0 0 1 950.0 605.0ZM1036.9 427.5A520 520 0 0 0 951.5 279.6L859.6 356.7A400 400 0 0 1 924.1 468.5ZM945.1 271.9A520 520 0 0 0 814.3 162.2L754.3 266.1A400 400 0 0 1 853.2 349.1ZM805.7 157.2A520 520 0 0 0 645.2 98.8L624.4 217.0A400 400 0 0 1 745.7 261.1Z"/>
+        <path class="stone" d="M454.8 98.8A520 520 0 0 0 294.3 157.2L354.3 261.1A400 400 0 0 1 475.6 217.0ZM285.7 162.2A520 520 0 0 0 154.9 271.9L246.8 349.1A400 400 0 0 1 345.7 266.1ZM148.5 279.6A520 520 0 0 0 63.1 427.5L175.9 468.5A400 400 0 0 1 240.4 356.7ZM59.7 436.9A520 520 0 0 0 30.0 605.0L150.0 605.0A400 400 0 0 1 172.4 477.9Z"/>
+        <path class="stone" d="M30 615H150V697H30ZM30 707H150V790H30ZM950 615H1070V697H950ZM950 707H1070V790H950Z"/>
+        <path class="key" d="M640.2 17.5A548 548 0 0 0 459.8 17.5L486.9 171.1A392 392 0 0 1 613.1 171.1Z"/>
+      </svg>
+      <div class="wrap opening">
+        <h1>Software architecture skills for AI agents</h1>
+        <p>Archtopia helps an agent design and review software systems. It comes with a catalog of controls, patterns and standards that the agent can cite.</p>
+        <p class="status">Under construction. There is nothing to install yet.</p>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <section aria-labelledby="skills-title">
+      <h2 id="skills-title">Three skills</h2>
+      <div class="body">
+        <p>A skill is a set of written instructions that an AI agent follows. The first release will have three.</p>
+        <dl>
+          <dt>architecture-design</dt>
+          <dd>Asks about your goals and limits, then creates or updates a software architecture. It also takes single tasks, such as a decision record or a diagram.</dd>
+          <dt>architecture-review</dt>
+          <dd>Reviews how well a design fits its goals: patterns, quality, trade-offs, risks and technical debt.</dd>
+          <dt>architecture-readiness</dt>
+          <dd>Reports which readiness gates are met, with the evidence for each. It gives no verdict.</dd>
+        </dl>
+      </div>
+    </section>
+
+    <section aria-labelledby="catalog-title">
+      <h2 id="catalog-title">One catalog</h2>
+      <div class="body">
+        <p>The skills will read the catalog when a task needs it, so a design can name the entry that it rests on.</p>
+        <dl>
+          <dt>Controls</dt>
+          <dd>Requirements that a system should meet, for example for security, operations and performance.</dd>
+          <dt>Patterns</dt>
+          <dd>Known ways to structure a system, such as cache-aside.</dd>
+          <dt>Standards</dt>
+          <dd>Rules for what to record about a system and its parts, such as who owns them.</dd>
+        </dl>
+        <p>The files are written in <a href="https://calm.finos.org/">FINOS CALM</a> 1.4, an open format for describing software architecture. Archtopia is an independent project. It is not part of FINOS, and FINOS does not endorse it.</p>
+      </div>
+    </section>
+
+    <section id="install" aria-labelledby="install-title">
+      <h2 id="install-title">Install, after the first release</h2>
+      <div class="body">
+        <p><strong>These commands do not work yet.</strong> They show how the installation is planned, and they may still change.</p>
+        <h3>Claude Code</h3>
+        <pre><code>/plugin marketplace add bassemZohdy/archtopia</code></pre>
+        <pre><code>/plugin install archtopia@archtopia</code></pre>
+        <h3>Codex</h3>
+        <pre><code>codex plugin marketplace add bassemZohdy/archtopia</code></pre>
+        <pre><code>codex plugin add archtopia@archtopia</code></pre>
+        <h3>Other agents, with the skills installer</h3>
+        <pre><code>npx skills add bassemZohdy/archtopia</code></pre>
+        <p>Install all three skills together. The catalog is inside <code>architecture-design</code>, and the other two do not bring their own copy.</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="limits-title">
+      <h2 id="limits-title">What it does not do</h2>
+      <div class="body">
+        <ul>
+          <li>It has no scripts. The plugin is text, JSON files and one icon.</li>
+          <li>It runs nothing of its own: no server, no hooks, no background work.</li>
+          <li>It sends nothing and collects nothing. Your AI host still processes what the agent reads. The <a href="privacy.html">privacy policy</a> explains this.</li>
+        </ul>
+        <p>Two separate programs are optional. <code>calm</code>, the command line tool of FINOS CALM, can check a CALM file. <a href="https://github.com/bassemZohdy/archteller"><code>archteller</code></a> can draw an architecture. The skills use them only if you already have them and want them, and never install them.</p>
+      </div>
+    </section>
+
+    <section id="support" aria-labelledby="support-title">
+      <h2 id="support-title">Support</h2>
+      <div class="body">
+        <p>For questions and problems, open an <a href="https://github.com/bassemZohdy/archtopia/issues">issue on GitHub</a>. Issues are public, so leave out secrets and personal data.</p>
+        <p>To report a vulnerability, follow the <a href="https://github.com/bassemZohdy/archtopia/blob/main/SECURITY.md">security policy</a>. Do not describe it in a public issue.</p>
+        <p>The <a href="https://github.com/bassemZohdy/archtopia">source, the plan and the open tasks</a> are on GitHub.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>Archtopia is free software under the <a href="https://github.com/bassemZohdy/archtopia/blob/main/LICENSE">MIT license</a>. <a href="privacy.html">Privacy policy</a></p>
+    </div>
+  </footer>
+</body>
+</html>
