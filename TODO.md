@@ -7,6 +7,7 @@ Work packages for the [plan](docs/plans/PLAN.md). The plan is final since 2026-1
 - A package is one branch and one pull request. It may start when everything after **After** is done, whatever the stage.
 - A tick means merged. Ticks are made on `main` after the merge, not in the pull request, so that parallel branches do not collide here. A package that waits only for a merge can already be built on.
 - **Files** are the only files that it changes. Two packages that can run at the same time never share a file. `S/` stands for `plugins/archtopia/skills/`, and `L/` for `S/architecture-design/`. `SKILL.md#description` means that one line only.
+- The session that opens a pull request merges it once its checks are green and nothing is open on it. Releases and submissions need Bassem's yes.
 - Packages marked **runs models** cost usage and share one account limit. Several can be written at once, but run one at a time, in this order when two are ready: ENT-1, ENT-5, ENT-4, TST-5, REV-3, CAT-6, TST-7, TST-9.
 - The rules for lanes are in the [plan](docs/plans/PLAN.md#stages-and-lanes).
 
@@ -46,7 +47,7 @@ Listed first because the lanes wait for them. **Holds up** says what stands stil
 - [ ] **OWN-12** Submit to OpenAI's directory. Start its identity check early. *After:* OWN-11
 - [ ] **OWN-13** Delist `solution-architecture-skills`, 30 days after acceptance. *After:* RET-1
 - [ ] **OWN-14** Archive arch-skills and arch-clam. *After:* OWN-13, RET-2
-- [ ] **OWN-15** In the repository settings, turn on "Automatically delete head branches" and "Private vulnerability reporting". *After:* OWN-1. *Holds up:* nothing; until then merged branches are deleted by hand
+- [ ] **OWN-15** In the repository settings, turn on "Automatically delete head branches" and "Private vulnerability reporting". *After:* OWN-1. *Holds up:* nothing; until then Bassem deletes merged branches by hand, because sessions may not
 
 ## Stage 0: plan
 
@@ -58,18 +59,20 @@ OWN-1 closed this stage.
 
 ## Stage 1: skeleton
 
-- [ ] **PKG-1** Repository files. *After:* OWN-1. *Files:* `LICENSE`, `PRIVACY.md`, `SECURITY.md`, `CONTRIBUTING.md`, `CHANGELOG.md`, `AGENTS.md`, `.gitignore`
-  - [ ] Put the lane rules and the writing rules into `AGENTS.md`
+- [x] **PKG-1** Repository files. *After:* OWN-1. *Files:* `LICENSE`, `PRIVACY.md`, `SECURITY.md`, `CONTRIBUTING.md`, `CHANGELOG.md`, `AGENTS.md`, `.gitignore`
+  - [x] Put the lane rules and the writing rules into `AGENTS.md`
   - *Done when:* the files are there, and their links resolve
-- [ ] **PKG-2** Placeholder plugin. *After:* OWN-1. *Files:* `.claude-plugin/`, `.agents/`, `plugins/archtopia/`
-  - [ ] Two marketplace files, two `plugin.json` files (version 0.x) with the listing links, icon, README, license
-  - [ ] Three placeholder skills, with one file at every depth that the layout uses
+- [x] **PKG-2** Placeholder plugin. *After:* OWN-1. *Files:* `.claude-plugin/`, `.agents/`, `plugins/archtopia/`
+  - [x] Two marketplace files, two `plugin.json` files (version 0.x) with the listing links, icon, README, license
+  - [x] Three placeholder skills, with one file at every depth that the layout uses
   - *Done when:* `claude plugin validate` passes
 - [ ] **PKG-3** Test the layout in Claude Code and `npx skills add`. *After:* PKG-2. *Files:* `docs/audits/layout-test.md`
+  - [x] Installing, and every path between the skills, without a model: [record](docs/audits/layout-test.md)
+  - [ ] A model reads the file (**runs models**). Waits for OWN-2
   - *Done when:* the second skill quotes a file of the first in both; the result of `npx skills add` without a folder address is recorded
-- [ ] **PKG-4** CI and package checks. *After:* PKG-2. *Files:* `.github/workflows/checks.yml`, `tools/check_package.py`, `tests/package/`
-  - [ ] Check file count and size, names, symlinks, UTF-8, LF, front matter, paths out of the folder, secrets
-  - [ ] Run on Linux and Windows; pin actions to commit SHAs; run every folder under `tests/` with the packages that it asks for, so that no other lane edits this workflow
+- [x] **PKG-4** CI and package checks. *After:* PKG-2. *Files:* `.github/workflows/checks.yml`, `tools/check_package.py`, `tests/package/`
+  - [x] Check file count and size, names, symlinks, UTF-8, LF, front matter, paths out of the folder, secrets
+  - [x] Run on Linux and Windows; pin actions to commit SHAs; run every folder under `tests/` with the packages that it asks for, so that no other lane edits this workflow
   - *Done when:* CI is green, and each check has failed once on a deliberate fault
 - [ ] **TST-1** Test runner. *After:* PKG-2, OWN-2. *Files:* `tools/run_evals.py`, `tests/evals/choice/`
   - [ ] Copy plugin and cases to a temporary folder and start `claude plugin eval` with a cost limit
@@ -84,7 +87,7 @@ OWN-1 closed this stage.
   - *Needs:* a signed-in Codex, so probably Bassem's computer
   - [ ] Plain requests for design, review and readiness, some about existing code, and some that need no skill
   - *Done when:* the skill that Codex picks is recorded for each request. What fails goes to Bassem before the descriptions and the reverse engineering text are finished
-- [ ] **WEB-1** Page for archtopia.dev. *After:* PKG-1. *Files:* `site/`
+- [x] **WEB-1** Page for archtopia.dev. *After:* PKG-1. *Files:* `site/`
   - *Done when:* install steps, privacy policy and support are on it, and it opens from the file
 
 ## Stage 2: move
@@ -111,8 +114,8 @@ CAT-1 and ENT-2 are the scripted moves. They change no wording that needs judgme
   - [ ] Links and anchors, diagram sources, and a list of words that must go: install commands, script names, old skill names, `package-catalog.json`, dropped files, required hashes
   - [ ] HTML comments in the text of a skill, because hidden instructions are not allowed; examples in code blocks may keep theirs
   - *Done when:* it reports every place per folder. It does not block yet, so each lane can work off its own list
-- [ ] **TST-2** Optional tools. *After:* PKG-4. *Files:* `tools/evaluate/`, `tests/evaluate/`
-  - [ ] Evaluation and decision math with their tests, from arch-skills
+- [x] **TST-2** Optional tools. *After:* PKG-4. *Files:* `tools/evaluate/`, `tests/evaluate/`
+  - [x] Evaluation and decision math with their tests, from arch-skills
   - *Done when:* the tests pass on Linux and Windows, and the README says how to install `jsonschema`
 - [ ] **REV-1** Example code at three stages. *After:* PKG-4. *Files:* `tests/evals/reverse/`
   - [ ] One small system as three folders: finished, half built, early skeleton. With a database, messages between two services, deployment files, and a document that contradicts the code: the old trial had none of these

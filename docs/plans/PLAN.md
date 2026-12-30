@@ -446,7 +446,8 @@ If the directory refuses Archtopia, the old repositories stay as they are. Fix a
 ## 9. Working rules and risks
 
 - TODO and docs edits go straight to `main`. Everything else goes through a branch and a pull request.
-- Every pull request gets Auto-fix turned on, and its branch is removed after the merge to `main`.
+- Every pull request gets Auto-fix turned on. The session that opened it merges it once its checks are green and nothing is open on it, and its branch is removed after the merge.
+- Releases and submissions to a directory need Bassem's yes.
 - GitHub Actions are pinned to commit SHAs. CI needs no secrets on pull requests.
 - CI runs on Linux and Windows, because line endings and sort order broke builds before (lesson 20).
 - Each check has a test in which it fails on a deliberate fault (lesson 17).
@@ -487,7 +488,7 @@ No decision is open.
 | 4 | Language of the helpers | Pick the more suitable one, Python or TypeScript | Python, in `tools/` ([ADR-0006](../adr/0006-python-for-optional-tools-and-ci.md)) |
 | 5 | The 42 review rules | Tune it based on the study, use the suggested option | The rule catalog does not ship. 7 rules: the control is used. 17 method rules: a checklist in `architecture-review`. 13 partial matches and 5 candidates for new controls: after version 1 |
 | 18 | Names of the three skills | Rename them after their tasks | `architecture-design` (was `arch-orchestrator`), `architecture-review` (was `arch-review`) and `architecture-readiness` (was `arch-evaluate`). Reason: Codex CLI shows the model only names ([Codex guide](https://learn.chatgpt.com/docs/build-skills.md)) |
-| 19 | Reverse engineering | A lane of its own: analyse existing code at any stage, finished or not, and build the architecture from it | [Section 3](#reverse-engineering-for-code-at-any-stage), lane REV. It stays a specialist of `architecture-design`; that part is a proposal that follows from decision 2 |
+| 19 | Reverse engineering | A lane of its own: analyse existing code at any stage, finished or not, and build the architecture from it | [Section 3](#reverse-engineering-for-code-at-any-stage), lane REV. It stays a specialist of `architecture-design`, as recommended |
 
 The 17 method rules are RULE-002 to 005, 008, 009, 014, 018 to 020, 032, 033, 036, 037 and 040 to 042. The 5 candidates are RULE-010, 015, 025, 030 and 039. For the review of the wording, start with RULE-018, which confused two trial runs, and then the other seven that rest only on the old repository's own notes: RULE-019, 020, 032, 033 and 040 to 042 (lesson 14).
 

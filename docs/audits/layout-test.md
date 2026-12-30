@@ -21,7 +21,7 @@ This report answers the first half: what each installer puts on disk, and whethe
 
 - Nothing found here asks for a change of the layout in the plan.
 - `npx skills add` finds the three skills without a folder address.
-- On the day of the test, `main` did not hold the plugin yet. So the install commands of the plugin README, which use the default branch, **failed**. The same commands worked with the branch of the placeholder plugin. Repeat them after the merge.
+- On the day of the test, `main` did not hold the plugin yet. So the install commands of the plugin README, which use the default branch, **failed**. The same commands worked with the branch of the placeholder plugin. **Repeated after the merge, the same day:** the marketplace commands for Claude Code and Codex, and `npx skills add bassemZohdy/archtopia`, install all three skills from `main`.
 
 ## What was tested
 
