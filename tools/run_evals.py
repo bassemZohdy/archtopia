@@ -18,6 +18,7 @@ import fnmatch
 import json
 import os
 import re
+import shlex
 import shutil
 import signal
 import subprocess
@@ -32,6 +33,7 @@ PLUGIN = "plugins/archtopia"
 SPECIALISTS = f"{PLUGIN}/skills/architecture-design/specialists"
 EVALS = "tests/evals"
 RESULTS = f"{EVALS}/results"  # git-ignored
+FILES = "files"  # in a case: what the model finds in its working folder
 
 CATEGORIES = ("smoke", "sanity", "regression")  # each level contains the one before it
 MAX_TURNS, MAX_SECONDS = 60, 1800  # upper limits for one run
@@ -57,6 +59,13 @@ GRADER_FIELDS = {  # per type: required fields, then optional ones
 }
 PAID = {"llm", "baseline"}
 LOOK_AT = {"last_message", "trace", "files", "mock_calls"}
+
+
+CASE_YAML = """schema_version: "1.1"
+name: {name}
+context:
+  scaffold_script: fixture.sh
+"""
 
 
 class Refused(Exception):
@@ -210,19 +219,6 @@ def check_grader(file):
             yield f"The pattern {pattern!r} is not usable: {error}. Use what JavaScript and Python both read."
 
 
-def check_context(folder):
-    """A case.yaml may only name folders of the case that the model may read."""
-    fields = parse_fields((folder / "case.yaml").read_text(encoding="utf-8"))
-    context = fields.get("context")
-    folders = context.get("add_dirs") if isinstance(context, dict) else None
-    if (set(fields) != {"schema_version", "name", "context"} or fields["schema_version"] != "1.1"
-            or fields["name"] != folder.name or set(context or {}) != {"add_dirs"} or not isinstance(folders, list)):
-        yield "It may hold only schema_version \"1.1\", name (that of the folder) and context with add_dirs."
-    elif not folders or not all(re.fullmatch(r"[A-Za-z0-9_-]+", str(name)) and (folder / str(name)).is_dir()
-                                for name in folders):
-        yield "'add_dirs' has to name folders that lie in the folder of the case."
-
-
 def read_case(root, folder, suites):
     """The case, or None, and the problems as (path, message)."""
     path = folder.relative_to(root).as_posix()
@@ -268,7 +264,9 @@ def read_case(root, folder, suites):
 
     attempt("prompt.md", check_prompt)
     if (folder / "case.yaml").exists():
-        attempt("case.yaml", lambda: check_context(folder))
+        problems.append((f"{path}/case.yaml", "The runner writes this file. Put what the model works on into files/."))
+    if (folder / FILES).exists() and not any(file.is_file() for file in (folder / FILES).rglob("*")):
+        problems.append((f"{path}/{FILES}", "It holds no file. Add one, or remove the folder."))
     graders = sorted((folder / "graders").glob("*.md"))
     if not graders:
         problems.append((path, "The case has no grader. Add graders/<name>.md."))
@@ -418,7 +416,14 @@ def prepare(root, cases, place):
     plugin = Path(place, "archtopia")
     shutil.copytree(Path(root, PLUGIN), plugin)
     for case in cases:
-        shutil.copytree(case.folder, plugin / "evals" / case.suite / case.name)
+        copy = plugin / "evals" / case.suite / case.name
+        shutil.copytree(case.folder, copy)
+        if (copy / FILES).is_dir():
+            # The tool fills the working folder only through a script. A folder in add_dirs can be read, but a model
+            # does not notice it. Cases bring no scripts of their own: this is the only one that runs.
+            for name, text in (("case.yaml", CASE_YAML.format(name=case.name)),
+                               ("fixture.sh", f"cp -R {shlex.quote((copy / FILES).as_posix() + '/.')} .\n")):
+                (copy / name).write_text(text, encoding="utf-8", newline="\n")
     return plugin
 
 
@@ -529,6 +534,7 @@ def execute(root, cases, options, runs):
             command = [claude, "plugin", "eval", str(plugin), "--runs", str(options.repeat),
                        "--ablation", "with-without" if options.with_without else "none",
                        "--no-publish", "--trust-plugin", "--keep-temp", "--output-dir", str(folder)]
+            command += ["--scaffold"] if any((case.folder / FILES).is_dir() for case in cases) else []
             command += ["--model", model] if model else []
             command += ["--judge-model", options.judge_model] if options.judge_model else []
             print(f"\nStarting: {subprocess.list2cmdline(command)}", flush=True)

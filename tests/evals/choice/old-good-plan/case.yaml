@@ -1,4 +1,0 @@
-schema_version: "1.1"
-name: old-good-plan
-context:
-  add_dirs: [files]
