@@ -224,18 +224,60 @@ Rules for working in lanes:
 - A shared file has one owner lane. Another lane that needs a change there asks for it in its pull request.
 - `by-skill.md` alone says what a specialist loads. The specialists point to it and do not repeat it.
 - One specialist, `arch-security`, is done first and read by Bassem. The others follow its form; `arch-reverse` has its own lane and text.
-- Runs that cost model usage share one account limit, so only one package runs them at a time.
+- Runs that use models count against the usage limits of Bassem's subscription, which other work shares. So only one package runs them at a time, within the [number of runs](#how-runs-are-limited) that he allowed.
 - A package does not change `TODO.md`. Its lines are ticked on `main` after the merge. The changelog is written once, at the release.
+
+### Test categories and suites
+
+Bassem asked for categories and suites, so that a change does not test all 36 skills at once ([decision 21](#10-decisions)). Each case has **one category** and lives in **one suite**.
+
+| Category | Question | Size and form | When |
+| --- | --- | --- | --- |
+| Checks | Is the package correct? | Package, text, index and case-file checks. No model, no usage | Every pull request, in CI |
+| Smoke | Does each public skill load, and does it find the library? | Three cases, with the plugin only, once. Graded without a model | Before merging a pull request that changes the plugin |
+| Sanity | Does the changed area still give the right result? | The suite of the changed skills, about four cases, with the plugin only, once | Before merging a change to a specialist or an entry point |
+| Regression | Is the plugin better than no plugin, and is nothing worse than before? | All suites, with and without the plugin | Before a release |
+
+Each level contains the one before it. Smoke and sanity run in a session and not in CI: CI on a public repository should not hold the login of a subscription, and it needs no secrets today.
+
+**Suites by area.** A suite is a folder under `tests/evals/`. One file lists the skills of each suite, so the runner can pick the suites from the changed files.
+
+| Suite | Covers |
+| --- | --- |
+| `choice` | Which of the three skills is used, or none |
+| `areas/trust` | security, compliance, governance, ai |
+| `areas/integration` | data, ddd, api, integration, event |
+| `areas/runtime` | microservices, resilience, observability, perf, cloud |
+| `areas/delivery` | devops, test, fitness, features, metrics, cost |
+| `areas/evolution` | patterns, principles, antipatterns, migration, refactoring |
+| `areas/experience` | frontend, accessibility, usability |
+| `areas/documents` | decision, doc, diagrams, interview |
+| `review`, `readiness`, `reverse`, `calm`, `trial` | The entry points, reverse engineering, CALM files, and the large tasks |
+
+**Suites by stack and by pattern** are tags on the same cases, so they add no runs:
+
+- **Stacks:** `java` (Spring, PostgreSQL, Kafka, Kubernetes), `typescript` (React, Node, serverless functions), `python` (web API, queue, model service). More only when somebody needs them.
+- **Patterns:** the six groups of the catalog: `ai`, `data`, `integration`, `messaging`, `resilience`, `structure`.
+
+For example, a case about lost events in a Java shop lives in `areas/integration` and carries `sanity`, `java` and `messaging`. CI checks without a model that every specialist, stack and pattern group has a case.
+
+### How runs are limited
+
+- **A run** is one case, once, on one model, with or without the plugin. Five cases with and without the plugin are ten runs. A dollar limit does not fit a subscription: the tool's dollar figure is an estimate at list price.
+- The runner prints the number of runs before it starts and refuses to go over the allowed number. Without a flag it only prints. Turns and time per case are capped too.
+- Cases are graded without a model where possible: which skill was used, which file was read, which words must or must not appear. A judge model makes [three extra short calls](https://code.claude.com/docs/en/plugin-evals.md) per grader and run.
+- **First a usage trial:** one model, ten cases, once each. Its report gives tokens and time per case. The share of the plan's limits is read by hand on the usage page before and after, at a quiet moment, because the tool does not report it. Then Bassem decides how many runs may follow.
+- That trial uses the placeholder skills, so it shows the cost of small cases only. A real design task reads more and costs more. The first three large cases are measured and reported again before the rest.
 
 ### The trial
 
 The old repositories never measured whether a skill makes the result better (lessons 16, 18 and 19). This trial does, before the submission:
 
-- **In Claude Code:** `claude plugin eval` runs each case three times with and three times without the plugin, without personal settings. Its case folder has to be inside the plugin, so a script copies plugin and cases to a temporary folder. The cases never ship.
+- **In Claude Code:** `claude plugin eval` runs the regression, one suite at a time, without personal settings. Each case runs once with and once without the plugin. Only cases that fail, or where the two differ, run again until there are three of each. One run can hide a difference, so the report says how often each case ran. Its case folder has to be inside the plugin, so a script copies plugin and cases to a temporary folder. The cases never ship.
 - **In Codex:** by hand, a smaller set, mainly skill choice from names alone.
 - **Cases:** the evaluation cases, the two review fixtures, skill choice, one design task, one CALM file, and one real system of more than toy size that Bassem or somebody else knows well enough to judge the answers.
-- **First the expectations, then the runs.** Requests and expected results are committed before the first run. At least two models, one of them small.
-- **Result:** where the plugin makes answers better, the same or worse, and what it costs in tokens. If a specialist makes answers worse, it is fixed or left out before the submission. The runs use Bassem's plan or API budget, so they get a cost limit that he sets.
+- **First the expectations, then the runs.** Requests and expected results are committed before the first run. The second, small model gets the smoke and choice cases, and every case that the first one failed.
+- **Result:** where the plugin makes answers better, the same or worse, and what it costs in tokens. If a specialist makes answers worse, it is fixed or left out before the submission. The runs stay within the [number that Bassem allowed](#how-runs-are-limited).
 - **Freshness:** right before the trial, recheck products, editions of standards and legal dates in the skills, and the source links of the controls (lesson 22). The last check in arch-skills was on 2026-11-06, with parts on 2026-12-23.
 
 **Fixes in the old repositories during the move:** only urgent ones. At the start of stage 4, compare both with the pinned commits and carry over what changed.
@@ -489,6 +531,8 @@ No decision is open.
 | 5 | The 42 review rules | Tune it based on the study, use the suggested option | The rule catalog does not ship. 7 rules: the control is used. 17 method rules: a checklist in `architecture-review`. 13 partial matches and 5 candidates for new controls: after version 1 |
 | 18 | Names of the three skills | Rename them after their tasks | `architecture-design` (was `arch-orchestrator`), `architecture-review` (was `arch-review`) and `architecture-readiness` (was `arch-evaluate`). Reason: Codex CLI shows the model only names ([Codex guide](https://learn.chatgpt.com/docs/build-skills.md)) |
 | 19 | Reverse engineering | A lane of its own: analyse existing code at any stage, finished or not, and build the architecture from it | [Section 3](#reverse-engineering-for-code-at-any-stage), lane REV. It stays a specialist of `architecture-design`, as recommended |
+| 20 | Limit for runs with models | A number of runs, not dollars: they use his subscription. First one model and about ten cases, then a report, then he decides | [How runs are limited](#how-runs-are-limited) |
+| 21 | Test organisation | Categories such as smoke, sanity and regression, and suites, for example by stack and by pattern | [Test categories and suites](#test-categories-and-suites). The split itself is a proposal |
 
 The 17 method rules are RULE-002 to 005, 008, 009, 014, 018 to 020, 032, 033, 036, 037 and 040 to 042. The 5 candidates are RULE-010, 015, 025, 030 and 039. For the review of the wording, start with RULE-018, which confused two trial runs, and then the other seven that rest only on the old repository's own notes: RULE-019, 020, 032, 033 and 040 to 042 (lesson 14).
 

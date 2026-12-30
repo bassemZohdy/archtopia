@@ -172,7 +172,7 @@ It stops at the first request to a model. That needs an account.
 
 ### Still to do
 
-1. **Claude Code, with a model.** This waits for the cost limit (OWN-2). Install the plugin, start a new session in an empty folder, and ask: "Use the architecture-review skill and run its layout test." Do the same with `architecture-readiness`. Then repeat both in a project set up with `npx skills add`. Compare the answers with the marker words in the repository, and note every request for permission. PKG-3 is done only after this.
+1. **Claude Code, with a model.** This comes with the usage trial (TST-11). Install the plugin, start a new session in an empty folder, and ask: "Use the architecture-review skill and run its layout test." Do the same with `architecture-readiness`. Then repeat both in a project set up with `npx skills add`. Compare the answers with the marker words in the repository, and note every request for permission. PKG-3 is done only after this.
 2. **Claude chat, Cowork and a signed-in Codex** (OWN-3, for Bassem). Ask the same two questions in each app.
 3. **After the merge of the placeholder plugin:** repeat the failed commands on the default branch, including the folder address with `/tree/main/`.
 

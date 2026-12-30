@@ -17,7 +17,7 @@ For agents that work on this repository. The [plan](docs/plans/PLAN.md) is final
 - Other TODO and docs edits go straight to `main`. All other work goes through a branch and a pull request.
 - Turn on Auto-fix for every pull request. Merge your own once its checks are green and nothing is open on it; its branch is removed after the merge.
 - Never release or submit to a directory without Bassem's yes.
-- Packages marked **runs models** share one account limit. Run one at a time, within the cost limit that Bassem set.
+- Packages marked **runs models** share one account limit. Run one at a time, within the number of runs that Bassem allowed.
 - Do not write to the changelog before the release.
 - What is listed for Bassem in `TODO.md` is Bassem's to decide. Do not tick it or work around it.
 
