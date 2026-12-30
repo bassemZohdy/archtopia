@@ -194,6 +194,7 @@ The review scripts do not move, but the rules that their trials produced do (les
 | `planned` | Only a document, a comment or an interface names it |
 | `missing` | The code needs it, but it is not in the files. It may be unbuilt or just not included, so the skill asks |
 
+- **Border cases:** the first mark is about the statement, so a part that only the README names is `observed` and `planned`. Complete code in a service that cannot start is `partly built`. A schema that no code uses is `planned`. For an outside system, `built` means that the code uses it.
 - **Unfinished is not a defect.** The result describes what is there. It does not count an unbuilt part as a finding or fill the gap with a typical architecture.
 - **Diagrams show the difference:** planned and missing parts are drawn dashed and labelled.
 - **It leads into a design.** For an early skeleton the result is short: what exists, what the code already fixes, and the open questions. `architecture-design` can go on from there when the user wants it. What it then proposes stays separate from what the code shows.

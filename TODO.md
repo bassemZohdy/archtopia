@@ -124,9 +124,9 @@ CAT-1 and ENT-2 are the scripted moves. They change no wording that needs judgme
 - [x] **TST-2** Optional tools. *After:* PKG-4. *Files:* `tools/evaluate/`, `tests/evaluate/`
   - [x] Evaluation and decision math with their tests, from arch-skills
   - *Done when:* the tests pass on Linux and Windows, and the README says how to install `jsonschema`
-- [ ] **REV-1** Example code at three stages. *After:* PKG-4. *Files:* `tests/evals/reverse/`
-  - [ ] One small system as three folders: finished, half built, early skeleton. With a database, messages between two services, deployment files, and a document that contradicts the code: the old trial had none of these
-  - [ ] In the half-built one: a stub, a part that nothing calls, a part that only the README names, and a call to a file that is not there
+- [x] **REV-1** Example code at three stages. *After:* PKG-4. *Files:* `tests/evals/reverse/`
+  - [x] One small system as three folders: finished, half built, early skeleton. With a database, messages between two services, deployment files, and a document that contradicts the code: the old trial had none of these
+  - [x] In the half-built one: a stub, a part that nothing calls, a part that only the README names, and a call to a file that is not there
   - *Done when:* for each folder the expected parts and links, each with both marks, are committed before any run, in a place that the run does not see
 
 ## Stage 3: content
