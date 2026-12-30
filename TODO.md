@@ -17,6 +17,7 @@ Work packages for the [plan](docs/plans/PLAN.md). The plan is final since 2026-1
 | **ENT** entry points | The three skills, `L/framework/` | 1 | 2 | 3, 4, 5 | | |
 | **SPC** specialists | `L/specialists/` | | | 1, then 2 to 8 side by side | | |
 | **REV** reverse engineering | `L/specialists/arch-reverse/`, `tests/evals/reverse/` | | 1 | 2, 3 | | |
+| **NAM** names, blocks nothing | `docs/audits/codex-names.md` | 1 | | | | |
 | **TST** tests and tools | `tests/evals/`, `tools/evaluate/` | 1 | 2 | 3 to 6 | 7, 8, 9 | |
 | **WEB** page and listing | `site/`, `docs/listing.md` | 1 | | 2 | | 3 |
 | **RET** old repositories | arch-skills, arch-clam | | | | | 1, 2 |
@@ -78,6 +79,11 @@ OWN-1 closed this stage.
   - [ ] Say in `architecture-design` that it builds the architecture from existing code, finished or not
   - [ ] Start from the wording of arch-skills 0.5.3; tune it on the placeholder skills, which show the same names and descriptions
   - *Done when:* the old requests do at least as well as before (24 of 36 and 19 of 42 runs), and unrelated work reaches no skill
+- [ ] **NAM-1** Early test of the three names in Codex, on the placeholder plugin. *After:* PKG-2. *Files:* `docs/audits/codex-names.md`
+  - *Blocks nothing:* no package waits for it. If it cannot run, the work goes on and TST-8 covers it later
+  - *Needs:* a signed-in Codex, so probably Bassem's computer
+  - [ ] Plain requests for design, review and readiness, some about existing code, and some that need no skill
+  - *Done when:* the skill that Codex picks is recorded for each request. What fails goes to Bassem before the descriptions and the reverse engineering text are finished
 - [ ] **WEB-1** Page for archtopia.dev. *After:* PKG-1. *Files:* `site/`
   - *Done when:* install steps, privacy policy and support are on it, and it opens from the file
 
