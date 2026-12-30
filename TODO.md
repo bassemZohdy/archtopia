@@ -54,8 +54,8 @@ OWN-1 closed this stage.
 
 ## Stage 1: skeleton
 
-- [ ] **PKG-1** Repository files. *After:* OWN-1. *Files:* `LICENSE`, `PRIVACY.md`, `SECURITY.md`, `CONTRIBUTING.md`, `CHANGELOG.md`, `AGENTS.md`, `.gitignore`
-  - [ ] Put the lane rules and the writing rules into `AGENTS.md`
+- [x] **PKG-1** Repository files. *After:* OWN-1. *Files:* `LICENSE`, `PRIVACY.md`, `SECURITY.md`, `CONTRIBUTING.md`, `CHANGELOG.md`, `AGENTS.md`, `.gitignore`
+  - [x] Put the lane rules and the writing rules into `AGENTS.md`
   - [ ] Turn on "Automatically delete head branches" in the repository settings
   - *Done when:* the files are there, and a merged branch disappears by itself
 - [ ] **PKG-2** Placeholder plugin. *After:* OWN-1. *Files:* `.claude-plugin/`, `.agents/`, `plugins/archtopia/`

@@ -1,0 +1,42 @@
+# OS
+.DS_Store
+._*
+Thumbs.db
+desktop.ini
+
+# Editors
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Local agent files
+.claude/worktrees/
+.claude/settings.local.json
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+
+# Node, for the CALM command line tool in CI
+node_modules/
+
+# Local secrets
+.env
+.env.*
+
+# Results of eval runs
+**/evals/results/
+
+# Temporary folders
+/tmp/
+/.tmp/
+/.cache/
