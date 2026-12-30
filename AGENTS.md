@@ -13,7 +13,7 @@ For agents that work on this repository. The [plan](docs/plans/PLAN.md) is final
 - Packages run in parallel. Start every package that is ready, instead of one after the other.
 - One package is one branch and one pull request. Work in your own worktree or clone.
 - Change only the files under **Files** of your package. A shared file has one owner lane: ask for a change there in your pull request.
-- Tick only your own lines in `TODO.md`, in the pull request of the package. Leave open what is not done.
+- Do not change `TODO.md` in a package. Its lines are ticked on `main` after the merge.
 - Other TODO and docs edits go straight to `main`. All other work goes through a branch and a pull request.
 - Turn on Auto-fix for every pull request. Its branch is removed after the merge.
 - Packages marked **runs models** share one account limit. Run one at a time, within the cost limit that Bassem set.
