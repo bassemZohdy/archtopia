@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "perf-006.requirement.json",
+  "title": "Data growth",
+  "description": "Maintain critical query and write targets at forecast data volumes.",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "https://calm.finos.org/release/1.4/meta/control-requirement.json"
+    }
+  ],
+  "properties": {
+    "control-id": {
+      "const": "PERF-006"
+    },
+    "name": {
+      "const": "Data growth"
+    },
+    "description": {
+      "const": "Maintain critical query and write targets at forecast data volumes."
+    },
+    "owner": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Role accountable for the control in this scope."
+    },
+    "implementation": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "How and where the requirement is enforced."
+    },
+    "evidence": {
+      "type": "object",
+      "description": "References to reviewable evidence, not raw data.",
+      "properties": {
+        "dataset": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Model expected size, skew, cardinality and access patterns over the planning horizon."
+        },
+        "growth": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Compare execution time and resource use at current and projected volumes against agreed limits."
+        }
+      },
+      "required": [
+        "dataset",
+        "growth"
+      ],
+      "additionalProperties": false
+    },
+    "$schema": {
+      "type": "string",
+      "format": "uri-reference"
+    }
+  },
+  "required": [
+    "control-id",
+    "name",
+    "description",
+    "owner",
+    "implementation",
+    "evidence"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "sec-029.requirement.json",
+  "title": "Cumulative resource budgets",
+  "description": "Enforce aggregate resource and cost limits across a run and all delegated work.",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "https://calm.finos.org/release/1.4/meta/control-requirement.json"
+    }
+  ],
+  "properties": {
+    "control-id": {
+      "const": "SEC-029"
+    },
+    "name": {
+      "const": "Cumulative resource budgets"
+    },
+    "description": {
+      "const": "Enforce aggregate resource and cost limits across a run and all delegated work."
+    },
+    "owner": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Role accountable for the control in this scope."
+    },
+    "implementation": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "How and where the requirement is enforced."
+    },
+    "evidence": {
+      "type": "object",
+      "description": "References to reviewable evidence, not raw data.",
+      "properties": {
+        "accounting": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Verify that retries, parallel branches and child tasks share the parent budget for tokens, recursion depth and applicable spending limits."
+        },
+        "cutoff": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Confirm that the runtime denies work that would exceed a limit, records the reason and does not reset the budget on delegation."
+        }
+      },
+      "required": [
+        "accounting",
+        "cutoff"
+      ],
+      "additionalProperties": false
+    },
+    "$schema": {
+      "type": "string",
+      "format": "uri-reference"
+    }
+  },
+  "required": [
+    "control-id",
+    "name",
+    "description",
+    "owner",
+    "implementation",
+    "evidence"
+  ],
+  "additionalProperties": false,
+  "$comment": "Agents: https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html"
+}

@@ -1,0 +1,173 @@
+{
+  "$schema": "https://calm.finos.org/release/1.4/meta/calm.json",
+  "$id": "circuit-breaker.pattern.json",
+  "title": "PAT-018 Circuit breaker",
+  "description": "Persistent failures make repeated calls counterproductive.",
+  "type": "object",
+  "properties": {
+    "nodes": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "prefixItems": [
+        {
+          "$ref": "https://calm.finos.org/release/1.4/meta/core.json#/defs/node",
+          "type": "object",
+          "properties": {
+            "unique-id": {
+              "const": "caller"
+            },
+            "node-type": {
+              "const": "service"
+            },
+            "name": {
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Caller"
+            },
+            "description": {
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Handles fast rejection with an agreed fallback or error."
+            }
+          },
+          "required": [
+            "unique-id",
+            "node-type",
+            "name",
+            "description"
+          ]
+        },
+        {
+          "$ref": "https://calm.finos.org/release/1.4/meta/core.json#/defs/node",
+          "type": "object",
+          "properties": {
+            "unique-id": {
+              "const": "breaker"
+            },
+            "node-type": {
+              "const": "service"
+            },
+            "name": {
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Breaker"
+            },
+            "description": {
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Tracks failures and blocks calls while the circuit is open; may be in-process."
+            }
+          },
+          "required": [
+            "unique-id",
+            "node-type",
+            "name",
+            "description"
+          ]
+        },
+        {
+          "$ref": "https://calm.finos.org/release/1.4/meta/core.json#/defs/node",
+          "type": "object",
+          "properties": {
+            "unique-id": {
+              "const": "dependency"
+            },
+            "node-type": {
+              "const": "service"
+            },
+            "name": {
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Dependency"
+            },
+            "description": {
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Can fail persistently and needs room to recover."
+            }
+          },
+          "required": [
+            "unique-id",
+            "node-type",
+            "name",
+            "description"
+          ]
+        }
+      ]
+    },
+    "relationships": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "prefixItems": [
+        {
+          "$ref": "https://calm.finos.org/release/1.4/meta/core.json#/defs/relationship",
+          "type": "object",
+          "properties": {
+            "unique-id": {
+              "const": "caller-to-breaker"
+            },
+            "description": {
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Check the dependency-specific circuit before dispatch"
+            },
+            "relationship-type": {
+              "const": {
+                "connects": {
+                  "source": {
+                    "node": "caller"
+                  },
+                  "destination": {
+                    "node": "breaker"
+                  }
+                }
+              }
+            }
+          },
+          "required": [
+            "unique-id",
+            "description",
+            "relationship-type"
+          ]
+        },
+        {
+          "$ref": "https://calm.finos.org/release/1.4/meta/core.json#/defs/relationship",
+          "type": "object",
+          "properties": {
+            "unique-id": {
+              "const": "breaker-to-dependency"
+            },
+            "description": {
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Permit calls when closed and limited probes when half-open"
+            },
+            "relationship-type": {
+              "const": {
+                "connects": {
+                  "source": {
+                    "node": "breaker"
+                  },
+                  "destination": {
+                    "node": "dependency"
+                  }
+                }
+              }
+            }
+          },
+          "required": [
+            "unique-id",
+            "description",
+            "relationship-type"
+          ]
+        }
+      ]
+    }
+  },
+  "required": [
+    "nodes",
+    "relationships"
+  ]
+}

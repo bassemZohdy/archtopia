@@ -1,0 +1,232 @@
+{
+  "$schema": "https://calm.finos.org/release/1.4/meta/calm.json",
+  "$id": "gateway-aggregation.pattern.json",
+  "title": "PAT-005 Gateway aggregation",
+  "description": "One client response requires data from multiple APIs.",
+  "type": "object",
+  "properties": {
+    "nodes": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "prefixItems": [
+        {
+          "$ref": "https://calm.finos.org/release/1.4/meta/core.json#/defs/node",
+          "type": "object",
+          "properties": {
+            "unique-id": {
+              "const": "client"
+            },
+            "node-type": {
+              "const": "service"
+            },
+            "name": {
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Client"
+            },
+            "description": {
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Requests one combined view in a single call."
+            }
+          },
+          "required": [
+            "unique-id",
+            "node-type",
+            "name",
+            "description"
+          ]
+        },
+        {
+          "$ref": "https://calm.finos.org/release/1.4/meta/core.json#/defs/node",
+          "type": "object",
+          "properties": {
+            "unique-id": {
+              "const": "aggregator"
+            },
+            "node-type": {
+              "const": "service"
+            },
+            "name": {
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Aggregator"
+            },
+            "description": {
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Calls the services within a deadline, merges results and applies the partial-result policy."
+            }
+          },
+          "required": [
+            "unique-id",
+            "node-type",
+            "name",
+            "description"
+          ]
+        },
+        {
+          "$ref": "https://calm.finos.org/release/1.4/meta/core.json#/defs/node",
+          "type": "object",
+          "properties": {
+            "unique-id": {
+              "const": "service-a"
+            },
+            "node-type": {
+              "const": "service"
+            },
+            "name": {
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Service A"
+            },
+            "description": {
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Provides the first part of the combined view."
+            }
+          },
+          "required": [
+            "unique-id",
+            "node-type",
+            "name",
+            "description"
+          ]
+        },
+        {
+          "$ref": "https://calm.finos.org/release/1.4/meta/core.json#/defs/node",
+          "type": "object",
+          "properties": {
+            "unique-id": {
+              "const": "service-b"
+            },
+            "node-type": {
+              "const": "service"
+            },
+            "name": {
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Service B"
+            },
+            "description": {
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Provides the second part of the combined view."
+            }
+          },
+          "required": [
+            "unique-id",
+            "node-type",
+            "name",
+            "description"
+          ]
+        }
+      ]
+    },
+    "relationships": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "prefixItems": [
+        {
+          "$ref": "https://calm.finos.org/release/1.4/meta/core.json#/defs/relationship",
+          "type": "object",
+          "properties": {
+            "unique-id": {
+              "const": "client-to-aggregator"
+            },
+            "description": {
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Request a combined view"
+            },
+            "relationship-type": {
+              "const": {
+                "connects": {
+                  "source": {
+                    "node": "client"
+                  },
+                  "destination": {
+                    "node": "aggregator"
+                  }
+                }
+              }
+            }
+          },
+          "required": [
+            "unique-id",
+            "description",
+            "relationship-type"
+          ]
+        },
+        {
+          "$ref": "https://calm.finos.org/release/1.4/meta/core.json#/defs/relationship",
+          "type": "object",
+          "properties": {
+            "unique-id": {
+              "const": "aggregator-to-service-a"
+            },
+            "description": {
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Fetch the first part"
+            },
+            "relationship-type": {
+              "const": {
+                "connects": {
+                  "source": {
+                    "node": "aggregator"
+                  },
+                  "destination": {
+                    "node": "service-a"
+                  }
+                }
+              }
+            }
+          },
+          "required": [
+            "unique-id",
+            "description",
+            "relationship-type"
+          ]
+        },
+        {
+          "$ref": "https://calm.finos.org/release/1.4/meta/core.json#/defs/relationship",
+          "type": "object",
+          "properties": {
+            "unique-id": {
+              "const": "aggregator-to-service-b"
+            },
+            "description": {
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Fetch the second part"
+            },
+            "relationship-type": {
+              "const": {
+                "connects": {
+                  "source": {
+                    "node": "aggregator"
+                  },
+                  "destination": {
+                    "node": "service-b"
+                  }
+                }
+              }
+            }
+          },
+          "required": [
+            "unique-id",
+            "description",
+            "relationship-type"
+          ]
+        }
+      ]
+    }
+  },
+  "required": [
+    "nodes",
+    "relationships"
+  ]
+}

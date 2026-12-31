@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "capacity-target.standard.json",
+  "title": "STD-006 Capacity target",
+  "description": "Specify sustained completion rate, concurrency and duration for a workload.",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "https://calm.finos.org/release/1.4/meta/core.json#/defs/node"
+    }
+  ],
+  "properties": {
+    "capacity-target": {
+      "type": "object",
+      "properties": {
+        "workload": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "completions-per-second": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "concurrency": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "duration-minutes": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "workload",
+        "completions-per-second",
+        "concurrency",
+        "duration-minutes"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "capacity-target"
+  ]
+}

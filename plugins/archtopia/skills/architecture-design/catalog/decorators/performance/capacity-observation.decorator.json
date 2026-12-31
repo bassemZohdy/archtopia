@@ -1,0 +1,20 @@
+{
+  "$schema": "../../standards/decorators/performance/capacity-observation.decorator.standard.json",
+  "unique-id": "example-capacity-observation",
+  "type": "capacity-observation",
+  "target-type": [
+    "architecture"
+  ],
+  "target": [
+    "../examples/cache-aside.architecture.json"
+  ],
+  "applies-to": [
+    "application"
+  ],
+  "data": {
+    "resource": "cpu",
+    "utilization-percent": 62,
+    "window-minutes": 15,
+    "report-ref": "example:capacity-report"
+  }
+}

@@ -1,0 +1,232 @@
+{
+  "$schema": "https://calm.finos.org/release/1.4/meta/calm.json",
+  "$id": "ports-and-adapters.pattern.json",
+  "title": "PAT-002 Ports and adapters",
+  "description": "Domain behavior must run independently of delivery or storage technology.",
+  "type": "object",
+  "properties": {
+    "nodes": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "prefixItems": [
+        {
+          "$ref": "https://calm.finos.org/release/1.4/meta/core.json#/defs/node",
+          "type": "object",
+          "properties": {
+            "unique-id": {
+              "const": "driving-adapter"
+            },
+            "node-type": {
+              "const": "service"
+            },
+            "name": {
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Driving adapter"
+            },
+            "description": {
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Translates an external trigger, such as HTTP or a schedule, into an inbound port call."
+            }
+          },
+          "required": [
+            "unique-id",
+            "node-type",
+            "name",
+            "description"
+          ]
+        },
+        {
+          "$ref": "https://calm.finos.org/release/1.4/meta/core.json#/defs/node",
+          "type": "object",
+          "properties": {
+            "unique-id": {
+              "const": "application-core"
+            },
+            "node-type": {
+              "const": "service"
+            },
+            "name": {
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Application core"
+            },
+            "description": {
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Holds domain behavior and owns the port definitions; imports no concrete adapter."
+            }
+          },
+          "required": [
+            "unique-id",
+            "node-type",
+            "name",
+            "description"
+          ]
+        },
+        {
+          "$ref": "https://calm.finos.org/release/1.4/meta/core.json#/defs/node",
+          "type": "object",
+          "properties": {
+            "unique-id": {
+              "const": "storage-adapter"
+            },
+            "node-type": {
+              "const": "service"
+            },
+            "name": {
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Storage adapter"
+            },
+            "description": {
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Implements the core-owned outbound port for a specific storage technology."
+            }
+          },
+          "required": [
+            "unique-id",
+            "node-type",
+            "name",
+            "description"
+          ]
+        },
+        {
+          "$ref": "https://calm.finos.org/release/1.4/meta/core.json#/defs/node",
+          "type": "object",
+          "properties": {
+            "unique-id": {
+              "const": "records"
+            },
+            "node-type": {
+              "const": "database"
+            },
+            "name": {
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Records"
+            },
+            "description": {
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Persists domain records through the storage adapter."
+            }
+          },
+          "required": [
+            "unique-id",
+            "node-type",
+            "name",
+            "description"
+          ]
+        }
+      ]
+    },
+    "relationships": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "prefixItems": [
+        {
+          "$ref": "https://calm.finos.org/release/1.4/meta/core.json#/defs/relationship",
+          "type": "object",
+          "properties": {
+            "unique-id": {
+              "const": "driving-adapter-to-application-core"
+            },
+            "description": {
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Invoke an inbound port"
+            },
+            "relationship-type": {
+              "const": {
+                "connects": {
+                  "source": {
+                    "node": "driving-adapter"
+                  },
+                  "destination": {
+                    "node": "application-core"
+                  }
+                }
+              }
+            }
+          },
+          "required": [
+            "unique-id",
+            "description",
+            "relationship-type"
+          ]
+        },
+        {
+          "$ref": "https://calm.finos.org/release/1.4/meta/core.json#/defs/relationship",
+          "type": "object",
+          "properties": {
+            "unique-id": {
+              "const": "application-core-to-storage-adapter"
+            },
+            "description": {
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Invoke the core-owned outbound port at runtime"
+            },
+            "relationship-type": {
+              "const": {
+                "connects": {
+                  "source": {
+                    "node": "application-core"
+                  },
+                  "destination": {
+                    "node": "storage-adapter"
+                  }
+                }
+              }
+            }
+          },
+          "required": [
+            "unique-id",
+            "description",
+            "relationship-type"
+          ]
+        },
+        {
+          "$ref": "https://calm.finos.org/release/1.4/meta/core.json#/defs/relationship",
+          "type": "object",
+          "properties": {
+            "unique-id": {
+              "const": "storage-adapter-to-records"
+            },
+            "description": {
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Translate persistence operations"
+            },
+            "relationship-type": {
+              "const": {
+                "connects": {
+                  "source": {
+                    "node": "storage-adapter"
+                  },
+                  "destination": {
+                    "node": "records"
+                  }
+                }
+              }
+            }
+          },
+          "required": [
+            "unique-id",
+            "description",
+            "relationship-type"
+          ]
+        }
+      ]
+    }
+  },
+  "required": [
+    "nodes",
+    "relationships"
+  ]
+}

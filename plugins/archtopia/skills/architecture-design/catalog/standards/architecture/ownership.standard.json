@@ -1,4 +1,35 @@
 {
-  "title": "Placeholder for the layout test",
-  "description": "This is not a standard. A standard schema will replace this file. LAYOUT-TEST: hazel-comet"
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ownership.standard.json",
+  "title": "STD-001 Ownership",
+  "description": "Identify the team and capability accountable for a component.",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "https://calm.finos.org/release/1.4/meta/core.json#/defs/node"
+    }
+  ],
+  "properties": {
+    "ownership": {
+      "type": "object",
+      "properties": {
+        "team": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "capability": {
+          "type": "string",
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "team",
+        "capability"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "ownership"
+  ]
 }

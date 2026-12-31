@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ops-006.requirement.json",
+  "title": "Maintenance lifecycle",
+  "description": "Keep deployed components within approved support and maintenance windows.",
+  "$comment": "NIST SA-22: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "https://calm.finos.org/release/1.4/meta/control-requirement.json"
+    }
+  ],
+  "properties": {
+    "control-id": {
+      "const": "OPS-006"
+    },
+    "name": {
+      "const": "Maintenance lifecycle"
+    },
+    "description": {
+      "const": "Keep deployed components within approved support and maintenance windows."
+    },
+    "owner": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Role accountable for the control in this scope."
+    },
+    "implementation": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "How and where the requirement is enforced."
+    },
+    "evidence": {
+      "type": "object",
+      "description": "References to reviewable evidence, not raw data.",
+      "properties": {
+        "support": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Map deployed versions to support end dates, responsible teams and upgrade plans."
+        },
+        "maintenance": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Verify maintenance completion against policy deadlines and confirm service health after changes."
+        }
+      },
+      "required": [
+        "support",
+        "maintenance"
+      ],
+      "additionalProperties": false
+    },
+    "$schema": {
+      "type": "string",
+      "format": "uri-reference"
+    }
+  },
+  "required": [
+    "control-id",
+    "name",
+    "description",
+    "owner",
+    "implementation",
+    "evidence"
+  ],
+  "additionalProperties": false
+}

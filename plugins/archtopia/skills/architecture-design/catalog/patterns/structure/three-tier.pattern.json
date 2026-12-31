@@ -1,0 +1,173 @@
+{
+  "$schema": "https://calm.finos.org/release/1.4/meta/calm.json",
+  "$id": "three-tier.pattern.json",
+  "title": "PAT-001 Three-tier",
+  "description": "Web presentation, business operations and persistence have distinct responsibilities.",
+  "type": "object",
+  "properties": {
+    "nodes": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "prefixItems": [
+        {
+          "$ref": "https://calm.finos.org/release/1.4/meta/core.json#/defs/node",
+          "type": "object",
+          "properties": {
+            "unique-id": {
+              "const": "web-client"
+            },
+            "node-type": {
+              "const": "webclient"
+            },
+            "name": {
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Web client"
+            },
+            "description": {
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Presents the interface and calls the application; holds no database access."
+            }
+          },
+          "required": [
+            "unique-id",
+            "node-type",
+            "name",
+            "description"
+          ]
+        },
+        {
+          "$ref": "https://calm.finos.org/release/1.4/meta/core.json#/defs/node",
+          "type": "object",
+          "properties": {
+            "unique-id": {
+              "const": "application"
+            },
+            "node-type": {
+              "const": "service"
+            },
+            "name": {
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Application"
+            },
+            "description": {
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Applies business rules and authorization and is the only caller of the records store."
+            }
+          },
+          "required": [
+            "unique-id",
+            "node-type",
+            "name",
+            "description"
+          ]
+        },
+        {
+          "$ref": "https://calm.finos.org/release/1.4/meta/core.json#/defs/node",
+          "type": "object",
+          "properties": {
+            "unique-id": {
+              "const": "records"
+            },
+            "node-type": {
+              "const": "database"
+            },
+            "name": {
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Records"
+            },
+            "description": {
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Persists business records behind the application."
+            }
+          },
+          "required": [
+            "unique-id",
+            "node-type",
+            "name",
+            "description"
+          ]
+        }
+      ]
+    },
+    "relationships": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "prefixItems": [
+        {
+          "$ref": "https://calm.finos.org/release/1.4/meta/core.json#/defs/relationship",
+          "type": "object",
+          "properties": {
+            "unique-id": {
+              "const": "web-client-to-application"
+            },
+            "description": {
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Request business operations"
+            },
+            "relationship-type": {
+              "const": {
+                "connects": {
+                  "source": {
+                    "node": "web-client"
+                  },
+                  "destination": {
+                    "node": "application"
+                  }
+                }
+              }
+            }
+          },
+          "required": [
+            "unique-id",
+            "description",
+            "relationship-type"
+          ]
+        },
+        {
+          "$ref": "https://calm.finos.org/release/1.4/meta/core.json#/defs/relationship",
+          "type": "object",
+          "properties": {
+            "unique-id": {
+              "const": "application-to-records"
+            },
+            "description": {
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Read and persist business records"
+            },
+            "relationship-type": {
+              "const": {
+                "connects": {
+                  "source": {
+                    "node": "application"
+                  },
+                  "destination": {
+                    "node": "records"
+                  }
+                }
+              }
+            }
+          },
+          "required": [
+            "unique-id",
+            "description",
+            "relationship-type"
+          ]
+        }
+      ]
+    }
+  },
+  "required": [
+    "nodes",
+    "relationships"
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "workload-identity.standard.json",
+  "title": "STD-009 Workload identity",
+  "description": "Identify the workload principal and credential policy without embedding secrets.",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "https://calm.finos.org/release/1.4/meta/core.json#/defs/node"
+    }
+  ],
+  "properties": {
+    "workload-identity": {
+      "type": "object",
+      "properties": {
+        "principal-ref": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "issuer-ref": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "credential-policy": {
+          "type": "string",
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "principal-ref",
+        "issuer-ref",
+        "credential-policy"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "workload-identity"
+  ]
+}

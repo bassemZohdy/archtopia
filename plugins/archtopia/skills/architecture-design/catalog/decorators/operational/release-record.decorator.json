@@ -1,0 +1,20 @@
+{
+  "$schema": "../../standards/decorators/operational/release-record.decorator.standard.json",
+  "unique-id": "example-release-record",
+  "type": "release-record",
+  "target-type": [
+    "architecture"
+  ],
+  "target": [
+    "../examples/cache-aside.architecture.json"
+  ],
+  "applies-to": [
+    "application"
+  ],
+  "data": {
+    "environment": "test",
+    "artifact-ref": "example:build-42",
+    "change-ref": "example:change-42",
+    "rollback-ref": "example:rollback-42"
+  }
+}

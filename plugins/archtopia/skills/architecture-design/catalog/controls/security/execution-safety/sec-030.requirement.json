@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "sec-030.requirement.json",
+  "title": "Secure failure",
+  "description": "Block transactions whenever required security checks or dependencies cannot be established.",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "https://calm.finos.org/release/1.4/meta/control-requirement.json"
+    }
+  ],
+  "properties": {
+    "control-id": {
+      "const": "SEC-030"
+    },
+    "name": {
+      "const": "Secure failure"
+    },
+    "description": {
+      "const": "Block transactions whenever required security checks or dependencies cannot be established."
+    },
+    "owner": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Role accountable for the control in this scope."
+    },
+    "implementation": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "How and where the requirement is enforced."
+    },
+    "evidence": {
+      "type": "object",
+      "description": "References to reviewable evidence, not raw data.",
+      "properties": {
+        "dependency-failure": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Verify that unavailable identity, authorization, model, policy, secret retrieval or required validation stops dependent transactions."
+        },
+        "degradation": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Confirm there is no permissive fallback; any degraded read path must independently satisfy all applicable controls."
+        }
+      },
+      "required": [
+        "dependency-failure",
+        "degradation"
+      ],
+      "additionalProperties": false
+    },
+    "$schema": {
+      "type": "string",
+      "format": "uri-reference"
+    }
+  },
+  "required": [
+    "control-id",
+    "name",
+    "description",
+    "owner",
+    "implementation",
+    "evidence"
+  ],
+  "additionalProperties": false
+}

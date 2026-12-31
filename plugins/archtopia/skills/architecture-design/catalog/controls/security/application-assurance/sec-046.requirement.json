@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "sec-046.requirement.json",
+  "title": "Application input validation",
+  "description": "Validate all externally supplied input on the server before it affects queries, commands, files or outbound requests.",
+  "$comment": "OWASP: https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html; NIST SI-10: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "https://calm.finos.org/release/1.4/meta/control-requirement.json"
+    }
+  ],
+  "properties": {
+    "control-id": {
+      "const": "SEC-046"
+    },
+    "name": {
+      "const": "Application input validation"
+    },
+    "description": {
+      "const": "Validate all externally supplied input on the server before it affects queries, commands, files or outbound requests."
+    },
+    "owner": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Role accountable for the control in this scope."
+    },
+    "implementation": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "How and where the requirement is enforced."
+    },
+    "evidence": {
+      "type": "object",
+      "description": "References to reviewable evidence, not raw data.",
+      "properties": {
+        "validation": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Verify allowlist checks for type, length, range and format at each entry point, including files, headers and messages."
+        },
+        "injection": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Submit hostile values to representative query, command, path and URL parameters and confirm rejection or safe parameterized handling."
+        }
+      },
+      "required": [
+        "validation",
+        "injection"
+      ],
+      "additionalProperties": false
+    },
+    "$schema": {
+      "type": "string",
+      "format": "uri-reference"
+    }
+  },
+  "required": [
+    "control-id",
+    "name",
+    "description",
+    "owner",
+    "implementation",
+    "evidence"
+  ],
+  "additionalProperties": false
+}

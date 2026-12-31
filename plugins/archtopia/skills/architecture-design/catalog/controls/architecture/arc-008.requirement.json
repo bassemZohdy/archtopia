@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "arc-008.requirement.json",
+  "title": "Cost accountability",
+  "description": "Track cost against an approved workload budget and unit of demand.",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "https://calm.finos.org/release/1.4/meta/control-requirement.json"
+    }
+  ],
+  "properties": {
+    "control-id": {
+      "const": "ARC-008"
+    },
+    "name": {
+      "const": "Cost accountability"
+    },
+    "description": {
+      "const": "Track cost against an approved workload budget and unit of demand."
+    },
+    "owner": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Role accountable for the control in this scope."
+    },
+    "implementation": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "How and where the requirement is enforced."
+    },
+    "evidence": {
+      "type": "object",
+      "description": "References to reviewable evidence, not raw data.",
+      "properties": {
+        "forecast": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Compare expected and peak costs with the budget using stated volume assumptions."
+        },
+        "variance": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Verify actual cost attribution and route material deviations to an accountable owner."
+        }
+      },
+      "required": [
+        "forecast",
+        "variance"
+      ],
+      "additionalProperties": false
+    },
+    "$schema": {
+      "type": "string",
+      "format": "uri-reference"
+    }
+  },
+  "required": [
+    "control-id",
+    "name",
+    "description",
+    "owner",
+    "implementation",
+    "evidence"
+  ],
+  "additionalProperties": false
+}

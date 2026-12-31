@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ops-007.requirement.json",
+  "title": "Dependency failure isolation",
+  "description": "Contain dependency failures without exhausting unrelated service resources.",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "https://calm.finos.org/release/1.4/meta/control-requirement.json"
+    }
+  ],
+  "properties": {
+    "control-id": {
+      "const": "OPS-007"
+    },
+    "name": {
+      "const": "Dependency failure isolation"
+    },
+    "description": {
+      "const": "Contain dependency failures without exhausting unrelated service resources."
+    },
+    "owner": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Role accountable for the control in this scope."
+    },
+    "implementation": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "How and where the requirement is enforced."
+    },
+    "evidence": {
+      "type": "object",
+      "description": "References to reviewable evidence, not raw data.",
+      "properties": {
+        "isolation": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Demonstrate that a stalled dependency cannot consume all shared workers or connections."
+        },
+        "recovery": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Verify bounded degraded behavior and controlled recovery without a retry surge."
+        }
+      },
+      "required": [
+        "isolation",
+        "recovery"
+      ],
+      "additionalProperties": false
+    },
+    "$schema": {
+      "type": "string",
+      "format": "uri-reference"
+    }
+  },
+  "required": [
+    "control-id",
+    "name",
+    "description",
+    "owner",
+    "implementation",
+    "evidence"
+  ],
+  "additionalProperties": false
+}

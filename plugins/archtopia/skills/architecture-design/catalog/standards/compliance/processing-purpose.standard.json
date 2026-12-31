@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "processing-purpose.standard.json",
+  "title": "STD-004 Processing purpose",
+  "description": "Record the authorized purpose and data categories for a transfer.",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "https://calm.finos.org/release/1.4/meta/core.json#/defs/relationship"
+    }
+  ],
+  "properties": {
+    "processing-purpose": {
+      "type": "object",
+      "properties": {
+        "purpose": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "authority-ref": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "data-categories": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        }
+      },
+      "required": [
+        "purpose",
+        "authority-ref",
+        "data-categories"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "processing-purpose"
+  ]
+}

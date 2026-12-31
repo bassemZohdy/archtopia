@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "perf-009.requirement.json",
+  "title": "Remote call amplification",
+  "description": "Bound downstream round trips per business operation as result sizes increase.",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "https://calm.finos.org/release/1.4/meta/control-requirement.json"
+    }
+  ],
+  "properties": {
+    "control-id": {
+      "const": "PERF-009"
+    },
+    "name": {
+      "const": "Remote call amplification"
+    },
+    "description": {
+      "const": "Bound downstream round trips per business operation as result sizes increase."
+    },
+    "owner": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Role accountable for the control in this scope."
+    },
+    "implementation": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "How and where the requirement is enforced."
+    },
+    "evidence": {
+      "type": "object",
+      "description": "References to reviewable evidence, not raw data.",
+      "properties": {
+        "budget": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Define a call budget for representative small, typical and maximum requests."
+        },
+        "fan-out": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Compare traces across input sizes and confirm that per-record lookups or serial calls do not exceed the budget."
+        }
+      },
+      "required": [
+        "budget",
+        "fan-out"
+      ],
+      "additionalProperties": false
+    },
+    "$schema": {
+      "type": "string",
+      "format": "uri-reference"
+    }
+  },
+  "required": [
+    "control-id",
+    "name",
+    "description",
+    "owner",
+    "implementation",
+    "evidence"
+  ],
+  "additionalProperties": false,
+  "$comment": "Azure chatty I/O: https://learn.microsoft.com/en-us/azure/architecture/antipatterns/chatty-io/"
+}

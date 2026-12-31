@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "cmp-009.requirement.json",
+  "title": "Privacy impact review",
+  "description": "Assess privacy effects before starting or materially changing processing that meets applicable assessment criteria.",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "https://calm.finos.org/release/1.4/meta/control-requirement.json"
+    }
+  ],
+  "properties": {
+    "control-id": {
+      "const": "CMP-009"
+    },
+    "name": {
+      "const": "Privacy impact review"
+    },
+    "description": {
+      "const": "Assess privacy effects before starting or materially changing processing that meets applicable assessment criteria."
+    },
+    "owner": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Role accountable for the control in this scope."
+    },
+    "implementation": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "How and where the requirement is enforced."
+    },
+    "evidence": {
+      "type": "object",
+      "description": "References to reviewable evidence, not raw data.",
+      "properties": {
+        "screening": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Record the assessment trigger, affected people, processing changes and justification for the decision."
+        },
+        "disposition": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Trace identified impacts to mitigations, accountable decisions and any required prior consultation before activation."
+        }
+      },
+      "required": [
+        "screening",
+        "disposition"
+      ],
+      "additionalProperties": false
+    },
+    "$schema": {
+      "type": "string",
+      "format": "uri-reference"
+    }
+  },
+  "required": [
+    "control-id",
+    "name",
+    "description",
+    "owner",
+    "implementation",
+    "evidence"
+  ],
+  "additionalProperties": false,
+  "$comment": "NIST RA-8: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+}

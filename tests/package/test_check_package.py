@@ -90,7 +90,7 @@ class CommandLine(PackageTest):
             self.assertIn("ERROR cannot list the files", result.stdout)
 
     def test_warning_before_the_file_limit(self):
-        for number in range(tool.WARN_FILES):
+        for number in range(tool.WARN_FILES - len(tool.Repo.load(self.root).plugin())):
             self.write(f"{PLUGIN}/skills/extra/{number}.md")
         result = self.run_tool(self.root)
         self.assertEqual(result.returncode, 0, result.stdout)

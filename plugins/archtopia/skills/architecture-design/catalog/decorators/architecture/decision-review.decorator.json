@@ -1,0 +1,19 @@
+{
+  "$schema": "../../standards/decorators/architecture/decision-review.decorator.standard.json",
+  "unique-id": "example-decision-review",
+  "type": "decision-review",
+  "target-type": [
+    "architecture"
+  ],
+  "target": [
+    "../examples/cache-aside.architecture.json"
+  ],
+  "applies-to": [
+    "application"
+  ],
+  "data": {
+    "decision-ref": "example:adr-001",
+    "status": "proposed",
+    "reviewer-role": "architecture-reviewer"
+  }
+}

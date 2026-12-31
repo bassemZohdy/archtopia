@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "sec-020.requirement.json",
+  "title": "Content safety",
+  "description": "Apply prohibited-content policy before model processing and before delivering generated output.",
+  "$comment": "OWASP LLM01: https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "https://calm.finos.org/release/1.4/meta/control-requirement.json"
+    }
+  ],
+  "properties": {
+    "control-id": {
+      "const": "SEC-020"
+    },
+    "name": {
+      "const": "Content safety"
+    },
+    "description": {
+      "const": "Apply prohibited-content policy before model processing and before delivering generated output."
+    },
+    "owner": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Role accountable for the control in this scope."
+    },
+    "implementation": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "How and where the requirement is enforced."
+    },
+    "evidence": {
+      "type": "object",
+      "description": "References to reviewable evidence, not raw data.",
+      "properties": {
+        "ingress": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Verify that prohibited inputs are filtered before inference, including harmful, abusive and explicit material."
+        },
+        "egress": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Verify the same policy before release of responses, including streamed content."
+        }
+      },
+      "required": [
+        "ingress",
+        "egress"
+      ],
+      "additionalProperties": false
+    },
+    "$schema": {
+      "type": "string",
+      "format": "uri-reference"
+    }
+  },
+  "required": [
+    "control-id",
+    "name",
+    "description",
+    "owner",
+    "implementation",
+    "evidence"
+  ],
+  "additionalProperties": false
+}
