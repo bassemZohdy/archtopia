@@ -2,7 +2,7 @@
 
 Which of the three public skills does a request reach, or none? Three smoke cases also show that each skill loads and finds the shared library. No case here needs a judge model.
 
-The ten cases of the usage trial (TST-11): three smoke cases, five plain requests and two that need no skill. They ran on 2026-12-30, five of them twice, and all passed ([report](../../../docs/audits/usage-trial.md)). The other cases here have not run yet. This command lists the ten and runs nothing:
+The ten cases of the usage trial (TST-11): three smoke cases, five plain requests and two that need no skill. They ran on 2026-12-30, five of them twice, and all passed ([report](../../../docs/audits/usage-trial.md)). The other 22 cases ran for the first time on 2026-12-31 ([log](../../../docs/audits/runs.md)). This command lists the ten and runs nothing:
 
 ```bash
 python tools/run_evals.py --tag usage-trial
