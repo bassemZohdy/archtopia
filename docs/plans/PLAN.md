@@ -203,7 +203,7 @@ The review scripts do not move, but the rules that their trials produced do (les
 - The ten proposals of the old trial go in too, among them one fixed layout for the result. The marks stand in the Markdown result, and the JSON record format does not change.
 - As before, it only reads. It does not run the project's code or install anything.
 
-**A specialist, not a fourth public skill.** Decision 2 allows more than three only for a limitation, and none is shown for this task. For a skeleton, recovering and designing are one conversation, so a separate skill would split it. The description of `architecture-design` names the task. Codex is the risk, because it shows only names: TST-8 tests requests about existing code there. If they do not reach `architecture-design`, a fourth skill goes to Bassem.
+**A specialist, not a fourth public skill.** Decision 2 allows more than three only for a limitation, and none is shown for this task. For a skeleton, recovering and designing are one conversation, so a separate skill would split it. The description of `architecture-design` names the task. Codex is the risk, because it shows only names. That is not tested before the release ([decision 25](#10-decisions)). If users report that requests about existing code do not reach `architecture-design` there, a fourth skill goes to Bassem.
 
 ### Stages and lanes
 
@@ -212,10 +212,10 @@ Work runs in **lanes** that own separate folders, so several sessions can work a
 | Stage | Work | Done when |
 | --- | --- | --- |
 | 0. Plan | Bassem answers the decisions and confirms the plan | This plan says "Final" |
-| 1. Skeleton | Policies, manifests, CI, a plugin with three placeholder skills; the test runner and the descriptions | In each host one skill can read a file of another: Claude Code, Claude chat and Cowork, Codex, `npx skills add`. The portal's **Validate** raises nothing about the name |
+| 1. Skeleton | Policies, manifests, CI, a plugin with three placeholder skills; the test runner and the descriptions | In each host one skill can read a file of another: Claude Code, Claude chat and Cowork, and after `npx skills add`. The portal's **Validate** raises nothing about the name |
 | 2. Move | The [scripted import](#first-a-scripted-move-then-the-edits) of catalog and skills; indexes and checks | Every file is at its final path; the schemas pass the checks they pass today; **Validate** has no blocking finding at full size |
 | 3. Content | Catalog guide, three entry points, 33 specialists, tests | The skills work with no Python or Node installed; no text names a script, an old skill name or a dropped file; the evaluation cases and the four CALM cases pass |
-| 4. Trial | Catch up with the old repositories, recheck dated facts and links, then the [trial](#the-trial) in Claude Code and Codex | Results recorded; Bassem approves the release |
+| 4. Trial | Catch up with the old repositories, recheck dated facts and links, then the [trial](#the-trial) in Claude Code | Results recorded; Bassem approves the release |
 | 5. Publish | Section 7 | The Claude directory lists Archtopia |
 | 6. Retire | Section 8 | arch-skills is archived, and arch-calm is deleted after its copy here is checked |
 
@@ -278,7 +278,7 @@ Worked out on 2026-12-31 from the cases that exist and the rules above. These ar
 
 | Step | What runs | Runs |
 | --- | --- | --- |
-| 1. Descriptions and move | ENT-1: the 32 cases of `choice` once. Smoke for the merges of ENT-1, CAT-1, ENT-2, CAT-2 and CAT-4: 15 | 47, so ask for 50 |
+| 1. Descriptions and move. **Allowed on 2026-12-31:** 50 on Sonnet, two batches of 25 with a pause for the limit of the Pro plan, a report after each ([log](../audits/runs.md)) | ENT-1: the 32 cases of `choice` once. Smoke for the merges of ENT-1, CAT-1, ENT-2, CAT-2 and CAT-4: 15 | 47, so ask for 50 |
 | 2. Content | SPC-1 to SPC-8 with smoke and the cases of their areas: 63. The three entry points, reverse engineering, CALM and the count comparison: 41 | 104, so ask for 130 to have some for repeats |
 | 3. Trial | TST-7: about 88 cases with and without the plugin: 176. The small model on smoke and `choice`: 35. TST-9 and the smoke of PKG-7: 6. Repeats where the two differ or fail, if that is 20 cases: 80 | About 300 |
 | After fixes | PKG-8 runs the corrected cases again | Unknown before the trial |
@@ -292,7 +292,7 @@ Worked out on 2026-12-31 from the cases that exist and the rules above. These ar
 The old repositories never measured whether a skill makes the result better (lessons 16, 18 and 19). This trial does, before the submission:
 
 - **In Claude Code:** `claude plugin eval` runs the regression, one suite at a time, without personal settings. Each case runs once with and once without the plugin. Only cases that fail, or where the two differ, run again until there are three of each. One run can hide a difference, so the report says how often each case ran. Its case folder has to be inside the plugin, so a script copies plugin and cases to a temporary folder. The cases never ship.
-- **In Codex:** by hand, a smaller set, mainly skill choice from names alone.
+- **Not in Codex** ([decision 25](#10-decisions)). The release notes, the README and the listing text say that the skills were only installed there, not tested.
 - **Cases:** the evaluation cases, the two review fixtures, skill choice, one design task, one CALM file, and one real system of more than toy size that Bassem or somebody else knows well enough to judge the answers.
 - **First the expectations, then the runs.** Requests and expected results are committed before the first run. The second, small model gets the smoke and choice cases, and every case that the first one failed.
 - **Result:** where the plugin makes answers better, the same or worse, and what it costs in tokens. If a specialist makes answers worse, it is fixed or left out before the submission. The runs stay within the [number that Bassem allowed](#how-runs-are-limited).
@@ -644,7 +644,7 @@ If the directory refuses Archtopia, the old repositories stay as they are. Fix a
 | Merges stand still because no runs are allowed | [The estimate](#runs-until-the-release) goes in steps, and the first step is small |
 | The model claims checks that did not run | The mark in section 5, `unvalidated` by default; trial cases in stage 4 |
 | Text-only skills lose checks that the scripts did | The written evaluation procedure and the optional tool; a model's count is labelled as such |
-| Codex does not find the right skill by name | [Decision 18](#10-decisions) and a test in stage 4 |
+| Codex does not find the right skill by name | [Decision 18](#10-decisions), and a note that Codex is not tested. The README shows how to call each skill by name |
 | Two sources of rules contradict each other | [Decision 5](#10-decisions); the 104 controls are the only outcome rules |
 | A CALM file claims evidence that does not exist | [Decision 15](#10-decisions) |
 | CALM moves past 1.4 | The release is named in each file and in `calm.md`; a new release is its own change |
@@ -671,6 +671,7 @@ If the directory refuses Archtopia, the old repositories stay as they are. Fix a
 | 22 | Examples | Examples that cover most of the plugin, in step with ArchTeller where both show the same system. First eight, then four more for gaps in the coverage. Written without model runs | [Examples](#examples) |
 | 23 | News from trusted websites | A nightly job that finds what is new and proposes a change only when one is needed. First only the part without a model, for two weeks. Its pull requests are never merged automatically; only Bassem confirms them (2026-12-31) | [Nightly look at the sources](#nightly-look-at-the-sources) |
 | 24 | arch-calm, the former arch-clam | Deleted instead of archived, after Archtopia is listed and holds a checked copy of the catalog, the license and the history. Bassem deletes it. calm-learning is not part of the cleanup (2026-12-31) | [Section 8](#8-retiring-the-old-repositories) |
+| 25 | Test in Codex | None before the release, and the release notes say so. Installing in Codex stays supported (2026-12-31) | [The trial](#the-trial) |
 
 The 17 method rules are RULE-002 to 005, 008, 009, 014, 018 to 020, 032, 033, 036, 037 and 040 to 042. The 5 candidates are RULE-010, 015, 025, 030 and 039. For the review of the wording, start with RULE-018, which confused two trial runs, and then the other seven that rest only on the old repository's own notes: RULE-019, 020, 032, 033 and 040 to 042 (lesson 14).
 
@@ -703,4 +704,4 @@ Bassem wrote "go with suggested options". These follow the recommendation on tha
 
 The [trial in arch-skills](https://github.com/bassemZohdy/arch-skills/blob/main/docs/audits/2026-12-26-skill-choice-program-trial.md) shows no clear winner on choice: with three skills and the improved description, 24 of 36 plain requests reached the right skill. With 36 skills it was 28 of 48, and the small model used them hardly at all. The requests were not the same, so the numbers are only a hint. That trial took place in one program that shows descriptions, so it says nothing about Codex today.
 
-So the plan stays with three, and the Codex limit is answered with better names (decision 18). Stage 4 tests this in Codex, including direct requests such as "review my threat model". If the names do not work there, the choice comes back to Bassem before the release.
+So the plan stays with three, and the Codex limit is answered with better names (decision 18). Whether that works in Codex stays unknown at the release ([decision 25](#10-decisions)).

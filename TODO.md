@@ -8,7 +8,7 @@ Work packages for the [plan](docs/plans/PLAN.md). The plan is final since 2026-1
 - A tick means merged. After the merge, on `main` and not in the pull request, a package moves to [Done](#done) as one line, so that parallel branches do not collide here. A package that waits only for a merge can already be built on.
 - **Files** are the only files that it changes. Two packages that can run at the same time never share a file. `S/` stands for `plugins/archtopia/skills/`, and `L/` for `S/architecture-design/`. `SKILL.md#description` means that one line only.
 - The session that opens a pull request merges it once its checks are green and nothing is open on it. Releases and submissions need Bassem's yes.
-- **Smoke runs:** the plan asks for three before each merge that changes the plugin, and for the cases of the area before a merge that changes a specialist. They count too, also for packages without the mark. So nothing in `plugins/` can be merged by the rules until OWN-16 gives a number.
+- **Smoke runs:** the plan asks for three before each merge that changes the plugin, and for the cases of the area before a merge that changes a specialist. They count too, also for packages without the mark. For step 1, Bassem allowed 50 runs in two batches (OWN-16). The [log](docs/audits/runs.md) says how many are left.
 - Packages marked **runs models** use Bassem's subscription, within the [number of runs](docs/plans/PLAN.md#how-runs-are-limited) that he allowed. Several can be written at once, but run one at a time, in this order when two are ready: ENT-1, SPC-1, ENT-3, ENT-5, ENT-4, TST-5, REV-3, CAT-6, TST-7, TST-9, EXA-2.
 - The rules for lanes are in the [plan](docs/plans/PLAN.md#stages-and-lanes).
 
@@ -20,15 +20,15 @@ Work packages for the [plan](docs/plans/PLAN.md). The plan is final since 2026-1
 | **SPC** specialists | `L/specialists/` | | | 1, then 2 to 8 side by side | | |
 | **REV** reverse engineering | `L/specialists/arch-reverse/`, `tests/evals/reverse/` | | | 2, 3 | | |
 | **NAM** names, blocks nothing | `docs/audits/codex-names.md` | 1 | | | | |
-| **TST** tests and tools | `tests/evals/`, `tools/evaluate/` | | | 4, 5, 6 | 7, 8, 9 | |
+| **TST** tests and tools | `tests/evals/`, `tools/evaluate/` | | | 4, 5 | 6, 7, 9 | |
 | **EXA** examples, blocks nothing | `examples/`, `tests/examples/` | | | | 2 | 3 |
 | **WCH** nightly look at the sources, blocks nothing | `tools/watch/`, `tests/watch/` | 2, 4 | | 3 | | |
 | **WEB** page and listing | `site/`, `docs/listing.md` | | | 2 | | 3 |
 | **RET** old repositories | arch-skills, arch-calm | | | | | 1, 2, 3, 4 |
-| **OWN** Bassem | Decisions, accounts, reading | 3, 4, 8, 9, 15, 16, 17, 18 | 5 | 6, 7 | 10 | 11 to 14, 19 |
+| **OWN** Bassem | Decisions, accounts, reading | 3, 4, 15, 18 | 5, 20 | 6, 7 | 8, 9, 10, 21 | 11 to 14, 19 |
 
 **The longest chain** decides when the plugin can be submitted, so keep it moving before anything else. What is left of it:
-OWN-3 and OWN-4 → ENT-2 → PKG-5 → SPC-1 → OWN-6 → SPC-2 to SPC-8 → PKG-6 → PKG-7 → TST-7 to TST-9 → PKG-8 → OWN-10 → PKG-9 → OWN-11. OWN-16 stands beside it from the start, because the merges need runs.
+OWN-3 and OWN-4 → ENT-2 → OWN-20 → SPC-1 → OWN-6 → SPC-2 to SPC-8 → PKG-6 → OWN-8 → TST-6 → TST-7 and TST-9 → PKG-8 → OWN-9 and OWN-10 → WEB-3 → PKG-9 → OWN-11. Two of the last steps, OWN-8 and OWN-9, are on it because they wait for the skills and for the release.
 
 **How many sessions:** four to seven in stage 2, and up to ten in stage 3, when the specialists fan out. Three to five are a sensible number, because more would mostly wait for Bassem's reading or the shared usage limit.
 
@@ -36,9 +36,9 @@ OWN-3 and OWN-4 → ENT-2 → PKG-5 → SPC-1 → OWN-6 → SPC-2 to SPC-8 → P
 
 Listed first because the lanes wait for them. **Holds up** says what stands still without it.
 
-- [ ] **OWN-3** Try the placeholder plugin in Claude chat, in Cowork and in a signed-in Codex: can one skill read a file of another? *After:* PKG-2. *Holds up:* stage 2
+- [ ] **OWN-3** Try the placeholder plugin in Claude chat and in Cowork: can one skill read a file of another? *After:* PKG-2. *Holds up:* stage 2
   - Claude: open [your plugins](https://claude.ai/customize/plugins/yours), choose **Add**, then **Add marketplace**, and enter the address of this repository
-  - Codex: `codex plugin marketplace add bassemZohdy/archtopia`, then `codex plugin add archtopia@archtopia`
+  - Codex is no longer part of this, because of OWN-17
   - In each, in a new chat: "Use the architecture-review skill and run its layout test." A good answer has a marker word for all 11 files
 - [ ] **OWN-4** Run **Validate** on the placeholder plugin in the Claude portal, without submitting: is the name accepted? *After:* PKG-2. *Holds up:* stage 2
   - In the [portal](https://claude.ai/directory/manage): **Submit new**, **Plugin bundle**, repository `bassemZohdy/archtopia`, path `plugins/archtopia`, then **Validate**. Stop there
@@ -46,8 +46,8 @@ Listed first because the lanes wait for them. **Holds up** says what stands stil
 - [ ] **OWN-5** Run **Validate** again at full size, without submitting. *After:* CAT-2, ENT-2. *Holds up:* PKG-7
 - [ ] **OWN-6** Read the pilot specialist `arch-security`. *After:* SPC-1. *Holds up:* SPC-2 to SPC-8
 - [ ] **OWN-7** Read the wording of the 17 method rules, RULE-018 first. *After:* ENT-4. *Holds up:* PKG-7, which freezes the content
-- [ ] **OWN-8** Name a real system for the trial, and somebody who can judge the answers. *After:* OWN-1. *Holds up:* TST-6
-- [ ] **OWN-9** Point archtopia.dev at the page, and choose a support address: the issues page, or one of your own. *After:* WEB-1. *Holds up:* WEB-3
+- [ ] **OWN-8** Name a real system for the trial, and somebody who can judge the answers. Postponed by Bassem until the skills are written. *After:* PKG-6. *Holds up:* TST-6
+- [ ] **OWN-9** Point archtopia.dev at the page, and choose a support address: the issues page, or one of your own. Postponed by Bassem until the release. *After:* PKG-8. *Holds up:* WEB-3
   - Seen on 2026-12-31: the domain has no address in DNS yet
 - [ ] **OWN-10** Approve the release. *After:* PKG-8. *Holds up:* PKG-9
 - [ ] **OWN-11** Validate the tag and submit to the Claude directory: follow the release tag, scheduled check only, automatic publishing off. *After:* PKG-9. *Holds up:* stage 6
@@ -59,10 +59,9 @@ Listed first because the lanes wait for them. **Holds up** says what stands stil
 - [ ] **OWN-15** In the repository settings, turn on "Automatically delete head branches" and "Private vulnerability reporting". *After:* OWN-1. *Holds up:* nothing; until then Bassem deletes merged branches by hand, because sessions may not
   - Seen on 2026-12-31: both are off. `SECURITY.md` sends people to the second one
   - Give the repository a description, topics and the address of the page: today the description is only "Archtopia"
-- [ ] **OWN-16** Read the report of the usage trial, and say how many runs may follow. The question is open: 50 for the first step. *After:* TST-11. *Holds up:* every later run that uses a model, and with that each merge that changes the plugin
-  - The [estimate](docs/plans/PLAN.md#runs-until-the-release) goes step by step. The first step is 50 runs
-  - Read the usage page before and after that step: the trial could not record it
-- [ ] **OWN-17** Make a signed-in Codex available for TST-8, or accept a release without that trial. *After:* nothing. *Holds up:* TST-8
+- [ ] **OWN-20** Say how many runs may follow for step 2, the content. *After:* CAT-2, CAT-4, ENT-1, ENT-2. *Holds up:* SPC-1, ENT-3, ENT-4, ENT-5
+  - The [estimate](docs/plans/PLAN.md#runs-until-the-release) is about 130. The reports of step 1 correct it
+- [ ] **OWN-21** Say how many runs the trial may use. *After:* PKG-6. *Holds up:* TST-7, TST-9
 - [ ] **OWN-18** Decide which sources join the list, and whether a model analyses the news that the nightly job finds, with which login and how many runs. *After:* WCH-2. *Holds up:* WCH-4
   - Gartner: its terms of use forbid robots. Read them, or leave it out. X: needs a paid key
 - [ ] **OWN-19** Delete arch-calm, the former arch-clam, on GitHub. *After:* RET-4. *Holds up:* RET-3
@@ -75,10 +74,10 @@ Listed first because the lanes wait for them. **Holds up** says what stands stil
   - [ ] Start from the wording of arch-skills 0.5.3; tune it on the placeholder skills, which show the same names and descriptions
   - *Done when:* the old requests do at least as well as before (24 of 36 and 19 of 42 runs), compared as a share on the number of runs that Bassem allowed, and unrelated work reaches no skill
 - [ ] **NAM-1** Early test of the three names in Codex, on the placeholder plugin. *After:* PKG-2. *Files:* `docs/audits/codex-names.md`
-  - *Blocks nothing:* no package waits for it. If it cannot run, the work goes on and TST-8 covers it later
+  - *Blocks nothing:* no package waits for it. The release goes out without a test in Codex, so this is only worth doing if a signed-in Codex turns up
   - *Needs:* a signed-in Codex, so probably Bassem's computer
   - [ ] Plain requests for design, review and readiness, some about existing code, and some that need no skill
-  - *Done when:* the skill that Codex picks is recorded for each request. What fails goes to Bassem before the descriptions and the reverse engineering text are finished
+  - *Done when:* the skill that Codex picks is recorded for each request. What fails goes to Bassem
 - [ ] **WCH-2** Report after two weeks of nights, from 2027-01-14. *After:* WCH-1. *Files:* `docs/audits/nightly-sources.md`
   - *Done when:* it says how many nights had news, how many items could matter for the content, and which sources failed or only made noise
   - [ ] What the model step would need: how many runs a month, and whether GitHub's own models are good enough, which need no secret
@@ -119,7 +118,7 @@ CAT-1 and ENT-2 are the scripted moves. They change no wording that needs judgme
 
 ## Stage 3: content
 
-- [ ] **SPC-1** Pilot: `arch-security` (**runs models**). *After:* CAT-2, CAT-4, PKG-5, OWN-16. *Files:* `L/specialists/arch-security/`
+- [ ] **SPC-1** Pilot: `arch-security` (**runs models**). *After:* PKG-5, OWN-20. *Files:* `L/specialists/arch-security/`
   - [ ] Point to `by-skill.md`, use the records without hashes, clear the list of the text check, check dated facts
   - *Done when:* the text check is clean, one review and one design question cite the right controls, and a short recipe for the others stands in the pull request
 - [ ] **SPC-2** compliance, governance, ai. *After:* OWN-6. *Files:* `L/specialists/arch-compliance/`, `L/specialists/arch-governance/`, `L/specialists/arch-ai/`
@@ -141,18 +140,18 @@ CAT-1 and ENT-2 are the scripted moves. They change no wording that needs judgme
     - Half built: the stub, the unused part, the README-only part and the missing file each carry the right mark, and none is shown as built
     - Early skeleton: the result names what exists and the open questions, and invents no part
     - All three: each part and link cites its place in the files
-- [ ] **ENT-3** `architecture-design` and the framework (**runs models**). *After:* CAT-2, CAT-4, PKG-5, OWN-16. *Files:* `L/SKILL.md`, `L/references/`, `L/assets/`, `L/framework/`, `tests/evals/choice/smoke-design/`, `tests/evals/choice/smoke-readiness/`
+- [ ] **ENT-3** `architecture-design` and the framework (**runs models**). *After:* PKG-5, OWN-20. *Files:* `L/SKILL.md`, `L/references/`, `L/assets/`, `L/framework/`, `tests/evals/choice/smoke-design/`, `tests/evals/choice/smoke-readiness/`
   - [ ] Leave `project-schema.json` as it is: each change makes earlier reports stale
   - [ ] List the 33 specialists with their paths near the top; go straight to one when the request is for one
   - [ ] Replace script steps and hashes in the workflow, the records and the checkpoint templates
   - [ ] Add the catalog steps, and when to offer a CALM file
   - [ ] Existing code: start with `arch-reverse`, then go on to a design only when the user wants one; keep what the code shows apart from what is proposed
   - *Done when:* the text check is clean, and a design task runs to its end without Python
-- [ ] **ENT-4** `architecture-review`. *After:* CAT-2, CAT-4, PKG-5, TST-4, OWN-16. *Files:* `S/architecture-review/SKILL.md`, `S/architecture-review/references/`, `S/architecture-review/assets/`
+- [ ] **ENT-4** `architecture-review`. *After:* PKG-5, TST-4, OWN-20. *Files:* `S/architecture-review/SKILL.md`, `S/architecture-review/references/`, `S/architecture-review/assets/`
   - [ ] Write the review rules without scripts and the 17 method rules as a checklist
   - [ ] List the specialists; say what to do when `architecture-design` is not installed
   - *Done when:* the review examples of TST-4 give the expected results (**runs models**)
-- [ ] **ENT-5** `architecture-readiness`. *After:* PKG-5, TST-3, OWN-16. *Files:* `S/architecture-readiness/SKILL.md`, `S/architecture-readiness/references/`, `S/architecture-readiness/assets/`
+- [ ] **ENT-5** `architecture-readiness`. *After:* PKG-5, TST-3, OWN-20. *Files:* `S/architecture-readiness/SKILL.md`, `S/architecture-readiness/references/`, `S/architecture-readiness/assets/`
   - [ ] Write the seven steps, with the counting rules in `SKILL.md` and the criteria in a reference, taken from `tools/evaluate/data/criteria-catalog.json`
   - [ ] Carry over the counting rules that the plan names but does not spell out: [the list, rules S1 to S10](tests/evals/readiness/README.md#where-the-expected-results-come-from). Use the words "counted by the model", which the cases look for
   - [ ] Say what to do when `architecture-design` is not installed
@@ -171,9 +170,6 @@ CAT-1 and ENT-2 are the scripted moves. They change no wording that needs judgme
 - [ ] **TST-5** Compare the model's count with the tool on one example (**runs models**). *After:* ENT-5. *Files:* `docs/audits/count-comparison.md`
   - [ ] Start from `tests/evaluate/example_project.py`: with empty hash fields the tool counts most checks as unknown
   - *Done when:* every difference is explained, and fixed in the text or in the tool
-- [ ] **TST-6** Trial cases. *After:* TST-1, OWN-8. *Files:* `tests/evals/trial/`, `docs/audits/trial-plan.md`
-  - [ ] One design task, one CALM file, the real system, and direct requests such as "review my threat model"; take the first two from the [examples](docs/plans/PLAN.md#examples) `online-shop` and `clinic-booking`, and add `half-built-project`
-  - *Done when:* requests, expected results and the way to judge them are committed before any run
 - [ ] **WEB-2** Listing text. *After:* ENT-1. *Files:* `docs/listing.md`, `plugins/archtopia/README.md`
   - [ ] Three example prompts, answers for the form, the two optional tools, and a note on the overlap with the old listing
   - [ ] The [fields for OpenAI](docs/plans/PLAN.md#codex): name and subtitle of at most 30 characters, long description, category, up to three prompts of at most 128 characters
@@ -187,23 +183,22 @@ CAT-1 and ENT-2 are the scripted moves. They change no wording that needs judgme
 
 ## Stage 4: trial
 
-- [ ] **PKG-7** Catch up. *After:* PKG-6, REV-3, CAT-3, ENT-1, OWN-5, OWN-7. *Files:* `S/`, `tools/import_arch_clam.py`, `tools/import_arch_skills.py`
+- [ ] **PKG-7** Catch up. *After:* PKG-6, REV-3, CAT-3, OWN-5, OWN-7. *Files:* `S/`, `tools/import_arch_clam.py`, `tools/import_arch_skills.py`
   - [ ] Carry over what changed in the old repositories since the pinned commits; then delete the two import scripts
   - [ ] Apply what Bassem found in OWN-5 and OWN-7
   - [ ] Recheck products, editions of standards and legal dates that the lanes checked too long ago, and the source links of the controls
   - *Done when:* each dated fact has a check date, and the content is frozen for the trial
-- [ ] **TST-7** Regression in Claude Code (**runs models**). *After:* PKG-7, TST-5, TST-6, TST-10, CAT-6. *Files:* `docs/audits/trial-claude-code.md`
+- [ ] **TST-6** Trial cases. *After:* OWN-8. *Files:* `tests/evals/trial/`, `docs/audits/trial-plan.md`
+  - [ ] One design task, one CALM file, the real system, and direct requests such as "review my threat model"; take the first two from the [examples](docs/plans/PLAN.md#examples) `online-shop` and `clinic-booking`, and add `half-built-project`
+  - *Done when:* requests, expected results and the way to judge them are committed before any run
+- [ ] **TST-7** Regression in Claude Code (**runs models**). *After:* PKG-7, TST-5, TST-6, TST-10, CAT-6, OWN-21. *Files:* `docs/audits/trial-claude-code.md`
   - [ ] First `python tools/run_evals.py check --complete`: no specialist may be without a case
   - [ ] Measure the first three large cases and report before the rest; then one suite at a time
   - [ ] Once with and once without the plugin; three times where they differ or fail; a second, small model for the smoke and choice cases and what failed
   - *Done when:* better, same or worse is recorded for each case, with the number of runs and the tokens
-- [ ] **TST-8** Trial in Codex: which skill it picks from names alone, and a small set of cases. *After:* PKG-7, TST-6, OWN-17. *Files:* `docs/audits/trial-codex.md`
-  - [ ] Include requests about existing code: finished, half built and barely started
-  - *Needs:* a signed-in Codex, so probably Bassem's computer
-  - *Done when:* the skill picked is recorded for each request. If names alone do not work, "three skills or 36" goes back to Bassem. If only the requests about existing code fail, the question is a fourth skill
-- [ ] **TST-9** Trial on a machine without Python and Node (**runs models**). *After:* PKG-7, TST-6. *Files:* `docs/audits/trial-plain-machine.md`
+- [ ] **TST-9** Trial on a machine without Python and Node (**runs models**). *After:* PKG-7, TST-6, OWN-21. *Files:* `docs/audits/trial-plain-machine.md`
   - *Done when:* one task per skill runs to its end, and no answer claims a check that did not run
-- [ ] **PKG-8** Fix or leave out what makes answers worse, and run those cases again (**runs models**). *After:* TST-7, TST-8, TST-9. *Files:* `S/`
+- [ ] **PKG-8** Fix or leave out what makes answers worse, and run those cases again (**runs models**). *After:* TST-7, TST-9. *Files:* `S/`
   - *Done when:* no case is worse with the plugin, or Bassem accepts it by name
 - [ ] **EXA-2** Real answers for the examples (**runs models**: about one run each). *After:* PKG-8, EXA-1. *Files:* `examples/*/answer.md`, `examples/README.md`
   - *Blocks nothing:* the release does not wait for it
@@ -220,6 +215,7 @@ CAT-1 and ENT-2 are the scripted moves. They change no wording that needs judgme
   - *Done when:* both repositories name each other's half, with the commit of the copied file
 - [ ] **PKG-9** Release 1.0.0. *After:* OWN-10, WEB-3. *Files:* `CHANGELOG.md`, `README.md`, `CONTRIBUTING.md`, `PRIVACY.md`, `SECURITY.md`, `site/`, `.claude-plugin/marketplace.json`, `.agents/plugins/marketplace.json`, `plugins/archtopia/README.md`, `plugins/archtopia/.claude-plugin/plugin.json`, `plugins/archtopia/.codex-plugin/plugin.json`, `tools/check_package.py`, `tests/package/`
   - [ ] Set the version and write the changelog
+  - [ ] Say in the release notes, the README and the listing text that the skills were not tested in Codex, only installed there
   - [ ] Take "in preparation", "placeholder" and "under construction" out of both `plugin.json` files, both marketplace files, the README of the plugin, the page and the root documents
   - [ ] Point the listing links to the page, the privacy policy and the support address of OWN-9, in all files the same. The directory may read them only once
   - [ ] Add the `interface` block that OpenAI requires to the Codex manifest, with the text of WEB-2 and the icon, and let the package check demand it
@@ -250,6 +246,8 @@ Merged packages, one line each. Their details are in the pull requests, and what
 
 - [x] **OWN-1** The plan is confirmed as final
 - [x] **OWN-2** The usage trial is allowed
+- [x] **OWN-16** 50 runs on Sonnet for step 1, the descriptions and the move, in two batches of 25 with a pause between them and a report after each (2026-12-31)
+- [x] **OWN-17** Release without a test in Codex, and say so in the release notes. TST-8 is dropped with it (2026-12-31)
 - [x] **PKG-1** Repository files. Pull request 1
 - [x] **PKG-2** Placeholder plugin. Pull request 2
 - [x] **PKG-3** Layout test in Claude Code and with `npx skills add`: [record](docs/audits/layout-test.md). Pull request 4
@@ -258,7 +256,7 @@ Merged packages, one line each. Their details are in the pull requests, and what
 - [x] **TST-2** Optional tools for evaluation and decision math. Pull request 6
 - [x] **TST-3** Cases for `architecture-readiness`. Pull request 10
 - [x] **TST-10** Cases by area. Pull request 11
-- [x] **TST-11** Usage trial: [report](docs/audits/usage-trial.md). The share of the plan's limits was not read; OWN-16 catches up on it
+- [x] **TST-11** Usage trial: [report](docs/audits/usage-trial.md). The share of the plan's limits was not read
 - [x] **REV-1** Example code at three stages for reverse engineering. Pull request 7
 - [x] **EXA-1** Twelve [examples](examples/README.md), without answers. Pull request 12
 - [x] **WCH-1** [Nightly collector](tools/watch/README.md) without a model, on since 2026-12-31. Pull request 16
