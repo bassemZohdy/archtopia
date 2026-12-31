@@ -1,0 +1,42 @@
+name: Outside links
+
+# Asks once a week whether the outside links still answer. No model, no secret, nothing is written.
+# A page that is gone (404 or 410) makes the scheduled run fail, so that somebody sees it. It never blocks a pull request.
+
+on:
+  schedule:
+    - cron: '41 4 * * 2' # UTC
+  workflow_dispatch:
+  pull_request: # a try, when the check changes
+    paths:
+      - 'tools/check_text.py'
+      - '.github/workflows/links.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: links-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  links:
+    name: Ask the outside links
+    if: github.event_name == 'pull_request' || github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.14'
+      - name: Ask
+        continue-on-error: ${{ github.event_name == 'pull_request' }}
+        run: |
+          code=0
+          python tools/check_text.py --web > "$RUNNER_TEMP/links.md" || code=$?
+          cat "$RUNNER_TEMP/links.md"
+          cat "$RUNNER_TEMP/links.md" >> "$GITHUB_STEP_SUMMARY"
+          exit "$code"
