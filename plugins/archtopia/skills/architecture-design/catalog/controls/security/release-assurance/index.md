@@ -1,0 +1,9 @@
+# Security: release and supply chain
+
+The first and the second check say which evidence to ask for. Without evidence the result is unknown. The word in code style is the name of the check in the JSON file. "Own rule" means that this catalog names no outside source: do not present it as an outside standard.
+
+| ID | Priority | Control | Requirement | First check | Second check | Source |
+| --- | --- | --- | --- | --- | --- | --- |
+| [SEC-036](sec-036.requirement.json) | P2 | Component provenance | Admit only verified software, models, tools and dependencies from approved sources. | `inventory`: Trace each deployed artifact to its approved origin, immutable version or digest and dependency inventory. | `admission`: Verify that release checks reject artifacts with missing provenance, unexpected changes or failed integrity verification. | [NIST CM-8, SR-4, SR-11, SI-7](https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final) |
+| [SEC-037](sec-037.requirement.json) | P2 | Production change control | Manage behavior-changing artifacts as versioned production configuration. | `review`: Check version history, peer approval, quality validation and change records before deployment of prompts, system instructions, skills, tools, models and guardrails. | `rollback`: Verify that a previously approved configuration can be restored and identified. | [NIST CM-3](https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final) |
+| [SEC-038](sec-038.requirement.json) | P2 | Security regression assurance | Validate applicable security controls for every significant release. | `coverage`: Review test results for prompt injection, authorization bypass, privilege escalation, tool misuse, sensitive data leakage, fabricated transaction outcomes and cross-user or cross-session access. | `release-review`: Verify that results identify the release tested and that failures are recorded and reviewed before release. | [OWASP LLM01](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) |
