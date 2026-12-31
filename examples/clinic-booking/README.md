@@ -33,7 +33,7 @@ Then, in a new conversation, the readiness check:
 - Two patients can get the same time: booking first asks the calendar and then writes. It has happened three times.
 - The page: free and taken times differ by colour only, the times cannot be reached with the keyboard, and the fields have no labels.
 - The page loads the free times once and never again. After fifteen minutes the session ends, and everything typed is lost.
-- "Error 409" tells a patient nothing. The insurance number is asked for before anybody sees a free time.
+- "Error 409" tells a patient nothing. The insurance number is the only field that must be filled in, and the page says so only after a click on a time. A visit can be booked without a name or a phone number.
 - The rule for encryption on the way (CL-3) stands at one connection only. Calendar and database name an encrypted protocol. For the text and mail senders nothing is said, so the answer is "unknown" and not "missing".
 
 ## A good answer to the readiness check
