@@ -185,14 +185,14 @@ Claude Sonnet 5.6 in Claude Code 2.1.358 on Linux, the same day.
 
 ### Still to do
 
-1. **Claude chat, Cowork and a signed-in Codex** (OWN-3, for Bassem). In each app, start a new session and ask: "Use the architecture-review skill and run its layout test." Compare the answer with the marker words in the repository.
+1. **Claude chat, Cowork and a signed-in Codex** (OWN-3, for Bassem). How to install it there stands in the [TODO](../../TODO.md#for-bassem). In each app, start a new session and ask: "Use the architecture-review skill and run its layout test." Compare the answer with the marker words in the repository.
 2. The folder address with `/tree/main/`, for `npx skills add`.
 
 A test passes when the skill returns the right marker for all 11 files. If it reports a file that it could not read, note the number of the file and the reason that it gave.
 
 ## Repeat the check on disk
 
-`<repository>` is a clone with the branch of the placeholder plugin checked out, and `<temp>` is a new, empty folder outside of it.
+The test used the branch `claude/pkg-2-placeholder-plugin`. It is merged and may be deleted, so the commands below use `main`. `<repository>` is a clone of it, and `<temp>` is a new, empty folder outside of it.
 
 1. Point all settings to the empty folder, so that your own setup stays as it is:
 
@@ -208,14 +208,14 @@ A test passes when the skill returns the right marker for all 11 files. If it re
 
    ```bash
    # Claude Code
-   claude plugin install archtopia --marketplace "bassemZohdy/archtopia#claude/pkg-2-placeholder-plugin"
+   claude plugin install archtopia --marketplace bassemZohdy/archtopia
 
    # skills.sh, from inside <temp>/project; add --list to see the skills without installing
-   npx --yes skills@1.13.1 add "bassemZohdy/archtopia#claude/pkg-2-placeholder-plugin" -a claude-code codex --yes
+   npx --yes skills@1.13.1 add bassemZohdy/archtopia -a claude-code codex --yes
 
    # Codex
    npm install --prefix <temp>/codex @openai/codex@0.180.0
-   <temp>/codex/node_modules/.bin/codex plugin marketplace add bassemZohdy/archtopia --ref claude/pkg-2-placeholder-plugin
+   <temp>/codex/node_modules/.bin/codex plugin marketplace add bassemZohdy/archtopia
    <temp>/codex/node_modules/.bin/codex plugin add archtopia@archtopia
    ```
 

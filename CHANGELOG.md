@@ -4,6 +4,6 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). The
 
 ## [Unreleased]
 
-The first release is in preparation. There is nothing to install yet.
+The first release is in preparation.
 
 [Unreleased]: https://github.com/bassemZohdy/archtopia/commits/main

@@ -4,6 +4,7 @@
 - **Date:** 2026-12-30
 - **Sources read:** arch-skills at `2a62d93`, arch-clam at `26e9e0e`, archteller at `6e1d5e6`
 - **Mapping study:** [arch-skills and arch-clam](../studies/arch-skills-arch-clam-mapping-2026-12-30.md), added after the first draft. See [section 6](#6-the-8-decisions-of-the-mapping-study).
+- **Last check:** 2026-12-31, everything that is left before the release and the submission. The outside rules were read again, and what was missing went into this plan and the tasks. The decisions did not change.
 - **Lessons:** [what the old repositories taught](../studies/lessons-from-old-repositories.md), with the evidence. Numbers such as "lesson 8" point there.
 
 Items marked **Agreed** were settled with Bassem on 2026-12-30. [Section 10](#10-decisions) lists his later answers. Everything else is a proposal.
@@ -52,6 +53,7 @@ archtopia/
 │       └── architecture-readiness/SKILL.md  references/  assets/
 ├── tools/                                 index generator, checks and optional helpers (Python)
 ├── tests/                                 eval cases, fixtures, catalog and package tests
+├── examples/                              requests with input files, outside the plugin
 ├── docs/                                  plans, studies, ADRs, audits
 ├── site/                                  the page at archtopia.dev
 └── .github/workflows/
@@ -226,7 +228,7 @@ Rules for working in lanes:
 - `by-skill.md` alone says what a specialist loads. The specialists point to it and do not repeat it.
 - One specialist, `arch-security`, is done first and read by Bassem. The others follow its form; `arch-reverse` has its own lane and text.
 - Runs that use models count against the usage limits of Bassem's subscription, which other work shares. So only one package runs them at a time, within the [number of runs](#how-runs-are-limited) that he allowed.
-- A package does not change `TODO.md`. Its lines are ticked on `main` after the merge. The changelog is written once, at the release.
+- A package does not change `TODO.md`. After the merge, on `main`, it shrinks to one line under *Done*. The changelog is written once, at the release.
 
 ### Test categories and suites
 
@@ -269,6 +271,21 @@ For example, a case about lost events in a Java shop lives in `areas/integration
 - Cases are graded without a model where possible: which skill was used, which file was read, which words must or must not appear. A judge model makes [three extra short calls](https://code.claude.com/docs/en/plugin-evals.md) per grader and run.
 - **First a usage trial:** one model, ten cases, once each. Its report gives tokens and time per case. The share of the plan's limits is read by hand on the usage page before and after, at a quiet moment, because the tool does not report it. Then Bassem decides how many runs may follow.
 - That trial uses the placeholder skills, so it shows the cost of small cases only. A real design task reads more and costs more. The first three large cases are measured and reported again before the rest.
+
+### Runs until the release
+
+Worked out on 2026-12-31 from the cases that exist and the rules above. These are the lowest numbers: each case once, nothing repeated unless it says so. Bassem allows them step by step.
+
+| Step | What runs | Runs |
+| --- | --- | --- |
+| 1. Descriptions and move | ENT-1: the 32 cases of `choice` once. Smoke for the merges of ENT-1, CAT-1, ENT-2, CAT-2 and CAT-4: 15 | 47, so ask for 50 |
+| 2. Content | SPC-1 to SPC-8 with smoke and the cases of their areas: 63. The three entry points, reverse engineering, CALM and the count comparison: 41 | 104, so ask for 130 to have some for repeats |
+| 3. Trial | TST-7: about 88 cases with and without the plugin: 176. The small model on smoke and `choice`: 35. TST-9 and the smoke of PKG-7: 6. Repeats where the two differ or fail, if that is 20 cases: 80 | About 300 |
+| After fixes | PKG-8 runs the corrected cases again | Unknown before the trial |
+
+- The number of cases for `review`, `reverse`, `calm` and `trial` is an estimate, because they are not written yet.
+- The [usage trial](../audits/usage-trial.md) needed about 37,500 tokens per run, on placeholders. Real skill texts need more. So measure step 1, and correct steps 2 and 3 before asking for them.
+- Real answers for the examples (EXA-2) need about 12 more. The release does not wait for them.
 
 ### The trial
 
@@ -398,11 +415,16 @@ Rules for the skills:
 7. `validated` means that the structure is correct. It is not evidence that a control is met, and not an approval.
 8. Flow and decorator files are not marked themselves. The answer names their status.
 
-**Checked on 2026-12-30:** CALM CLI 1.78.0 accepts this metadata with `--strict`, with and without a pattern, and still rejects a broken file (exit 1).
+**Checked on 2026-12-30:** CALM CLI 1.78.0 accepts this metadata with `--strict`, with and without a pattern, and still rejects a broken file (exit 1). **Again on 2026-12-31** with 1.78.2, without a pattern: the same.
+
+**Two limits of the CLI,** found on 2026-12-31 in both versions, without a pattern:
+
+- A relationship of the type `options`, which is how CALM writes a choice, makes `calm validate` stop with an internal error. Such a file cannot reach `validated` this way. Its status is `failed`, with the message.
+- A requirement on another host fails unless that host is on the allowed list of the CLI. Files in the project avoid this ([decision 12](#10-decisions)).
 
 **Cases to test:** no CLI; CLI and valid file; CLI and broken file; file edited after validation.
 
-**ArchTeller:** offer it when the user wants a picture and `archteller` is installed. It refuses a file with no flow or decision, so add a flow first. Without ArchTeller, use Mermaid through `arch-diagrams` ([ADR-0004](../adr/0004-archteller-stays-separate.md)).
+**ArchTeller:** offer it when the user wants a picture and `archteller` is installed. It refuses a file with no flow or decision, so add a flow first. Do not add a choice for this: see the limits above. Without ArchTeller, use Mermaid through `arch-diagrams` ([ADR-0004](../adr/0004-archteller-stays-separate.md)).
 
 ## 6. The 8 decisions of the mapping study
 
@@ -442,7 +464,7 @@ arch-skills and ArchTeller each have a plugin live in the Claude directory. Both
 
 ### Claude plugin directory
 
-Checked against the [pre-submission checklist](https://claude.com/docs/plugins/pre-submission-checklist.md) as read on 2026-12-30:
+Checked against the [pre-submission checklist](https://claude.com/docs/plugins/pre-submission-checklist.md), read on 2026-12-30 and again on 2026-12-31. Every row still holds:
 
 | Checklist item | Result if missed | Archtopia |
 | --- | --- | --- |
@@ -466,7 +488,14 @@ Checked against the [pre-submission checklist](https://claude.com/docs/plugins/p
 | README describes all that the plugin runs, sends or fetches | Security scan | It lists the two optional tools, `calm` and `archteller` |
 | Output compared with and without the plugin; loaded on each surface | Recommended | [The trial](#the-trial) |
 
-Also needed: a public privacy policy, a support link, three example prompts and answers to the form's data questions. arch-skills records that the icon and the listing links in `plugin.json` (homepage, documentation, support, privacy policy) are read once, when the listing is created. So they must be right in the first version, and archtopia.dev must be online before it.
+**What the form asks,** from the [submission guide](https://claude.com/docs/plugins/submit.md) and the [page on who may submit](https://claude.com/docs/directory/publish.md), read on 2026-12-31:
+
+- A paid Claude plan, and GitHub connected in the same account with the right to push to this repository. The listing belongs to the first organization that submits the folder.
+- Data questions: does the plugin read or store personal data, does it send data elsewhere, how long does it keep data, and is it meant for people under 18. The answers have to match [PRIVACY.md](../../PRIVACY.md).
+- A contact email and four confirmations.
+- A first version that fails the security scan is rejected.
+
+Also needed: a public privacy policy, a support link and three example prompts. arch-skills records that the icon and the listing links in `plugin.json` (homepage, documentation, support, privacy policy) are read once, when the listing is created. So they must be right in the first version, and archtopia.dev must be online before it.
 
 The [directory policy](https://support.claude.com/en/articles/13145358-anthropic-software-directory-policy) applies as well. Three of its rules shape the text:
 
@@ -481,7 +510,19 @@ The [directory policy](https://support.claude.com/en/articles/13145358-anthropic
 ### Codex
 
 1. **Marketplace in this repository,** as arch-skills does it: `codex plugin marketplace add bassemZohdy/archtopia`. It needs no review. Codex caches by version, so raise the version on each change.
-2. **OpenAI's plugin directory** ([guide](https://developers.openai.com/plugins/deploy/submission)): upload a ZIP, pass the checks and the review, then publish. It needs a verified individual or business identity. Each update is a new ZIP and a new review. An MCP server cannot currently be added later to a skills-only plugin ([decision 10](#10-decisions)).
+2. **OpenAI's plugin directory** ([guide](https://developers.openai.com/plugins/deploy/submission)): upload a ZIP, pass the checks and the review, then publish. It needs a verified individual or business identity. The directory is shared by ChatGPT and Codex, and its [rules](https://developers.openai.com/plugins/plugin-guidelines) ask that a plugin works in ChatGPT on a computer and on a phone. Trial or demo plugins are refused. Each update is a new ZIP and a new review. An MCP server cannot currently be added later to a skills-only plugin ([decision 10](#10-decisions)).
+
+**The Codex manifest is not complete yet** (found on 2026-12-31). OpenAI requires an `interface` block, which our `.codex-plugin/plugin.json` lacks. Installing works without it, submitting does not:
+
+| Field | Rule |
+| --- | --- |
+| `displayName`, `shortDescription` | At most 30 characters each |
+| `longDescription` | At most 4,000 characters: tasks, users and limits |
+| `developerName`, `category`, `capabilities` | The category has to be one from the dashboard; `capabilities` may be empty |
+| `logo`, `composerIcon` | Square, at least 48 by 48 pixels. Our icon has 1024 by 1024, and both can point to it |
+| `defaultPrompt` | Optional: up to three, at most 128 characters each |
+
+It goes into version 1.0.0, although OpenAI comes later: a change afterwards would be a new version for the Claude directory too. WEB-2 writes the text, PKG-9 puts it in. Test cases and a video are asked only of plugins with an MCP server.
 
 ### skills.sh
 
@@ -495,10 +536,11 @@ There is no submission: a repository appears once people install from it with `n
 ### Release steps
 
 1. CI is green, the page at archtopia.dev is online, and Bassem has approved the trial.
-2. Set the version in both `plugin.json` files and the changelog. Tag it.
+2. Set the version in both `plugin.json` files and the changelog. Take the words about the placeholder and the preparation out of every file, and point the listing links to the page. Tag it.
 3. Install from the tag in Claude Code and Codex, and with `npx skills`.
-4. Run the portal's **Validate** on the tag, fix everything it reports under a new patch version and tag, then submit.
-5. Submit to OpenAI if decided.
+4. Run the portal's **Validate** on the tag, fix everything it reports under a new patch version and tag, then submit: tracked tag, **Scheduled check only**, automatic publishing off.
+5. When the version has passed the checks, press **Publish**. Until then it is not live.
+6. Submit to OpenAI, after a try in ChatGPT on a computer and on a phone.
 
 ## 8. Retiring the old repositories
 
@@ -522,7 +564,7 @@ If the directory refuses Archtopia, the old repositories stay as they are. Fix a
 - Each check has a test in which it fails on a deliberate fault (lesson 17).
 - Outside links are checked on a schedule. A blocked address counts as unknown, not as dead.
 - No new schema, tool or record type before somebody needs it (lesson 23).
-- `TODO.md` holds open work only once the plan is final; finished work goes to the changelog. Documents name no counts that nothing checks.
+- `TODO.md` holds the open work. A finished package shrinks to one line under *Done*. The changelog is written once, at the release. Documents name no counts that nothing checks.
 
 | Risk | Answer |
 | --- | --- |
@@ -534,6 +576,7 @@ If the directory refuses Archtopia, the old repositories stay as they are. Fix a
 | The library is missing when one skill is installed alone | The skill says so and does not invent controls |
 | The plugin does not improve answers | [The trial](#the-trial) measures it before the submission |
 | Facts in the skills go out of date and the directory refuses the fix | Recheck right before the submission; updates through the own marketplace |
+| Merges stand still because no runs are allowed | [The estimate](#runs-until-the-release) goes in steps, and the first step is small |
 | The model claims checks that did not run | The mark in section 5, `unvalidated` by default; trial cases in stage 4 |
 | Text-only skills lose checks that the scripts did | The written evaluation procedure and the optional tool; a model's count is labelled as such |
 | Codex does not find the right skill by name | [Decision 18](#10-decisions) and a test in stage 4 |
@@ -576,7 +619,7 @@ Bassem wrote "go with suggested options". These follow the recommendation on tha
 | 9 | 32 "awesome architecture" link lists | Dropped: community links, not evidence |
 | 10 | OpenAI's directory | Submit after the Claude listing, under Bassem's individual identity |
 | 11 | npm package for the catalog | Plain files only. If a project uses `calm-common` today, it stays on 0.2.0 |
-| 12 | Address of a control in a CALM file | Copy the used files into the project; host them later. Stage 3 fixes the folder to run from: without `-p`, CALM CLI 1.78.0 looks for relative addresses from the current folder, not from the file |
+| 12 | Address of a control in a CALM file | Copy the used files into the project; host them later. Stage 3 fixes the folder to run from: without `-p`, CALM CLI 1.78.0 looks for relative addresses from the current folder, not from the file. Hosting them later has a price: the CLI refuses hosts that the user has not allowed |
 | 13 | archtopia.dev at launch | One page with install steps, the privacy policy and support, online before the submission. Its source is `site/`; GitHub Pages serves it unless Bassem already hosts the domain elsewhere |
 | 14 | Meaning of P1, P2 and P3 (study 2) | A suggested order. The user's own obligations and profile decide what is mandatory; the skills report an open P1 or P2 but do not block |
 | 15 | Controls in a CALM file before there is evidence (study 5) | Left out of the CALM file and listed in the design document. `calm validate` rejects a control without an evidence reference (checked with 1.78.0), and a placeholder would pass and look like evidence |

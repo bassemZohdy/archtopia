@@ -1,6 +1,6 @@
 # ADR-0002: The catalog ships as plain files with small indexes
 
-- **Status:** Plain files first accepted (agreed with Bassem, 2026-12-30). Index design proposed.
+- **Status:** Accepted (agreed with Bassem, 2026-12-30). The parts marked *Proposed* became final with the plan, the same day.
 - **Date:** 2026-12-30
 
 ## Context

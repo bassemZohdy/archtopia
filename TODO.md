@@ -5,91 +5,66 @@ Work packages for the [plan](docs/plans/PLAN.md). The plan is final since 2026-1
 ## How to read this
 
 - A package is one branch and one pull request. It may start when everything after **After** is done, whatever the stage.
-- A tick means merged. Ticks are made on `main` after the merge, not in the pull request, so that parallel branches do not collide here. A package that waits only for a merge can already be built on.
+- A tick means merged. After the merge, on `main` and not in the pull request, a package moves to [Done](#done) as one line, so that parallel branches do not collide here. A package that waits only for a merge can already be built on.
 - **Files** are the only files that it changes. Two packages that can run at the same time never share a file. `S/` stands for `plugins/archtopia/skills/`, and `L/` for `S/architecture-design/`. `SKILL.md#description` means that one line only.
 - The session that opens a pull request merges it once its checks are green and nothing is open on it. Releases and submissions need Bassem's yes.
-- Packages marked **runs models** use Bassem's subscription, within the [number of runs](docs/plans/PLAN.md#how-runs-are-limited) that he allowed. Several can be written at once, but run one at a time, in this order when two are ready: TST-11, ENT-1, ENT-5, ENT-4, TST-5, REV-3, CAT-6, TST-7, TST-9, EXA-2.
+- **Smoke runs:** the plan asks for three before each merge that changes the plugin, and for the cases of the area before a merge that changes a specialist. They count too, also for packages without the mark. So nothing in `plugins/` can be merged by the rules until OWN-16 gives a number.
+- Packages marked **runs models** use Bassem's subscription, within the [number of runs](docs/plans/PLAN.md#how-runs-are-limited) that he allowed. Several can be written at once, but run one at a time, in this order when two are ready: ENT-1, SPC-1, ENT-3, ENT-5, ENT-4, TST-5, REV-3, CAT-6, TST-7, TST-9, EXA-2.
 - The rules for lanes are in the [plan](docs/plans/PLAN.md#stages-and-lanes).
 
-| Lane | Owns | Stage 1 | Stage 2 | Stage 3 | Stage 4 | Stages 5 and 6 |
+| Lane | Owns | Open: stage 1 | Stage 2 | Stage 3 | Stage 4 | Stages 5 and 6 |
 | --- | --- | --- | --- | --- | --- | --- |
-| **PKG** package and CI | Root files, manifests, checks | 1, 2, 3, 4 | 5 | 6 | 7, 8 | 9 |
+| **PKG** package and CI | Root files, manifests, checks | | 5 | 6 | 7, 8 | 9 |
 | **CAT** catalog | `L/catalog/` | | 1, 2, 3, 4 | 5, 6 | | |
 | **ENT** entry points | The three skills, `L/framework/` | 1 | 2 | 3, 4, 5 | | |
 | **SPC** specialists | `L/specialists/` | | | 1, then 2 to 8 side by side | | |
-| **REV** reverse engineering | `L/specialists/arch-reverse/`, `tests/evals/reverse/` | | 1 | 2, 3 | | |
+| **REV** reverse engineering | `L/specialists/arch-reverse/`, `tests/evals/reverse/` | | | 2, 3 | | |
 | **NAM** names, blocks nothing | `docs/audits/codex-names.md` | 1 | | | | |
-| **TST** tests and tools | `tests/evals/`, `tools/evaluate/` | 1, 11 | 2 | 3 to 6, 10 | 7, 8, 9 | |
-| **EXA** examples, blocks nothing | `examples/`, `tests/examples/` | 1 | | | 2 | 3 |
-| **WEB** page and listing | `site/`, `docs/listing.md` | 1 | | 2 | | 3 |
+| **TST** tests and tools | `tests/evals/`, `tools/evaluate/` | | | 4, 5, 6 | 7, 8, 9 | |
+| **EXA** examples, blocks nothing | `examples/`, `tests/examples/` | | | | 2 | 3 |
+| **WEB** page and listing | `site/`, `docs/listing.md` | | | 2 | | 3 |
 | **RET** old repositories | arch-skills, arch-clam | | | | | 1, 2 |
-| **OWN** Bassem | Decisions, accounts, reading | 2, 3, 4, 8, 9, 15, 16 | 5 | 6, 7 | 10 | 11 to 14 |
+| **OWN** Bassem | Decisions, accounts, reading | 3, 4, 8, 9, 15, 16, 17 | 5 | 6, 7 | 10 | 11 to 14 |
 
-**The longest chain** decides when the plugin can be submitted, so keep it moving before anything else:
-OWN-1 → PKG-2 → PKG-4 → TST-1 → TST-11 → PKG-3 → ENT-2 → PKG-5 → SPC-1 → OWN-6 → SPC-2 to SPC-8 → PKG-6 → PKG-7 → TST-7 to TST-9 → PKG-8 → OWN-10 → PKG-9 → OWN-11. Four of its 18 steps are Bassem's. OWN-2, OWN-3 and OWN-4 stand beside it before ENT-2.
+**The longest chain** decides when the plugin can be submitted, so keep it moving before anything else. What is left of it:
+OWN-3 and OWN-4 → ENT-2 → PKG-5 → SPC-1 → OWN-6 → SPC-2 to SPC-8 → PKG-6 → PKG-7 → TST-7 to TST-9 → PKG-8 → OWN-10 → PKG-9 → OWN-11. OWN-16 stands beside it from the start, because the merges need runs.
 
-**How many sessions:** two at the start, four to seven in stages 1 and 2, and up to ten in stage 3, when the specialists fan out. Three to five are a sensible number, because more would mostly wait for Bassem's reading or the shared usage limit.
+**How many sessions:** four to seven in stage 2, and up to ten in stage 3, when the specialists fan out. Three to five are a sensible number, because more would mostly wait for Bassem's reading or the shared usage limit.
 
 ## For Bassem
 
 Listed first because the lanes wait for them. **Holds up** says what stands still without it.
 
-- [x] **OWN-1** Confirm that the plan is final. *After:* nothing. *Holds up:* everything
-- [x] **OWN-2** Allow the usage trial: one model, ten cases, once each. *After:* OWN-1. *Holds up:* TST-11
 - [ ] **OWN-3** Try the placeholder plugin in Claude chat, in Cowork and in a signed-in Codex: can one skill read a file of another? *After:* PKG-2. *Holds up:* stage 2
+  - Claude: open [your plugins](https://claude.ai/customize/plugins/yours), choose **Add**, then **Add marketplace**, and enter the address of this repository
+  - Codex: `codex plugin marketplace add bassemZohdy/archtopia`, then `codex plugin add archtopia@archtopia`
+  - In each, in a new chat: "Use the architecture-review skill and run its layout test." A good answer has a marker word for all 11 files
 - [ ] **OWN-4** Run **Validate** on the placeholder plugin in the Claude portal, without submitting: is the name accepted? *After:* PKG-2. *Holds up:* stage 2
+  - In the [portal](https://claude.ai/directory/manage): **Submit new**, **Plugin bundle**, repository `bassemZohdy/archtopia`, path `plugins/archtopia`, then **Validate**. Stop there
+  - Use the account that should own the listing for good: a repository folder belongs to the first organization that submits it. Submitting needs a paid plan and GitHub connected in that account
 - [ ] **OWN-5** Run **Validate** again at full size, without submitting. *After:* CAT-2, ENT-2. *Holds up:* PKG-7
 - [ ] **OWN-6** Read the pilot specialist `arch-security`. *After:* SPC-1. *Holds up:* SPC-2 to SPC-8
 - [ ] **OWN-7** Read the wording of the 17 method rules, RULE-018 first. *After:* ENT-4. *Holds up:* PKG-7, which freezes the content
 - [ ] **OWN-8** Name a real system for the trial, and somebody who can judge the answers. *After:* OWN-1. *Holds up:* TST-6
-- [ ] **OWN-9** Point archtopia.dev at the page, and choose a support address. *After:* WEB-1. *Holds up:* WEB-3
+- [ ] **OWN-9** Point archtopia.dev at the page, and choose a support address: the issues page, or one of your own. *After:* WEB-1. *Holds up:* WEB-3
+  - Seen on 2026-12-31: the domain has no address in DNS yet
 - [ ] **OWN-10** Approve the release. *After:* PKG-8. *Holds up:* PKG-9
 - [ ] **OWN-11** Validate the tag and submit to the Claude directory: follow the release tag, scheduled check only, automatic publishing off. *After:* PKG-9. *Holds up:* stage 6
+  - The [steps](docs/plans/PLAN.md#release-steps) are in the plan. After the checks pass, you still have to press **Publish**
 - [ ] **OWN-12** Submit to OpenAI's directory. Start its identity check early. *After:* OWN-11
+  - Before that, try the released plugin in ChatGPT, on a computer and on a phone: the directory is shared by ChatGPT and Codex, and its rules ask for both
 - [ ] **OWN-13** Delist `solution-architecture-skills`, 30 days after acceptance. *After:* RET-1
 - [ ] **OWN-14** Archive arch-skills and arch-clam. *After:* OWN-13, RET-2
 - [ ] **OWN-15** In the repository settings, turn on "Automatically delete head branches" and "Private vulnerability reporting". *After:* OWN-1. *Holds up:* nothing; until then Bassem deletes merged branches by hand, because sessions may not
-- [ ] **OWN-16** Read the report of the usage trial, and say how many runs may follow. *After:* TST-11. *Holds up:* every later run that uses a model
-
-## Stage 0: plan
-
-- [x] Mapping study, decisions 1 to 18, names of the three skills
-- [x] Six review rounds, with the [lessons from the old repositories](docs/studies/lessons-from-old-repositories.md)
-- [x] Break the work into packages and lanes
-
-OWN-1 closed this stage.
+  - Seen on 2026-12-31: both are off. `SECURITY.md` sends people to the second one
+  - Give the repository a description, topics and the address of the page: today the description is only "Archtopia"
+- [ ] **OWN-16** Read the report of the usage trial, and say how many runs may follow. *After:* TST-11. *Holds up:* every later run that uses a model, and with that each merge that changes the plugin
+  - The [estimate](docs/plans/PLAN.md#runs-until-the-release) goes step by step. The first step is 50 runs
+  - Read the usage page before and after that step: the trial could not record it
+- [ ] **OWN-17** Make a signed-in Codex available for TST-8, or accept a release without that trial. *After:* nothing. *Holds up:* TST-8
 
 ## Stage 1: skeleton
 
-- [x] **PKG-1** Repository files. *After:* OWN-1. *Files:* `LICENSE`, `PRIVACY.md`, `SECURITY.md`, `CONTRIBUTING.md`, `CHANGELOG.md`, `AGENTS.md`, `.gitignore`
-  - [x] Put the lane rules and the writing rules into `AGENTS.md`
-  - *Done when:* the files are there, and their links resolve
-- [x] **PKG-2** Placeholder plugin. *After:* OWN-1. *Files:* `.claude-plugin/`, `.agents/`, `plugins/archtopia/`
-  - [x] Two marketplace files, two `plugin.json` files (version 0.x) with the listing links, icon, README, license
-  - [x] Three placeholder skills, with one file at every depth that the layout uses
-  - *Done when:* `claude plugin validate` passes
-- [x] **PKG-3** Test the layout in Claude Code and `npx skills add`. *After:* TST-11. *Files:* `docs/audits/layout-test.md`
-  - [x] Installing, and every path between the skills, without a model: [record](docs/audits/layout-test.md)
-  - [x] A model reads the file in Claude Code: shown by the [usage trial](docs/audits/usage-trial.md)
-  - [x] The same with an install by `npx skills add`: all 11 files read
-  - *Done when:* the second skill quotes a file of the first in both; the result of `npx skills add` without a folder address is recorded
-- [x] **PKG-4** CI and package checks. *After:* PKG-2. *Files:* `.github/workflows/checks.yml`, `tools/check_package.py`, `tests/package/`
-  - [x] Check file count and size, names, symlinks, UTF-8, LF, front matter, paths out of the folder, secrets
-  - [x] Run on Linux and Windows; pin actions to commit SHAs; run every folder under `tests/` with the packages that it asks for, so that no other lane edits this workflow
-  - *Done when:* CI is green, and each check has failed once on a deliberate fault
-- [x] **TST-1** Test runner. *After:* PKG-4. *Files:* `tools/run_evals.py`, `tests/run_evals/`, `tests/evals/suites.json`, `tests/evals/choice/`
-  - [x] Copy the plugin and the chosen cases to a temporary folder and start `claude plugin eval`; keep its report local
-  - [x] Choose by category, suite, stack, pattern or changed files; print the number of runs first, and refuse more than allowed
-  - [x] Check all case files in CI without a model: one category, one suite, known tags, and what has no case yet
-  - [x] Write down requests for the choice of skill: the old ones, new ones in a user's words, and some that need no skill
-  - [x] Write the three smoke cases; one of them reads a file of another skill
-  - *Done when:* the tests pass with a stand-in for `claude`, a dry run lists the ten cases of TST-11, and nothing is left inside the plugin folder. No model runs here
-- [ ] **TST-11** Usage trial (**runs models**). *After:* TST-1, OWN-2. *Files:* `docs/audits/usage-trial.md`
-  - [x] Start with one of the ten, `smoke-review`: it shows whether signing in and reading the tokens work. Go on only then
-  - [x] One model, ten cases, once each, with the plugin only: the three smoke cases, five plain requests, two that need no skill
-  - [ ] Bassem's reading of the plan's usage
-  - [x] Repeat the five cases that ran without their files
-  - *Done when:* tokens, time and result per case are recorded, with the plan's usage before and after as Bassem reads it, and an estimate for smoke, sanity and regression
 - [ ] **ENT-1** Descriptions (**runs models**). *After:* OWN-16. *Files:* `S/*/SKILL.md#description`
   - [ ] Say in `architecture-design` that it builds the architecture from existing code, finished or not
   - [ ] Start from the wording of arch-skills 0.5.3; tune it on the placeholder skills, which show the same names and descriptions
@@ -99,10 +74,6 @@ OWN-1 closed this stage.
   - *Needs:* a signed-in Codex, so probably Bassem's computer
   - [ ] Plain requests for design, review and readiness, some about existing code, and some that need no skill
   - *Done when:* the skill that Codex picks is recorded for each request. What fails goes to Bassem before the descriptions and the reverse engineering text are finished
-- [x] **EXA-1** Write the [examples](docs/plans/PLAN.md#examples): request, input files, and what a good answer contains. No model. *After:* OWN-1. *Files:* `examples/`, `tests/examples/`
-  - *Done when:* every specialist, every group of the catalog, each stack and each state of code is in at least one example, a check keeps that right, and no input file gives the findings away
-- [x] **WEB-1** Page for archtopia.dev. *After:* PKG-1. *Files:* `site/`
-  - *Done when:* install steps, privacy policy and support are on it, and it opens from the file
 
 ## Stage 2: move
 
@@ -130,17 +101,10 @@ CAT-1 and ENT-2 are the scripted moves. They change no wording that needs judgme
   - [ ] Links and anchors, diagram sources, and a list of words that must go: install commands, script names, old skill names, `package-catalog.json`, dropped files, required hashes
   - [ ] HTML comments in the text of a skill, because hidden instructions are not allowed; examples in code blocks may keep theirs
   - *Done when:* it reports every place per folder. It does not block yet, so each lane can work off its own list
-- [x] **TST-2** Optional tools. *After:* PKG-4. *Files:* `tools/evaluate/`, `tests/evaluate/`
-  - [x] Evaluation and decision math with their tests, from arch-skills
-  - *Done when:* the tests pass on Linux and Windows, and the README says how to install `jsonschema`
-- [x] **REV-1** Example code at three stages. *After:* PKG-4. *Files:* `tests/evals/reverse/`
-  - [x] One small system as three folders: finished, half built, early skeleton. With a database, messages between two services, deployment files, and a document that contradicts the code: the old trial had none of these
-  - [x] In the half-built one: a stub, a part that nothing calls, a part that only the README names, and a call to a file that is not there
-  - *Done when:* for each folder the expected parts and links, each with both marks, are committed before any run, in a place that the run does not see
 
 ## Stage 3: content
 
-- [ ] **SPC-1** Pilot: `arch-security`. *After:* CAT-2, CAT-4, PKG-5. *Files:* `L/specialists/arch-security/`
+- [ ] **SPC-1** Pilot: `arch-security` (**runs models**). *After:* CAT-2, CAT-4, PKG-5, OWN-16. *Files:* `L/specialists/arch-security/`
   - [ ] Point to `by-skill.md`, use the records without hashes, clear the list of the text check, check dated facts
   - *Done when:* the text check is clean, one review and one design question cite the right controls, and a short recipe for the others stands in the pull request
 - [ ] **SPC-2** compliance, governance, ai. *After:* OWN-6. *Files:* `L/specialists/arch-compliance/`, `L/specialists/arch-governance/`, `L/specialists/arch-ai/`
@@ -154,7 +118,7 @@ CAT-1 and ENT-2 are the scripted moves. They change no wording that needs judgme
 - [ ] **REV-2** Rewrite `arch-reverse` for code at any stage. *After:* PKG-5, REV-1. *Files:* `L/specialists/arch-reverse/`
   - [ ] The two marks, the layout of the result and the rules in the [plan](docs/plans/PLAN.md#reverse-engineering-for-code-at-any-stage), and the ten proposals of the old trial
   - *Done when:* the text check is clean, each of the ten proposals is in or refused with a reason, and the text says what to deliver for finished code, half-built code and an early skeleton
-- [ ] **REV-3** Run the three examples (**runs models**). *After:* REV-2, ENT-3, OWN-16. *Files:* `docs/audits/reverse-trial.md`, `tests/evals/reverse/`
+- [ ] **REV-3** Run the three examples (**runs models**). *After:* REV-2, ENT-3. *Files:* `docs/audits/reverse-trial.md`, `tests/evals/reverse/`
   - [ ] The tool reads only folders inside a case, so write case folders that hold a copy of each project. Tag them `arch-reverse`: it is the last specialist without a case
   - [ ] With and without the plugin, asking in a user's words and not naming the stage
   - *Done when:*
@@ -162,7 +126,7 @@ CAT-1 and ENT-2 are the scripted moves. They change no wording that needs judgme
     - Half built: the stub, the unused part, the README-only part and the missing file each carry the right mark, and none is shown as built
     - Early skeleton: the result names what exists and the open questions, and invents no part
     - All three: each part and link cites its place in the files
-- [ ] **ENT-3** `architecture-design` and the framework. *After:* CAT-2, CAT-4, PKG-5. *Files:* `L/SKILL.md`, `L/references/`, `L/assets/`, `L/framework/`, `tests/evals/choice/smoke-design/`, `tests/evals/choice/smoke-readiness/`
+- [ ] **ENT-3** `architecture-design` and the framework (**runs models**). *After:* CAT-2, CAT-4, PKG-5, OWN-16. *Files:* `L/SKILL.md`, `L/references/`, `L/assets/`, `L/framework/`, `tests/evals/choice/smoke-design/`, `tests/evals/choice/smoke-readiness/`
   - [ ] Leave `project-schema.json` as it is: each change makes earlier reports stale
   - [ ] List the 33 specialists with their paths near the top; go straight to one when the request is for one
   - [ ] Replace script steps and hashes in the workflow, the records and the checkpoint templates
@@ -180,14 +144,13 @@ CAT-1 and ENT-2 are the scripted moves. They change no wording that needs judgme
   - *Done when:* the cases of TST-3 pass (**runs models**)
 - [ ] **CAT-5** `calm.md`. *After:* CAT-1. *Files:* `L/catalog/calm.md`, `docs/audits/calm-addresses.md`
   - [ ] Try how control addresses resolve, with and without a pattern, and write down the folder to run from
+  - [ ] Found on 2026-12-31 with `calm` 1.78.0 and 1.78.2: a relationship of the type `options` makes `calm validate` stop with an error when no pattern is given, and a requirement on a host that is not allowed fails. So for ArchTeller add a flow, not a choice, and keep the requirement files in the project
   - [ ] Steps to write, mark and validate a CALM file; one composite pattern for a design with several (decision 17); decorators on request (decision 16)
   - [ ] Handover to ArchTeller, with Mermaid as the fallback
   - *Done when:* a file written by these steps passes `calm validate --strict`
-- [ ] **CAT-6** The four CALM cases (**runs models**). *After:* CAT-5, ENT-3, OWN-16. *Files:* `tests/evals/calm/`, `tools/run_evals.py`, `tests/run_evals/`
+- [ ] **CAT-6** The four CALM cases (**runs models**). *After:* CAT-5, ENT-3. *Files:* `tests/evals/calm/`, `tools/run_evals.py`, `tests/run_evals/`
   - [ ] These cases write files and call `calm`. The runner refuses such cases today, so add a narrow permission for them
   - *Done when:* no CLI, valid file, broken file, and file edited after validation each leave the right status
-- [x] **TST-3** Evaluation cases. *After:* TST-1. *Files:* `tests/evals/readiness/`
-  - *Done when:* the 52 old cases are rewritten or dropped with a reason, and the expected answers are committed before ENT-5 runs them
 - [ ] **TST-4** Review examples. *After:* CAT-1. *Files:* `tests/evals/review/`
   - *Done when:* both example systems have expected results by control and method rule, written by hand from the rule texts
 - [ ] **TST-5** Compare the model's count with the tool on one example (**runs models**). *After:* ENT-5. *Files:* `docs/audits/count-comparison.md`
@@ -196,11 +159,9 @@ CAT-1 and ENT-2 are the scripted moves. They change no wording that needs judgme
 - [ ] **TST-6** Trial cases. *After:* TST-1, OWN-8. *Files:* `tests/evals/trial/`, `docs/audits/trial-plan.md`
   - [ ] One design task, one CALM file, the real system, and direct requests such as "review my threat model"; take the first two from the [examples](docs/plans/PLAN.md#examples) `online-shop` and `clinic-booking`, and add `half-built-project`
   - *Done when:* requests, expected results and the way to judge them are committed before any run
-- [x] **TST-10** Cases by area. *After:* TST-1. *Files:* `tests/evals/areas/`
-  - [x] The seven [area suites](docs/plans/PLAN.md#test-categories-and-suites), about four cases each, with stack and pattern tags; the old scenarios are raw material
-  - *Done when:* every specialist of the areas, every stack and every pattern group has a case, expected results are committed before any run, and most cases are graded without a model
 - [ ] **WEB-2** Listing text. *After:* ENT-1. *Files:* `docs/listing.md`, `plugins/archtopia/README.md`
   - [ ] Three example prompts, answers for the form, the two optional tools, and a note on the overlap with the old listing
+  - [ ] The [fields for OpenAI](docs/plans/PLAN.md#codex): name and subtitle of at most 30 characters, long description, category, up to three prompts of at most 128 characters
   - [ ] Show how to call each skill by name, and the marketplace of this repository for updates
   - *Done when:* every claim matches what a skill does
 - [ ] **PKG-6** Make the text checks block. *After:* SPC-2, SPC-3, SPC-4, SPC-5, SPC-6, SPC-7, SPC-8, REV-2, ENT-3, ENT-4, ENT-5, CAT-5. *Files:* `tools/check_text.py`, `tests/text/`
@@ -217,7 +178,7 @@ CAT-1 and ENT-2 are the scripted moves. They change no wording that needs judgme
   - [ ] Measure the first three large cases and report before the rest; then one suite at a time
   - [ ] Once with and once without the plugin; three times where they differ or fail; a second, small model for the smoke and choice cases and what failed
   - *Done when:* better, same or worse is recorded for each case, with the number of runs and the tokens
-- [ ] **TST-8** Trial in Codex: which skill it picks from names alone, and a small set of cases. *After:* PKG-7, TST-6. *Files:* `docs/audits/trial-codex.md`
+- [ ] **TST-8** Trial in Codex: which skill it picks from names alone, and a small set of cases. *After:* PKG-7, TST-6, OWN-17. *Files:* `docs/audits/trial-codex.md`
   - [ ] Include requests about existing code: finished, half built and barely started
   - *Needs:* a signed-in Codex, so probably Bassem's computer
   - *Done when:* the skill picked is recorded for each request. If names alone do not work, "three skills or 36" goes back to Bassem. If only the requests about existing code fail, the question is a fourth skill
@@ -234,12 +195,17 @@ CAT-1 and ENT-2 are the scripted moves. They change no wording that needs judgme
 ## Stage 5: publish
 
 - [ ] **WEB-3** Put the page online. *After:* WEB-2, OWN-9. *Files:* `site/`
+  - [ ] Put the support address of OWN-9 on both pages
   - *Done when:* the page, the privacy policy and the support address open over HTTPS
-- [ ] **EXA-3** ArchTeller draws the approved shop design, and the page links to the examples. *After:* EXA-2, WEB-3. *Files:* `examples/README.md`, `site/`
+- [ ] **EXA-3** ArchTeller draws the approved shop design, and the page links to the examples. *After:* EXA-2, PKG-9. *Files:* `examples/README.md`, `site/`
   - *Needs:* Bassem's yes for the change in ArchTeller, which is made there
   - *Done when:* both repositories name each other's half, with the commit of the copied file
-- [ ] **PKG-9** Release 1.0.0. *After:* OWN-10, WEB-3. *Files:* `CHANGELOG.md`, `README.md`, `plugins/archtopia/.claude-plugin/plugin.json`, `plugins/archtopia/.codex-plugin/plugin.json`
-  - [ ] Set the version, check the listing links, write the changelog, tag
+- [ ] **PKG-9** Release 1.0.0. *After:* OWN-10, WEB-3. *Files:* `CHANGELOG.md`, `README.md`, `CONTRIBUTING.md`, `PRIVACY.md`, `SECURITY.md`, `site/`, `.claude-plugin/marketplace.json`, `.agents/plugins/marketplace.json`, `plugins/archtopia/.claude-plugin/plugin.json`, `plugins/archtopia/.codex-plugin/plugin.json`, `tools/check_package.py`, `tests/package/`
+  - [ ] Set the version and write the changelog
+  - [ ] Take "in preparation", "placeholder" and "under construction" out of both `plugin.json` files, both marketplace files, the page and the root documents
+  - [ ] Point the listing links to the page, the privacy policy and the support address of OWN-9, in all files the same. The directory may read them only once
+  - [ ] Add the `interface` block that OpenAI requires to the Codex manifest, with the text of WEB-2 and the icon, and let the package check demand it
+  - [ ] Tag. If a session may not push a tag, Bassem does
   - *Done when:* installs from the tag work in Claude Code, Codex and with `npx skills add`
 
 Only if the directory refuses the size: Bassem decides on the small version, and a script builds its tag.
@@ -248,3 +214,22 @@ Only if the directory refuses the size: Bassem decides on the small version, and
 
 - [ ] **RET-1** Add the note to both old repositories, but not to the live edition. *After:* OWN-11 and the acceptance. *Files:* their READMEs
 - [ ] **RET-2** Move or close their open items. *After:* OWN-11 and the acceptance. *Files:* their `TODO.md`
+
+## Done
+
+Merged packages, one line each. Their details are in the pull requests, and what is in the release goes to the changelog.
+
+- [x] **OWN-1** The plan is confirmed as final
+- [x] **OWN-2** The usage trial is allowed
+- [x] **PKG-1** Repository files. Pull request 1
+- [x] **PKG-2** Placeholder plugin. Pull request 2
+- [x] **PKG-3** Layout test in Claude Code and with `npx skills add`: [record](docs/audits/layout-test.md). Pull request 4
+- [x] **PKG-4** CI and package checks. Pull request 5
+- [x] **TST-1** Test runner. Pull requests 8 and 9
+- [x] **TST-2** Optional tools for evaluation and decision math. Pull request 6
+- [x] **TST-3** Cases for `architecture-readiness`. Pull request 10
+- [x] **TST-10** Cases by area. Pull request 11
+- [x] **TST-11** Usage trial: [report](docs/audits/usage-trial.md). The share of the plan's limits was not read; OWN-16 catches up on it
+- [x] **REV-1** Example code at three stages for reverse engineering. Pull request 7
+- [x] **EXA-1** Twelve [examples](examples/README.md), without answers. Pull request 12
+- [x] **WEB-1** Page for archtopia.dev. Pull request 3

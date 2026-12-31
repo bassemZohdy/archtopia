@@ -1,6 +1,6 @@
 # ADR-0001: One repository, one text-only plugin
 
-- **Status:** Accepted (Bassem, 2026-12-30), except the exact layout, which is proposed.
+- **Status:** Accepted (Bassem, 2026-12-30). The parts marked *Proposed* became final with the plan, the same day.
 - **Date:** 2026-12-30
 
 ## Context

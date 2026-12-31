@@ -7,7 +7,7 @@ Date: 2026-12-30. Work package: TST-11 in the [TODO](../../TODO.md). Allowed by 
 - **Ten runs, all passed.** Model: Claude Sonnet 5.6, in Claude Code 2.1.358, with the plugin only, on the placeholder plugin 0.1.0 at commit `ddb9a5a`.
 - **All ten together:** 359,475 tokens in, of these 287,741 from the cache; 8,593 tokens out; 74 seconds. At list price that is about 0.41 USD. A subscription is not billed that way.
 - **Five cases ran without their example files,** so their tokens are too low. They were repeated in a [second round](#second-round-six-runs).
-- **Share of the plan's limits:** not known yet. The tool does not report it; Bassem reads it on his usage page.
+- **Share of the plan's limits:** unknown. The tool does not report it, and nobody read the usage page before and after. The next allowed runs catch up on it.
 
 | Case | Asked for | Skill used | Tokens in | From cache | Out | Seconds |
 | --- | --- | --- | --- | --- | --- | --- |

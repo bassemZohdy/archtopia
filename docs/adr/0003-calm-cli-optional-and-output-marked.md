@@ -1,6 +1,6 @@
 # ADR-0003: The CALM CLI is optional, and output says whether it was validated
 
-- **Status:** Optional CLI and marking accepted (agreed with Bassem, 2026-12-30). Form of the mark proposed.
+- **Status:** Accepted (agreed with Bassem, 2026-12-30). The parts marked *Proposed* became final with the plan, the same day.
 - **Date:** 2026-12-30
 
 ## Context

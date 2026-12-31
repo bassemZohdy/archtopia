@@ -8,10 +8,11 @@ Archtopia is under construction. The [plan](docs/plans/PLAN.md) is final, and th
 | --- | --- |
 | `plugins/archtopia/` | The product: skills and catalog. What is edited there is what ships |
 | `tools/`, `tests/` | Checks, index generator, optional helpers and test cases |
+| `examples/` | Requests with input files, and what a good answer contains |
 | `docs/` | Plan, studies, decision records, audits |
 | `site/` | The page for archtopia.dev |
 
-Some of these folders come with later work packages. The [full layout](docs/plans/PLAN.md#2-target-layout) is in the plan.
+The [full layout](docs/plans/PLAN.md#2-target-layout) is in the plan.
 
 ## Propose a change
 
