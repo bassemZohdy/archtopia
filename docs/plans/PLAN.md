@@ -19,7 +19,7 @@ One repository and one plugin that let an agent design and review architectures,
 - The CALM CLI is optional. With it, a skill runs `calm validate`; without it, the model reads the catalog as plain references.
 - ArchTeller stays in its own repository and is used as a renderer when it is installed.
 - The `calm-common` npm package is not carried over as it is. Plain files come first.
-- arch-skills and arch-clam stay unchanged until the plugin is accepted. Then they get a note and are archived.
+- arch-skills and arch-clam stay unchanged until the plugin is accepted. Then arch-skills gets a note and is archived. arch-clam, now called arch-calm, is copied here with its history and then deleted ([section 8](#8-retiring-the-old-repositories)).
 
 **Not in this plan:** a web application, an MCP server, hooks, new controls or patterns, and new skills.
 
@@ -217,7 +217,7 @@ Work runs in **lanes** that own separate folders, so several sessions can work a
 | 3. Content | Catalog guide, three entry points, 33 specialists, tests | The skills work with no Python or Node installed; no text names a script, an old skill name or a dropped file; the evaluation cases and the four CALM cases pass |
 | 4. Trial | Catch up with the old repositories, recheck dated facts and links, then the [trial](#the-trial) in Claude Code and Codex | Results recorded; Bassem approves the release |
 | 5. Publish | Section 7 | The Claude directory lists Archtopia |
-| 6. Retire | Section 8 | Both old repositories are archived |
+| 6. Retire | Section 8 | arch-skills is archived, and arch-calm is deleted after its copy here is checked |
 
 Stage 1 tests the path between two skills before anything moves, because the whole layout rests on it and the old repositories record no test of it. If a host fails, the layout is settled again first.
 
@@ -344,7 +344,28 @@ Bassem asked for a job that looks at trusted websites every night, finds what is
 - **When step 2 may start:** after the specialists have their text, because today it would only compare news with placeholders. It pauses from the content freeze (PKG-7) to the release.
 - **Limits of step 2:** one model run a night, five articles per run, eight runs a month, and no new run while one of its pull requests is open. These runs are not part of the [runs until the release](#runs-until-the-release), but they use the same limit of the account.
 - **Why step 2 needs its own yes:** it would put the login of a subscription, or an API key, as a secret into a public repository. arch-skills has a weekly job that could use GitHub's own models without such a secret, but that part never ran. Whether these models are still offered and good enough is not checked; the report after two weeks does that.
-- An official source can justify a change. A single article in a blog cannot.
+
+**Which sources.** Bassem, 2026-12-31: news about architecture and AI comes almost every day now, so the list may grow beyond standards. It stays a list of trusted sources in [`sources.json`](../../tools/watch/sources.json), where a person adds or drops them. There are three kinds:
+
+| Kind | Examples | What it can do |
+| --- | --- | --- |
+| Official | NIST, OWASP, FINOS CALM, a vendor about its own product | Justify a change |
+| News and research | InfoQ, Gartner | Point to a topic. A change still needs an official source, or several independent ones |
+| Community | X | Only point to a topic. Never justifies a change |
+
+The candidates, looked at on 2026-12-31:
+
+- **InfoQ** has a feed for architecture and design, with about two entries a day. Its terms do not allow copying whole articles.
+- **Gartner** offers a feed of its press releases, but its terms of use forbid robots that access or monitor the website. So it stays out until Bassem has read the terms or has permission. The research itself is behind a contract.
+- **X** may be searched only for chosen keywords or hashtags, never scanned in general. According to several guides, search needs a key and costs about 0.005 US dollars per post read; X's own price page could not be read. A key would be a secret, so X waits for the same yes as step 2.
+
+The report of 2027-01-14 names more sites that publish often about architecture and AI and can be trusted, each with reasons: who writes, how often, whether there is a feed, and what the terms allow.
+
+**One topic, one analysis.** When several sources or articles cover the same topic, they are analysed once, together. The script joins what has the same link, or the same standard and version. The model joins the rest before it analyses anything. A topic that was already analysed comes back only when an article adds something new.
+
+**More news needs a new look at the limits.** They were set for standards that change a few times a year. With daily news, eight runs a month are about two a week, so topics are collected in between. The report proposes whether that is enough, and whether the five counts articles or topics.
+
+**Working data** may use several folders on the branch `watch-state`: `state/` for what was seen, `news/` for what was new, `topics/` for what was joined and decided, and `reports/`. The branch is public, so it holds titles, links, dates and our own notes, never the text of an article. That text is kept only while a run needs it.
 
 ## 4. Loading only what is needed
 
@@ -568,10 +589,12 @@ Bassem asked again on 2026-12-31 that the repositories whose content went into A
 | Repository | What went into Archtopia | Cleanup |
 | --- | --- | --- |
 | arch-skills | The skills and the framework | Note, open items, scheduled jobs, delisting, archive |
-| arch-clam, renamed to [arch-calm](https://github.com/bassemZohdy/arch-calm) | The catalog | Note, open items, two merged branches, archive |
+| arch-clam, renamed to [arch-calm](https://github.com/bassemZohdy/arch-calm) | The catalog | Note, open items, copy with license and history, check, then **delete** |
 | ArchTeller | Nothing; it stays a product of its own ([ADR-0004](../adr/0004-archteller-stays-separate.md)) | None. Only check that it names no old repository |
 
-The files of this repository still say arch-clam. GitHub leads the old address to the new one, as long as nobody creates a repository with the old name. CAT-1 records the new address with the source commit.
+calm-learning is a separate project and has no part in this.
+
+The files of this repository still say arch-clam. GitHub leads the old address to the new one, as long as nobody creates a repository with the old name. CAT-1 records the new address with the source commit. After the deletion both addresses are dead, so nothing here may depend on them.
 
 The steps, in this order. The first one waits until the Claude directory lists Archtopia:
 
@@ -580,10 +603,19 @@ The steps, in this order. The first one waits until the Claude directory lists A
 3. Close or move open issues, pull requests and TODO items, and look for listings in other directories. This has to happen before the archive, because an archived repository can only be read.
 4. Stop what runs on a schedule in arch-skills: the weekly source audit, which opens issues, the weekly link check, and Dependabot.
 5. Wait 30 days ([decision 7](#10-decisions)). Then delist `solution-architecture-skills`. People who installed it stop getting updates, and their copy may be removed.
-6. Archive both repositories. Existing links and Git installs keep working; nothing can be pushed any more.
-7. In this repository, say in the README and in the plan that both are archived, and check every link to them.
+6. Archive arch-skills. Existing links and Git installs keep working; nothing can be pushed any more. It is not deleted, because people still install from it.
+7. In this repository, say in the README and in the plan what became of both, and check every link to them.
 
-**Archive, not delete.** The records of where the content came from point to commits in both repositories, and people still install from arch-skills.
+**arch-calm is deleted, not archived** (Bassem, 2026-12-31). It has no listing, so it does not wait for the 30 days. But a deletion comes only after all of this is true:
+
+1. The Claude directory lists Archtopia.
+2. The catalog is here, and identical to the last commit of arch-calm, except for changes that were made on purpose.
+3. The license is here. Both repositories use the same MIT text with the same copyright line; the copy is checked again on that day.
+4. The full history is here, on the branch `history/arch-calm`, with the same commit IDs. On 2026-12-31 it had 12 commits and less than half a megabyte. Nobody merges this branch or deletes it, and it does not come with the plugin.
+5. The descriptions of its pull requests are saved, because they are not part of the Git history.
+6. Every record of where content came from points to that branch, and no file here needs the old address.
+
+Then **Bassem** deletes it on GitHub. GitHub can [restore a deleted repository](https://docs.github.com/en/repositories/creating-and-managing-repositories/restoring-a-deleted-repository) for 90 days, unless it belongs to a network of forks.
 
 If the directory refuses Archtopia, the old repositories stay as they are. Fix and resubmit, or bring the question back to Bassem.
 
@@ -638,6 +670,7 @@ If the directory refuses Archtopia, the old repositories stay as they are. Fix a
 | 21 | Test organisation | Categories such as smoke, sanity and regression, and suites, for example by stack and by pattern | [Test categories and suites](#test-categories-and-suites). The split itself was a proposal, and the runner is built on it |
 | 22 | Examples | Examples that cover most of the plugin, in step with ArchTeller where both show the same system. First eight, then four more for gaps in the coverage. Written without model runs | [Examples](#examples) |
 | 23 | News from trusted websites | A nightly job that finds what is new and proposes a change only when one is needed. First only the part without a model, for two weeks. Its pull requests are never merged automatically; only Bassem confirms them (2026-12-31) | [Nightly look at the sources](#nightly-look-at-the-sources) |
+| 24 | arch-calm, the former arch-clam | Deleted instead of archived, after Archtopia is listed and holds a checked copy of the catalog, the license and the history. Bassem deletes it. calm-learning is not part of the cleanup (2026-12-31) | [Section 8](#8-retiring-the-old-repositories) |
 
 The 17 method rules are RULE-002 to 005, 008, 009, 014, 018 to 020, 032, 033, 036, 037 and 040 to 042. The 5 candidates are RULE-010, 015, 025, 030 and 039. For the review of the wording, start with RULE-018, which confused two trial runs, and then the other seven that rest only on the old repository's own notes: RULE-019, 020, 032, 033 and 040 to 042 (lesson 14).
 
@@ -648,8 +681,8 @@ Bassem wrote "go with suggested options". These follow the recommendation on tha
 | # | Decision | Applied |
 | --- | --- | --- |
 | 6 | When to write CALM | On request, or when the project already has CALM files. Otherwise offer it once at the end of a design |
-| 7 | Old listing | Stays 30 days after acceptance, then delist and archive |
-| 8 | Git history | Copy the files and name the source commit |
+| 7 | Old listing | Stays 30 days after acceptance, then delist and archive arch-skills |
+| 8 | Git history | Copy the files and name the source commit. Changed for arch-calm on 2026-12-31: its history is kept here, because the repository is deleted |
 | 9 | 32 "awesome architecture" link lists | Dropped: community links, not evidence |
 | 10 | OpenAI's directory | Submit after the Claude listing, under Bassem's individual identity |
 | 11 | npm package for the catalog | Plain files only. If a project uses `calm-common` today, it stays on 0.2.0 |

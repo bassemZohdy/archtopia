@@ -22,10 +22,10 @@ Work packages for the [plan](docs/plans/PLAN.md). The plan is final since 2026-1
 | **NAM** names, blocks nothing | `docs/audits/codex-names.md` | 1 | | | | |
 | **TST** tests and tools | `tests/evals/`, `tools/evaluate/` | | | 4, 5, 6 | 7, 8, 9 | |
 | **EXA** examples, blocks nothing | `examples/`, `tests/examples/` | | | | 2 | 3 |
-| **WCH** nightly look at the sources, blocks nothing | `tools/watch/`, `tests/watch/` | 2 | | 3 | | |
+| **WCH** nightly look at the sources, blocks nothing | `tools/watch/`, `tests/watch/` | 2, 4 | | 3 | | |
 | **WEB** page and listing | `site/`, `docs/listing.md` | | | 2 | | 3 |
-| **RET** old repositories | arch-skills, arch-clam | | | | | 1, 2, 3 |
-| **OWN** Bassem | Decisions, accounts, reading | 3, 4, 8, 9, 15, 16, 17, 18 | 5 | 6, 7 | 10 | 11 to 14 |
+| **RET** old repositories | arch-skills, arch-calm | | | | | 1, 2, 3, 4 |
+| **OWN** Bassem | Decisions, accounts, reading | 3, 4, 8, 9, 15, 16, 17, 18 | 5 | 6, 7 | 10 | 11 to 14, 19 |
 
 **The longest chain** decides when the plugin can be submitted, so keep it moving before anything else. What is left of it:
 OWN-3 and OWN-4 → ENT-2 → PKG-5 → SPC-1 → OWN-6 → SPC-2 to SPC-8 → PKG-6 → PKG-7 → TST-7 to TST-9 → PKG-8 → OWN-10 → PKG-9 → OWN-11. OWN-16 stands beside it from the start, because the merges need runs.
@@ -55,7 +55,7 @@ Listed first because the lanes wait for them. **Holds up** says what stands stil
 - [ ] **OWN-12** Submit to OpenAI's directory. Start its identity check early. *After:* OWN-11
   - Before that, try the released plugin in ChatGPT, on a computer and on a phone: the directory is shared by ChatGPT and Codex, and its rules ask for both
 - [ ] **OWN-13** Delist `solution-architecture-skills`, 30 days after acceptance. *After:* RET-1
-- [ ] **OWN-14** Archive arch-skills and arch-clam, which is now called arch-calm. Delete the two merged branches of arch-calm before. *After:* OWN-13, RET-2. *Holds up:* RET-3
+- [ ] **OWN-14** Archive arch-skills. *After:* OWN-13, RET-2. *Holds up:* RET-3
 - [ ] **OWN-15** In the repository settings, turn on "Automatically delete head branches" and "Private vulnerability reporting". *After:* OWN-1. *Holds up:* nothing; until then Bassem deletes merged branches by hand, because sessions may not
   - Seen on 2026-12-31: both are off. `SECURITY.md` sends people to the second one
   - Give the repository a description, topics and the address of the page: today the description is only "Archtopia"
@@ -63,7 +63,10 @@ Listed first because the lanes wait for them. **Holds up** says what stands stil
   - The [estimate](docs/plans/PLAN.md#runs-until-the-release) goes step by step. The first step is 50 runs
   - Read the usage page before and after that step: the trial could not record it
 - [ ] **OWN-17** Make a signed-in Codex available for TST-8, or accept a release without that trial. *After:* nothing. *Holds up:* TST-8
-- [ ] **OWN-18** Decide whether a model analyses the news that the nightly job finds, with which login and how many runs. *After:* WCH-2. *Holds up:* WCH-3
+- [ ] **OWN-18** Decide which sources join the list, and whether a model analyses the news that the nightly job finds, with which login and how many runs. *After:* WCH-2. *Holds up:* WCH-4
+  - Gartner: its terms of use forbid robots. Read them, or leave it out. X: needs a paid key
+- [ ] **OWN-19** Delete arch-calm, the former arch-clam, on GitHub. *After:* RET-4. *Holds up:* RET-3
+  - Only when the pull request of RET-4 says that every condition in the [plan](docs/plans/PLAN.md#8-retiring-the-old-repositories) is true
 
 ## Stage 1: skeleton
 
@@ -79,6 +82,13 @@ Listed first because the lanes wait for them. **Holds up** says what stands stil
 - [ ] **WCH-2** Report after two weeks of nights, from 2027-01-14. *After:* WCH-1. *Files:* `docs/audits/nightly-sources.md`
   - *Done when:* it says how many nights had news, how many items could matter for the content, and which sources failed or only made noise
   - [ ] What the model step would need: how many runs a month, and whether GitHub's own models are good enough, which need no secret
+  - [ ] A deep look for more sites that publish often about architecture and AI and can be trusted, InfoQ first. For each: who writes, how often, feed, terms, kind of source, and a reason
+  - [ ] How often several sources had the same topic, and whether the limits still fit when news comes every day
+- [ ] **WCH-4** Kinds of sources, joined topics and folders, without a model. *After:* OWN-18. *Files:* `tools/watch/`, `tests/watch/`, `.github/workflows/watch.yml`
+  - [ ] The sources that Bassem chose, each marked as official, news or community
+  - [ ] Join entries with the same link, or the same standard and version, across sources
+  - [ ] Folders on the branch `watch-state`; what was seen so far moves along
+  - *Done when:* the same news from two sources is one topic in a test, nothing seen before counts as new after the move, and no text of an article is on the branch
 
 ## Stage 2: move
 
@@ -171,9 +181,9 @@ CAT-1 and ENT-2 are the scripted moves. They change no wording that needs judgme
   - *Done when:* every claim matches what a skill does
 - [ ] **PKG-6** Make the text checks block. *After:* SPC-2, SPC-3, SPC-4, SPC-5, SPC-6, SPC-7, SPC-8, REV-2, ENT-3, ENT-4, ENT-5, CAT-5. *Files:* `tools/check_text.py`, `tests/text/`
   - *Done when:* the list of open places is empty, and CI fails on a new one
-- [ ] **WCH-3** Model step and pull requests, only with Bassem's yes (**runs models**). *After:* OWN-18, PKG-6. *Files:* `tools/watch/`, `tests/watch/`, `.github/workflows/watch.yml`
+- [ ] **WCH-3** Model step and pull requests, only with Bassem's yes (**runs models**). *After:* WCH-4, PKG-6. *Files:* `tools/watch/`, `tests/watch/`, `.github/workflows/watch.yml`
   - *Blocks nothing.* The release does not wait for it, and it pauses from PKG-7 to the release
-  - *Done when:* the limits in the [plan](docs/plans/PLAN.md#nightly-look-at-the-sources) are in the workflow, a page that tries to give orders changes nothing in a test, and a night without need opens no pull request
+  - *Done when:* the limits in the [plan](docs/plans/PLAN.md#nightly-look-at-the-sources) are in the workflow, a page that tries to give orders changes nothing in a test, two articles on one topic lead to one analysis, and a night without need opens no pull request
 
 ## Stage 4: trial
 
@@ -228,7 +238,11 @@ What each repository needs, and why in this order: [plan](docs/plans/PLAN.md#8-r
   - [ ] Stop the weekly source audit, the weekly link check and Dependabot in arch-skills
   - [ ] Check that ArchTeller names no old repository
   - *Done when:* nothing is open in either repository, and nothing runs there on a schedule
-- [ ] **RET-3** Say here that both are archived, and check every link to them. *After:* OWN-14. *Files:* `README.md`, `docs/plans/PLAN.md`
+- [ ] **RET-4** Copy what is left of arch-calm, and check the copy. *After:* RET-1, RET-2. *Files:* the branch `history/arch-calm`, `docs/sources/arch-calm.md`, `AGENTS.md`, and the source records in `L/catalog/`
+  - [ ] The six conditions in the [plan](docs/plans/PLAN.md#8-retiring-the-old-repositories), each with how it was checked
+  - [ ] A rule in `AGENTS.md` that nobody deletes or merges the branch
+  - *Done when:* a fresh clone of this repository alone has every commit of arch-calm, and a search finds no file here that needs the old address
+- [ ] **RET-3** Say here what became of both, and check every link to them. *After:* OWN-14, OWN-19. *Files:* `README.md`, `docs/plans/PLAN.md`
 
 ## Done
 
