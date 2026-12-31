@@ -2,7 +2,7 @@
 
 How Archtopia is used, from the request to what a good answer contains. The systems, people and figures are made up.
 
-**There are no answers yet.** The skills are still placeholders. Real answers follow when the skills are finished, with their date and the version of the plugin.
+**There are no real answers yet.** They follow when the skills are finished, with their date and the version of the plugin.
 
 | Example | You want to | Skill |
 | --- | --- | --- |
