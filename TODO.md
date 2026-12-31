@@ -90,8 +90,10 @@ Listed first because the lanes wait for them. **Holds up** says what stands stil
 CAT-1 and ENT-2 are the scripted moves. They change no wording that needs judgment.
 
 - [ ] **CAT-1** Import the catalog. *After:* PKG-3, OWN-3, OWN-4. *Files:* `tools/import_arch_clam.py`, `L/catalog/**/*.json`
+  - *Written, not merged:* draft pull request 18 waits for OWN-3 and OWN-4, then for three smoke runs
   - *Done when:* 104 controls, 26 patterns, 22 standards and the decorator examples are identical to the pinned commit, and the record of the source names the new address, arch-calm
 - [ ] **ENT-2** Import the skills. *After:* PKG-3, TST-2, OWN-3, OWN-4. *Files:* `tools/import_arch_skills.py`, `S/*/SKILL.md`, `S/*/references/`, `S/*/assets/`, `L/framework/`, `L/specialists/`, `tools/evaluate/data/project-schema.json`, `tests/evals/choice/smoke-design/`, `tests/evals/choice/smoke-readiness/`
+  - *Written, not merged:* draft pull request 19 waits for OWN-3 and OWN-4, then for three smoke runs
   - [ ] Copy `project-schema.json` byte for byte to `L/framework/`, then delete the copy in `tools/evaluate/data/`
   - [ ] Give the two smoke cases new words from the real files; a test fails until then
   - [ ] The steps listed in the [plan](docs/plans/PLAN.md#first-a-scripted-move-then-the-edits); keep the descriptions that are already here
