@@ -12,6 +12,7 @@ as Markdown. Exit code 0: done, also when single sources failed. 1: no source co
 
 import argparse
 import datetime
+import html
 import json
 import re
 import sys
@@ -155,7 +156,7 @@ def read_feed(data, source):
         name = " ".join((child_text(entry, "guid", "id") or link).split())[:500]
         if not name or name in entries:
             continue
-        entries[name] = {"title": clean(child_text(entry, "title")) or "(no title)",
+        entries[name] = {"title": clean(html.unescape(child_text(entry, "title"))) or "(no title)",
                          "link": link if allowed(link, hosts(source)) and re.fullmatch(r"[!-~]{1,500}", link) else "",
                          "date": day(child_text(entry, "published", "pubDate", "date", "updated"))}
         if len(entries) == MAX_ENTRIES:

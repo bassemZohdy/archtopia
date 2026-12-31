@@ -138,6 +138,10 @@ class Feeds(unittest.TestCase):
             handler.redirect_request(request, None, 302, "", {}, "https://evil.example/")
         self.assertIsNotNone(handler.redirect_request(request, None, 302, "", {}, "https://one.example/new"))
 
+    def test_a_title_that_is_escaped_twice(self):
+        entries = collect.read_feed(rss(("a", "Tips &amp;amp; Tactics", A[2], A[3])), SOURCE)
+        self.assertEqual(entries["a"]["title"], "Tips & Tactics")
+
     def test_dates(self):
         for text, wanted in (("2026-12-30T23:59:00Z", "2026-12-30"), (B[3], "2026-12-30"), ("soon", None), ("", None)):
             with self.subTest(text):

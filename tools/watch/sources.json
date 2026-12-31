@@ -14,12 +14,12 @@
     },
     {
       "id": "nist-news",
-      "name": "NIST cybersecurity news",
-      "url": "https://www.nist.gov/news-events/cybersecurity/rss.xml",
+      "name": "NIST information technology news",
+      "url": "https://www.nist.gov/news-events/information%20technology/rss.xml",
       "links": [
         "csrc.nist.gov"
       ],
-      "why": "Final publications have no feed of their own"
+      "why": "Announces final publications, which have no feed of their own"
     },
     {
       "id": "owasp-genai",
