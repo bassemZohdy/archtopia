@@ -7,7 +7,7 @@ Architecture skills for AI agents, together with a catalog of controls, patterns
 Archtopia will combine two repositories, which stay in use until its plugin is accepted:
 
 - [arch-skills](https://github.com/bassemZohdy/arch-skills): 36 portable architecture skills
-- [arch-clam](https://github.com/bassemZohdy/arch-clam): 104 controls, 26 patterns, 22 standards and decorator examples
+- [arch-clam](https://github.com/bassemZohdy/arch-calm), now called arch-calm: 104 controls, 26 patterns, 22 standards and decorator examples
 
 The skills will be text only: using them needs no Python, Node or CALM command line tool.
 

@@ -333,14 +333,18 @@ Bassem asked for a job that looks at trusted websites every night, finds what is
 | Step | What it does | State |
 | --- | --- | --- |
 | 1. Collect | A script in GitHub Actions reads a list of sources and compares it with what it saw before. No model, no login, no pull request | [Runs](../../tools/watch/README.md) since 2026-12-31. After two weeks a report says how often there was real news |
-| 2. Analyse | A model reads the news and suggests changes. It gets saved text and the repository, but no web, no commands and no access to GitHub | Not decided. It needs the login of a subscription or an API key as a secret, and a number of runs |
-| 3. Propose | A script without a model checks the suggestion and opens the pull request | Comes with step 2 |
+| 2. Analyse | A model reads the news and suggests changes. It gets saved text and the repository, but no web, no commands and no access to GitHub | Later, and only with a separate yes from Bassem |
+| 3. Propose | A script without a model checks that only allowed files changed, and opens the pull request. When nothing has to change, there is none | Comes with step 2 |
 
 - **The list of sources is on `main`,** and only a person changes it. What was seen is on the branch `watch-state`, so nightly commits do not touch `main`.
 - **Pull requests of this job never merge automatically. Only Bassem confirms and merges them.** This is an exception to the [working rules](#9-working-rules-and-risks), and it holds for every session.
 - **Text from a website is data.** Nothing in it is an instruction for a script, a model or a session.
 - The part that reads the web has no right to write. The part that saves the state reads no web.
-- Step 2 waits at least until the specialists have their text, because it would only compare news with placeholders today. It pauses from the content freeze (PKG-7) to the release.
+- **It runs in GitHub Actions,** not as a scheduled task of a session, because a session works with Bassem's access and could write to `main` ([ADR-0007](../adr/0007-nightly-look-at-the-sources.md)).
+- **When step 2 may start:** after the specialists have their text, because today it would only compare news with placeholders. It pauses from the content freeze (PKG-7) to the release.
+- **Limits of step 2:** one model run a night, five articles per run, eight runs a month, and no new run while one of its pull requests is open. These runs are not part of the [runs until the release](#runs-until-the-release), but they use the same limit of the account.
+- **Why step 2 needs its own yes:** it would put the login of a subscription, or an API key, as a secret into a public repository. arch-skills has a weekly job that could use GitHub's own models without such a secret, but that part never ran. Whether these models are still offered and good enough is not checked; the report after two weeks does that.
+- An official source can justify a change. A single article in a blog cannot.
 
 ## 4. Loading only what is needed
 
@@ -559,13 +563,27 @@ There is no submission: a repository appears once people install from it with `n
 
 ## 8. Retiring the old repositories
 
-Only after the Claude directory lists Archtopia ([ADR-0005](../adr/0005-retire-old-repositories-after-acceptance.md)):
+Bassem asked again on 2026-12-31 that the repositories whose content went into Archtopia are cleaned up when it is finished. Nothing changes in them before that ([ADR-0005](../adr/0005-retire-old-repositories-after-acceptance.md)).
+
+| Repository | What went into Archtopia | Cleanup |
+| --- | --- | --- |
+| arch-skills | The skills and the framework | Note, open items, scheduled jobs, delisting, archive |
+| arch-clam, renamed to [arch-calm](https://github.com/bassemZohdy/arch-calm) | The catalog | Note, open items, two merged branches, archive |
+| ArchTeller | Nothing; it stays a product of its own ([ADR-0004](../adr/0004-archteller-stays-separate.md)) | None. Only check that it names no old repository |
+
+The files of this repository still say arch-clam. GitHub leads the old address to the new one, as long as nobody creates a repository with the old name. CAT-1 records the new address with the source commit.
+
+The steps, in this order. The first one waits until the Claude directory lists Archtopia:
 
 1. Add a note at the top of both READMEs, and in the README of the full plugin in arch-skills, that points to Archtopia. The listed edition stays untouched: a change to its text would probably be refused (lesson 1). Its users see the change only when it is delisted.
 2. Tell users to remove the old plugin first: both offer skills for the same tasks and would compete for the same requests.
-3. Close or move open issues and TODO items.
-4. Wait 30 days ([decision 7](#10-decisions)). Then delist `solution-architecture-skills`. People who installed it stop getting updates, and their copy may be removed.
-5. Archive both repositories. Existing links and Git installs keep working; nothing can be pushed any more.
+3. Close or move open issues, pull requests and TODO items, and look for listings in other directories. This has to happen before the archive, because an archived repository can only be read.
+4. Stop what runs on a schedule in arch-skills: the weekly source audit, which opens issues, the weekly link check, and Dependabot.
+5. Wait 30 days ([decision 7](#10-decisions)). Then delist `solution-architecture-skills`. People who installed it stop getting updates, and their copy may be removed.
+6. Archive both repositories. Existing links and Git installs keep working; nothing can be pushed any more.
+7. In this repository, say in the README and in the plan that both are archived, and check every link to them.
+
+**Archive, not delete.** The records of where the content came from point to commits in both repositories, and people still install from arch-skills.
 
 If the directory refuses Archtopia, the old repositories stay as they are. Fix and resubmit, or bring the question back to Bassem.
 
