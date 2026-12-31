@@ -99,16 +99,20 @@ CAT-1 and ENT-2 are the scripted moves. They change no wording that needs judgme
   - [ ] The steps listed in the [plan](docs/plans/PLAN.md#first-a-scripted-move-then-the-edits); keep the descriptions that are already here
   - *Done when:* a second run changes nothing, and a comparison with the script-free live edition shows only the planned differences
 - [ ] **CAT-2** Indexes. *After:* CAT-1. *Files:* `tools/build_indexes.py`, `tests/indexes/`, `L/catalog/**/index.md`, `L/catalog/patterns/guidance.json`, `tests/evals/choice/smoke-review/`
+  - *Written, not merged:* draft pull request 21 waits for CAT-1, then for three smoke runs
   - [ ] Give that smoke case new words from the real index; a test fails until then
   - [ ] Move the pattern guidance from the Markdown table into JSON
   - [ ] Generate the main and group indexes; mark the 42 controls without a source "own rule"
   - *Done when:* the main index is under 12 KB, and CI fails on a stale or oversized index
 - [ ] **CAT-3** Catalog checks. *After:* CAT-1. *Files:* `tools/check_catalog.py`, `tests/catalog/`
+  - *Written, not merged:* draft pull request 20 waits for CAT-1
   - [ ] Port the JavaScript tests to Python; keep the CALM CLI for CI only
   - *Done when:* everything that is checked in arch-clam today is checked here, with the same results
 - [ ] **CAT-4** `by-skill.md`. *After:* CAT-1. *Files:* `L/catalog/by-skill.md`
+  - *Written, not merged:* draft pull request 22 waits for CAT-1, then for three smoke runs
   - *Done when:* it covers all 36 skills, and every ID and group in it exists, and it repeats that one task loads at most three groups
 - [ ] **PKG-5** Text checks. *After:* ENT-2. *Files:* `tools/check_text.py`, `tests/text/`, `.github/workflows/links.yml`
+  - *Written, not merged:* draft pull request 24 waits for ENT-2
   - [ ] Check outside links on a schedule; a blocked address counts as unknown
   - [ ] Links and anchors, diagram sources, and a list of words that must go: install commands, script names, old skill names, `package-catalog.json`, dropped files, required hashes
   - [ ] HTML comments in the text of a skill, because hidden instructions are not allowed; examples in code blocks may keep theirs
@@ -128,6 +132,7 @@ CAT-1 and ENT-2 are the scripted moves. They change no wording that needs judgme
 - [ ] **SPC-8** decision, doc: the two with the most templates. *After:* OWN-6. *Files:* `L/specialists/arch-decision/`, `L/specialists/arch-doc/`
   - *SPC-2 to SPC-8 are done when:* the text check is clean for their folders, and each specialist follows the recipe of the pilot
 - [ ] **REV-2** Rewrite `arch-reverse` for code at any stage. *After:* PKG-5, REV-1. *Files:* `L/specialists/arch-reverse/`
+  - *Written, not merged:* draft pull request 26 waits for PKG-5 and for the runs of OWN-20, because it changes a specialist. The pointer to `by-skill.md` is added once CAT-4 is merged
   - [ ] The two marks, the layout of the result and the rules in the [plan](docs/plans/PLAN.md#reverse-engineering-for-code-at-any-stage), and the ten proposals of the old trial
   - *Done when:* the text check is clean, each of the ten proposals is in or refused with a reason, and the text says what to deliver for finished code, half-built code and an early skeleton
 - [ ] **REV-3** Run the three examples (**runs models**). *After:* REV-2, ENT-3. *Files:* `docs/audits/reverse-trial.md`, `tests/evals/reverse/`
@@ -155,6 +160,7 @@ CAT-1 and ENT-2 are the scripted moves. They change no wording that needs judgme
   - [ ] Say what to do when `architecture-design` is not installed
   - *Done when:* the cases of TST-3 pass (**runs models**)
 - [ ] **CAT-5** `calm.md`. *After:* CAT-1. *Files:* `L/catalog/calm.md`, `docs/audits/calm-addresses.md`
+  - *Written, not merged:* draft pull request 23 waits for CAT-1. No case reads `calm.md` yet, so smoke runs would show nothing about it, and the 15 allowed runs do not name it
   - [ ] Try how control addresses resolve, with and without a pattern, and write down the folder to run from
   - [ ] Found on 2026-12-31 with `calm` 1.78.0 and 1.78.2: a relationship of the type `options` makes `calm validate` stop with an error when no pattern is given, and a requirement on a host that is not allowed fails. So for ArchTeller add a flow, not a choice, and keep the requirement files in the project
   - [ ] Steps to write, mark and validate a CALM file; one composite pattern for a design with several (decision 17); decorators on request (decision 16)
@@ -164,6 +170,7 @@ CAT-1 and ENT-2 are the scripted moves. They change no wording that needs judgme
   - [ ] These cases write files and call `calm`. The runner refuses such cases today, so add a narrow permission for them
   - *Done when:* no CLI, valid file, broken file, and file edited after validation each leave the right status
 - [ ] **TST-4** Review examples. *After:* CAT-1. *Files:* `tests/evals/review/`
+  - *Written, not merged:* draft pull request 25 waits for CAT-1
   - *Done when:* both example systems have expected results by control and method rule, written by hand from the rule texts
 - [ ] **TST-5** Compare the model's count with the tool on one example (**runs models**). *After:* ENT-5. *Files:* `docs/audits/count-comparison.md`
   - [ ] Start from `tests/evaluate/example_project.py`: with empty hash fields the tool counts most checks as unknown
