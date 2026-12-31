@@ -25,11 +25,18 @@ Use only if the organization has adopted and calibrated it. Prefer scenario-spec
 
 ## OWASP ASVS 5.0 Verification Levels
 
+The levels add up: level 2 includes level 1, and level 3 is the whole standard.
+The shares are those that the standard gives.
+
 | Level | Description | Use Case |
 |-------|-------------|----------|
-| **Level 1** | Minimum | Applications handling low-value data |
-| **Level 2** | Standard | Most web applications |
-| **Level 3** | Advanced | Applications handling sensitive data |
+| **Level 1** | The starting point, about 20% of the requirements | A first goal, for example an early product with little sensitive data |
+| **Level 2** | About 70%, together with level 1 | What most applications should strive for |
+| **Level 3** | All requirements | Applications that must show the highest level, for example online banking |
+
+The organization chooses the level from its own risk. Write the version with each
+requirement ID, because the numbers changed between 4.0.3 and 5.0. OWASP does not
+certify applications, so do not write "ASVS certified".
 
 ## Versioned security verification
 
