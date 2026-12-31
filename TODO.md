@@ -176,6 +176,7 @@ CAT-1 and ENT-2 are the scripted moves. They change no wording that needs judgme
   - [ ] Start from `tests/evaluate/example_project.py`: with empty hash fields the tool counts most checks as unknown
   - *Done when:* every difference is explained, and fixed in the text or in the tool
 - [ ] **WEB-2** Listing text. *After:* ENT-1. *Files:* `docs/listing.md`, `plugins/archtopia/README.md`
+  - *Written, not merged:* draft pull request 27 waits for OWN-3, whose test the README explains, and for ENT-3, ENT-4 and ENT-5, because the text describes finished skills
   - [ ] Three example prompts, answers for the form, the two optional tools, and a note on the overlap with the old listing
   - [ ] The [fields for OpenAI](docs/plans/PLAN.md#codex): name and subtitle of at most 30 characters, long description, category, up to three prompts of at most 128 characters
   - [ ] Show how to call each skill by name, and the marketplace of this repository for updates
