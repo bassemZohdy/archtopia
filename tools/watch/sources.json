@@ -7,10 +7,19 @@
       "why": "The format of the catalog and of the CALM files"
     },
     {
-      "id": "nist-csrc",
-      "name": "NIST computer security publications",
-      "url": "https://csrc.nist.gov/csrc/media/feeds/metafeeds/all.rss",
-      "why": "Named as the source of 33 controls"
+      "id": "nist-drafts",
+      "name": "NIST drafts open for comment",
+      "url": "https://csrc.nist.gov/CSRC/media/feeds/pubs/drafts-open-for-comment.xml",
+      "why": "Named as the source of 33 controls. Drafts show which standards will change"
+    },
+    {
+      "id": "nist-news",
+      "name": "NIST cybersecurity news",
+      "url": "https://www.nist.gov/news-events/cybersecurity/rss.xml",
+      "links": [
+        "csrc.nist.gov"
+      ],
+      "why": "Final publications have no feed of their own"
     },
     {
       "id": "owasp-genai",
@@ -32,8 +41,8 @@
     },
     {
       "id": "azure-architecture",
-      "name": "Azure Architecture Center, changes",
-      "url": "https://github.com/MicrosoftDocs/architecture-center/commits/main/docs/patterns.atom",
+      "name": "Azure Architecture Center",
+      "url": "https://learn.microsoft.com/azure/architecture/feed.atom",
       "why": "Named as the source of 8 controls, and of many patterns"
     },
     {

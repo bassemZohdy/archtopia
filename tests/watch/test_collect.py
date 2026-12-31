@@ -155,6 +155,10 @@ class Report(unittest.TestCase):
             self.assertNotIn(sign, line)
         self.assertTrue(line.endswith(" <https://one.example/n>"))
 
+    def test_the_date_of_the_newest_entry_shows_a_dead_feed(self):
+        _, _, reports = nights(rss(OLD))
+        self.assertIn("| One | 0 | 0 | 2026-01-02 |", collect.write_report(reports, "2026-12-30"))
+
 
 class Program(unittest.TestCase):
     def run_it(self, get, state=None):
