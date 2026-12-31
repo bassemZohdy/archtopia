@@ -1,0 +1,94 @@
+{
+  "sources": [
+    {
+      "id": "finos-calm",
+      "name": "FINOS CALM releases",
+      "url": "https://github.com/finos/architecture-as-code/releases.atom",
+      "why": "The format of the catalog and of the CALM files"
+    },
+    {
+      "id": "nist-csrc",
+      "name": "NIST computer security publications",
+      "url": "https://csrc.nist.gov/csrc/media/feeds/metafeeds/all.rss",
+      "why": "Named as the source of 33 controls"
+    },
+    {
+      "id": "owasp-genai",
+      "name": "OWASP GenAI Security Project",
+      "url": "https://genai.owasp.org/feed/",
+      "why": "Named as the source of 10 controls"
+    },
+    {
+      "id": "owasp-cheat-sheets",
+      "name": "OWASP cheat sheets, changes",
+      "url": "https://github.com/OWASP/CheatSheetSeries/commits/master/cheatsheets.atom",
+      "why": "Named as the source of 8 controls"
+    },
+    {
+      "id": "owasp-asvs",
+      "name": "OWASP ASVS releases",
+      "url": "https://github.com/OWASP/ASVS/releases.atom",
+      "why": "The security specialist names its edition"
+    },
+    {
+      "id": "azure-architecture",
+      "name": "Azure Architecture Center, changes",
+      "url": "https://github.com/MicrosoftDocs/architecture-center/commits/main/docs/patterns.atom",
+      "why": "Named as the source of 8 controls, and of many patterns"
+    },
+    {
+      "id": "aws-architecture",
+      "name": "AWS Architecture Blog",
+      "url": "https://aws.amazon.com/blogs/architecture/feed/",
+      "why": "Cloud practice"
+    },
+    {
+      "id": "martin-fowler",
+      "name": "martinfowler.com",
+      "url": "https://martinfowler.com/feed.atom",
+      "why": "Patterns and refactoring"
+    },
+    {
+      "id": "opentelemetry",
+      "name": "OpenTelemetry semantic conventions releases",
+      "url": "https://github.com/open-telemetry/semantic-conventions/releases.atom",
+      "why": "The observability specialist names its version"
+    },
+    {
+      "id": "mcp",
+      "name": "Model Context Protocol releases",
+      "url": "https://github.com/modelcontextprotocol/modelcontextprotocol/releases.atom",
+      "why": "Rules for agents and their tools"
+    },
+    {
+      "id": "openapi",
+      "name": "OpenAPI releases",
+      "url": "https://github.com/OAI/OpenAPI-Specification/releases.atom",
+      "why": "The api specialist names its version"
+    },
+    {
+      "id": "asyncapi",
+      "name": "AsyncAPI releases",
+      "url": "https://github.com/asyncapi/spec/releases.atom",
+      "why": "The event specialist names its version"
+    },
+    {
+      "id": "slsa",
+      "name": "SLSA releases",
+      "url": "https://github.com/slsa-framework/slsa/releases.atom",
+      "why": "Provenance of what is built"
+    },
+    {
+      "id": "focus",
+      "name": "FOCUS releases",
+      "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/releases.atom",
+      "why": "The cost specialist names its version"
+    },
+    {
+      "id": "w3c-wai",
+      "name": "W3C Web Accessibility Initiative news",
+      "url": "https://www.w3.org/WAI/feed.xml",
+      "why": "The accessibility specialist rests on WCAG"
+    }
+  ]
+}
