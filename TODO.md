@@ -40,9 +40,11 @@ Listed first because the lanes wait for them. **Holds up** says what stands stil
   - Claude: open [your plugins](https://claude.ai/customize/plugins/yours), choose **Add**, then **Add marketplace**, and enter the address of this repository
   - Codex is no longer part of this, because of OWN-17
   - In each, in a new chat: "Use the architecture-review skill and run its layout test." A good answer has a marker word for all 11 files
+  - Checked without Bassem on 2026-12-31: plugins that claude.ai synced to a cloud session keep their skill folders side by side, and paths such as `../other-skill/SKILL.md` resolve there. This says nothing yet about reading them in chat or Cowork
 - [ ] **OWN-4** Run **Validate** on the placeholder plugin in the Claude portal, without submitting: is the name accepted? *After:* PKG-2. *Holds up:* stage 2
   - In the [portal](https://claude.ai/directory/manage): **Submit new**, **Plugin bundle**, repository `bassemZohdy/archtopia`, path `plugins/archtopia`, then **Validate**. Stop there
   - Use the account that should own the listing for good: a repository folder belongs to the first organization that submits it. Submitting needs a paid plan and GitHub connected in that account
+  - Checked without Bassem on 2026-12-31 with Claude Code 2.1.358: `claude plugin validate --strict --profile directory plugins/archtopia` finds nothing, for the placeholder and for the drafts of stage 2. It is a part of the portal's checks and does not check if the name is taken. A search of the directory found no Archtopia. The nearest name was AITOPIA, a plugin for images and video
 - [ ] **OWN-5** Run **Validate** again at full size, without submitting. *After:* CAT-2, ENT-2. *Holds up:* PKG-7
 - [ ] **OWN-6** Read the pilot specialist `arch-security`. *After:* SPC-1. *Holds up:* SPC-2 to SPC-8
 - [ ] **OWN-7** Read the wording of the 17 method rules, RULE-018 first. *After:* ENT-4. *Holds up:* PKG-7, which freezes the content
