@@ -10,7 +10,6 @@
       "rubric": "1.0.0"
     },
     "baseline_revision": 1,
-    "subject_hash": "",
     "round": 0,
     "elapsed_minutes": 0,
     "answered_questions": [],
@@ -22,13 +21,10 @@
       "confirmed": false,
       "participants": [],
       "round_id": "",
-      "before_hash": "",
-      "after_hash": "",
       "evidence": []
     },
     "blocking_findings": [],
     "mandatory_conflicts": [],
     "incomplete_operations": []
-  },
-  "state_hash": ""
+  }
 }
