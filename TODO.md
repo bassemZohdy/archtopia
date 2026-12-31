@@ -22,7 +22,7 @@ Work packages for the [plan](docs/plans/PLAN.md). The plan is final since 2026-1
 | **NAM** names, blocks nothing | `docs/audits/codex-names.md` | 1 | | | | |
 | **TST** tests and tools | `tests/evals/`, `tools/evaluate/` | | | 4, 5, 6 | 7, 8, 9 | |
 | **EXA** examples, blocks nothing | `examples/`, `tests/examples/` | | | | 2 | 3 |
-| **WCH** nightly look at the sources, blocks nothing | `tools/watch/`, `tests/watch/` | 1, 2 | | | | |
+| **WCH** nightly look at the sources, blocks nothing | `tools/watch/`, `tests/watch/` | 2 | | | | |
 | **WEB** page and listing | `site/`, `docs/listing.md` | | | 2 | | 3 |
 | **RET** old repositories | arch-skills, arch-clam | | | | | 1, 2 |
 | **OWN** Bassem | Decisions, accounts, reading | 3, 4, 8, 9, 15, 16, 17 | 5 | 6, 7 | 10 | 11 to 14 |
@@ -76,12 +76,7 @@ Listed first because the lanes wait for them. **Holds up** says what stands stil
   - *Needs:* a signed-in Codex, so probably Bassem's computer
   - [ ] Plain requests for design, review and readiness, some about existing code, and some that need no skill
   - *Done when:* the skill that Codex picks is recorded for each request. What fails goes to Bassem before the descriptions and the reverse engineering text are finished
-- [ ] **WCH-1** Nightly collector without a model. *After:* PKG-4. *Files:* `tools/watch/`, `tests/watch/`, `.github/workflows/watch.yml`
-  - *Blocks nothing*
-  - [ ] A list of sources that the content already rests on; what was seen is kept on the branch `watch-state`
-  - [ ] No model, no secret, no pull request. The job that reads the web cannot write
-  - *Done when:* a run by hand on `main` has saved the first state, and a second run right after it finds nothing new and saves nothing
-- [ ] **WCH-2** Report after two weeks of nights. *After:* WCH-1. *Files:* `docs/audits/nightly-sources.md`
+- [ ] **WCH-2** Report after two weeks of nights, from 2027-01-14. *After:* WCH-1. *Files:* `docs/audits/nightly-sources.md`
   - *Done when:* it says how many nights had news, how many items could matter for the content, and which sources failed or only made noise
 
 ## Stage 2: move
@@ -241,4 +236,5 @@ Merged packages, one line each. Their details are in the pull requests, and what
 - [x] **TST-11** Usage trial: [report](docs/audits/usage-trial.md). The share of the plan's limits was not read; OWN-16 catches up on it
 - [x] **REV-1** Example code at three stages for reverse engineering. Pull request 7
 - [x] **EXA-1** Twelve [examples](examples/README.md), without answers. Pull request 12
+- [x] **WCH-1** [Nightly collector](tools/watch/README.md) without a model, on since 2026-12-31. Pull request 16
 - [x] **WEB-1** Page for archtopia.dev. Pull request 3

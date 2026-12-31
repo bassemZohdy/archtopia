@@ -332,7 +332,7 @@ Bassem asked for a job that looks at trusted websites every night, finds what is
 
 | Step | What it does | State |
 | --- | --- | --- |
-| 1. Collect | A script in GitHub Actions reads a list of sources and compares it with what it saw before. No model, no login, no pull request | Wanted. Two weeks, to see how often there is real news |
+| 1. Collect | A script in GitHub Actions reads a list of sources and compares it with what it saw before. No model, no login, no pull request | [Runs](../../tools/watch/README.md) since 2026-12-31. After two weeks a report says how often there was real news |
 | 2. Analyse | A model reads the news and suggests changes. It gets saved text and the repository, but no web, no commands and no access to GitHub | Not decided. It needs the login of a subscription or an API key as a secret, and a number of runs |
 | 3. Propose | A script without a model checks the suggestion and opens the pull request | Comes with step 2 |
 
