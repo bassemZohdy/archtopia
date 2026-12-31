@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "sec-013.requirement.json",
+  "title": "Data location and lifecycle",
+  "description": "Document and enforce approved processing locations, storage locations, retention and deletion for each data class and component.",
+  "$comment": "NIST SI-12: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "https://calm.finos.org/release/1.4/meta/control-requirement.json"
+    }
+  ],
+  "properties": {
+    "control-id": {
+      "const": "SEC-013"
+    },
+    "name": {
+      "const": "Data location and lifecycle"
+    },
+    "description": {
+      "const": "Document and enforce approved processing locations, storage locations, retention and deletion for each data class and component."
+    },
+    "owner": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Role accountable for the control in this scope."
+    },
+    "implementation": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "How and where the requirement is enforced."
+    },
+    "evidence": {
+      "type": "object",
+      "description": "References to reviewable evidence, not raw data.",
+      "properties": {
+        "inventory": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Trace prompts, responses, audio, transcripts, model telemetry, backups and traces to approved processing and storage locations."
+        },
+        "disposal": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Verify defined retention periods and deletion procedures against actual expiry behavior, including backup copies."
+        }
+      },
+      "required": [
+        "inventory",
+        "disposal"
+      ],
+      "additionalProperties": false
+    },
+    "$schema": {
+      "type": "string",
+      "format": "uri-reference"
+    }
+  },
+  "required": [
+    "control-id",
+    "name",
+    "description",
+    "owner",
+    "implementation",
+    "evidence"
+  ],
+  "additionalProperties": false
+}

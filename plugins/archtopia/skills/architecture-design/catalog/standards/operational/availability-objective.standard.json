@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "availability-objective.standard.json",
+  "title": "STD-007 Availability objective",
+  "description": "Define the eligible events, success threshold and evaluation period.",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "https://calm.finos.org/release/1.4/meta/core.json#/defs/node"
+    }
+  ],
+  "properties": {
+    "availability-objective": {
+      "type": "object",
+      "properties": {
+        "indicator-ref": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "target-percent": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 100
+        },
+        "window-days": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "indicator-ref",
+        "target-percent",
+        "window-days"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "availability-objective"
+  ]
+}

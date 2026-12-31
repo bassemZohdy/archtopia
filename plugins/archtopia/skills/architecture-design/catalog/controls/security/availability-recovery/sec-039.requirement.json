@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "sec-039.requirement.json",
+  "title": "Capacity and availability assurance",
+  "description": "Base production sizing and high-availability design on measured workload and failure behavior.",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "https://calm.finos.org/release/1.4/meta/control-requirement.json"
+    }
+  ],
+  "properties": {
+    "control-id": {
+      "const": "SEC-039"
+    },
+    "name": {
+      "const": "Capacity and availability assurance"
+    },
+    "description": {
+      "const": "Base production sizing and high-availability design on measured workload and failure behavior."
+    },
+    "owner": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Role accountable for the control in this scope."
+    },
+    "implementation": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "How and where the requirement is enforced."
+    },
+    "evidence": {
+      "type": "object",
+      "description": "References to reviewable evidence, not raw data.",
+      "properties": {
+        "capacity": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Compare representative load results with defined service targets and sizing for compute, network and state dependencies."
+        },
+        "continuity": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Verify failover against recovery targets and confirm readiness of transport security, dependent services and applicable licensing constraints."
+        }
+      },
+      "required": [
+        "capacity",
+        "continuity"
+      ],
+      "additionalProperties": false
+    },
+    "$schema": {
+      "type": "string",
+      "format": "uri-reference"
+    }
+  },
+  "required": [
+    "control-id",
+    "name",
+    "description",
+    "owner",
+    "implementation",
+    "evidence"
+  ],
+  "additionalProperties": false
+}

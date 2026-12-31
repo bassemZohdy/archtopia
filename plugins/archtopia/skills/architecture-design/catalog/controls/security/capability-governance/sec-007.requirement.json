@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "sec-007.requirement.json",
+  "title": "Capability allowlisting",
+  "description": "Deny every service, API, tool, skill and operation unless explicitly approved.",
+  "$comment": "OWASP LLM06: https://genai.owasp.org/llmrisk/llm062025-excessive-agency/",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "https://calm.finos.org/release/1.4/meta/control-requirement.json"
+    }
+  ],
+  "properties": {
+    "control-id": {
+      "const": "SEC-007"
+    },
+    "name": {
+      "const": "Capability allowlisting"
+    },
+    "description": {
+      "const": "Deny every service, API, tool, skill and operation unless explicitly approved."
+    },
+    "owner": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Role accountable for the control in this scope."
+    },
+    "implementation": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "How and where the requirement is enforced."
+    },
+    "evidence": {
+      "type": "object",
+      "description": "References to reviewable evidence, not raw data.",
+      "properties": {
+        "registry": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Check that the registry records service, capability, operation, data accessed, owner and approval status."
+        },
+        "enforcement": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Verify that unknown, withdrawn and unapproved calls fail closed before dispatch."
+        }
+      },
+      "required": [
+        "registry",
+        "enforcement"
+      ],
+      "additionalProperties": false
+    },
+    "$schema": {
+      "type": "string",
+      "format": "uri-reference"
+    }
+  },
+  "required": [
+    "control-id",
+    "name",
+    "description",
+    "owner",
+    "implementation",
+    "evidence"
+  ],
+  "additionalProperties": false
+}

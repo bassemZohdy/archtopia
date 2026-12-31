@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "cost-observation.decorator.standard.json",
+  "title": "DEC-002 Cost observation",
+  "description": "Attribute a measured cost to a workload and reporting period.",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "https://calm.finos.org/release/1.4/meta/decorators.json#/defs/decorator"
+    }
+  ],
+  "properties": {
+    "unique-id": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "type": {
+      "const": "cost-observation"
+    },
+    "target-type": {
+      "const": [
+        "architecture"
+      ]
+    },
+    "target": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "applies-to": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "data": {
+      "type": "object",
+      "properties": {
+        "period": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])$"
+        },
+        "amount": {
+          "type": "number",
+          "minimum": 0
+        },
+        "currency": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$"
+        },
+        "cost-center": {
+          "type": "string",
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "period",
+        "amount",
+        "currency",
+        "cost-center"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "unique-id",
+    "type",
+    "target-type",
+    "target",
+    "applies-to",
+    "data"
+  ]
+}

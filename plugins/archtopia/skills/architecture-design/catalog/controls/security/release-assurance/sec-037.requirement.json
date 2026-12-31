@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "sec-037.requirement.json",
+  "title": "Production change control",
+  "description": "Manage behavior-changing artifacts as versioned production configuration.",
+  "$comment": "NIST CM-3: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "https://calm.finos.org/release/1.4/meta/control-requirement.json"
+    }
+  ],
+  "properties": {
+    "control-id": {
+      "const": "SEC-037"
+    },
+    "name": {
+      "const": "Production change control"
+    },
+    "description": {
+      "const": "Manage behavior-changing artifacts as versioned production configuration."
+    },
+    "owner": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Role accountable for the control in this scope."
+    },
+    "implementation": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "How and where the requirement is enforced."
+    },
+    "evidence": {
+      "type": "object",
+      "description": "References to reviewable evidence, not raw data.",
+      "properties": {
+        "review": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Check version history, peer approval, quality validation and change records before deployment of prompts, system instructions, skills, tools, models and guardrails."
+        },
+        "rollback": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Verify that a previously approved configuration can be restored and identified."
+        }
+      },
+      "required": [
+        "review",
+        "rollback"
+      ],
+      "additionalProperties": false
+    },
+    "$schema": {
+      "type": "string",
+      "format": "uri-reference"
+    }
+  },
+  "required": [
+    "control-id",
+    "name",
+    "description",
+    "owner",
+    "implementation",
+    "evidence"
+  ],
+  "additionalProperties": false
+}

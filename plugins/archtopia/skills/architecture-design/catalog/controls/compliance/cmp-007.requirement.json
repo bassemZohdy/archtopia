@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "cmp-007.requirement.json",
+  "title": "Notification obligations",
+  "description": "Assess incidents against applicable reporting duties and deadlines.",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "https://calm.finos.org/release/1.4/meta/control-requirement.json"
+    }
+  ],
+  "properties": {
+    "control-id": {
+      "const": "CMP-007"
+    },
+    "name": {
+      "const": "Notification obligations"
+    },
+    "description": {
+      "const": "Assess incidents against applicable reporting duties and deadlines."
+    },
+    "owner": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Role accountable for the control in this scope."
+    },
+    "implementation": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "How and where the requirement is enforced."
+    },
+    "evidence": {
+      "type": "object",
+      "description": "References to reviewable evidence, not raw data.",
+      "properties": {
+        "decision": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Record trigger facts, clock start, recipients and rationale for each reporting decision."
+        },
+        "delivery": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Exercise escalation and verify that required notices and delivery evidence meet applicable deadlines."
+        }
+      },
+      "required": [
+        "decision",
+        "delivery"
+      ],
+      "additionalProperties": false
+    },
+    "$schema": {
+      "type": "string",
+      "format": "uri-reference"
+    }
+  },
+  "required": [
+    "control-id",
+    "name",
+    "description",
+    "owner",
+    "implementation",
+    "evidence"
+  ],
+  "additionalProperties": false
+}

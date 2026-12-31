@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "sec-006.requirement.json",
+  "title": "Capability onboarding",
+  "description": "Keep new or expanded capabilities disabled until their scope is reviewed and approved.",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "https://calm.finos.org/release/1.4/meta/control-requirement.json"
+    }
+  ],
+  "properties": {
+    "control-id": {
+      "const": "SEC-006"
+    },
+    "name": {
+      "const": "Capability onboarding"
+    },
+    "description": {
+      "const": "Keep new or expanded capabilities disabled until their scope is reviewed and approved."
+    },
+    "owner": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Role accountable for the control in this scope."
+    },
+    "implementation": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "How and where the requirement is enforced."
+    },
+    "evidence": {
+      "type": "object",
+      "description": "References to reviewable evidence, not raw data.",
+      "properties": {
+        "scope-review": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Verify that review covers data access, permissions and side effects, including new write paths."
+        },
+        "activation": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Confirm that deployment or discovery alone never enables invocation."
+        }
+      },
+      "required": [
+        "scope-review",
+        "activation"
+      ],
+      "additionalProperties": false
+    },
+    "$schema": {
+      "type": "string",
+      "format": "uri-reference"
+    }
+  },
+  "required": [
+    "control-id",
+    "name",
+    "description",
+    "owner",
+    "implementation",
+    "evidence"
+  ],
+  "additionalProperties": false
+}

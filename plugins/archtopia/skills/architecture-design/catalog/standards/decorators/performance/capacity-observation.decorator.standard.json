@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "capacity-observation.decorator.standard.json",
+  "title": "DEC-006 Capacity observation",
+  "description": "Record observed saturation and the measurement interval.",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "https://calm.finos.org/release/1.4/meta/decorators.json#/defs/decorator"
+    }
+  ],
+  "properties": {
+    "unique-id": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "type": {
+      "const": "capacity-observation"
+    },
+    "target-type": {
+      "const": [
+        "architecture"
+      ]
+    },
+    "target": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "applies-to": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "data": {
+      "type": "object",
+      "properties": {
+        "resource": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "utilization-percent": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "window-minutes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "report-ref": {
+          "type": "string",
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "resource",
+        "utilization-percent",
+        "window-minutes",
+        "report-ref"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "unique-id",
+    "type",
+    "target-type",
+    "target",
+    "applies-to",
+    "data"
+  ]
+}

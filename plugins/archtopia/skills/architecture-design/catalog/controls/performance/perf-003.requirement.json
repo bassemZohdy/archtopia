@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "perf-003.requirement.json",
+  "title": "Processing freshness",
+  "description": "Bound the delay between source changes and their availability to consumers.",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "https://calm.finos.org/release/1.4/meta/control-requirement.json"
+    }
+  ],
+  "properties": {
+    "control-id": {
+      "const": "PERF-003"
+    },
+    "name": {
+      "const": "Processing freshness"
+    },
+    "description": {
+      "const": "Bound the delay between source changes and their availability to consumers."
+    },
+    "owner": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Role accountable for the control in this scope."
+    },
+    "implementation": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "How and where the requirement is enforced."
+    },
+    "evidence": {
+      "type": "object",
+      "description": "References to reviewable evidence, not raw data.",
+      "properties": {
+        "measurement": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Define source and consumer timestamps, clock tolerance and permitted lag per data flow."
+        },
+        "catch-up": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Measure normal lag and time to regain the freshness target after an interruption."
+        }
+      },
+      "required": [
+        "measurement",
+        "catch-up"
+      ],
+      "additionalProperties": false
+    },
+    "$schema": {
+      "type": "string",
+      "format": "uri-reference"
+    }
+  },
+  "required": [
+    "control-id",
+    "name",
+    "description",
+    "owner",
+    "implementation",
+    "evidence"
+  ],
+  "additionalProperties": false
+}

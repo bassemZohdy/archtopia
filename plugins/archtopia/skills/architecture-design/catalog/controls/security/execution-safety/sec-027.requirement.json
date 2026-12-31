@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "sec-027.requirement.json",
+  "title": "Abuse prevention",
+  "description": "Apply independent rate limits to incoming requests and downstream calls.",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "https://calm.finos.org/release/1.4/meta/control-requirement.json"
+    }
+  ],
+  "properties": {
+    "control-id": {
+      "const": "SEC-027"
+    },
+    "name": {
+      "const": "Abuse prevention"
+    },
+    "description": {
+      "const": "Apply independent rate limits to incoming requests and downstream calls."
+    },
+    "owner": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Role accountable for the control in this scope."
+    },
+    "implementation": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "How and where the requirement is enforced."
+    },
+    "evidence": {
+      "type": "object",
+      "description": "References to reviewable evidence, not raw data.",
+      "properties": {
+        "limits": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Verify per-user and per-session request limits and per-tool or service call limits, with stricter write thresholds than read thresholds."
+        },
+        "response": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Verify throttling and security monitoring on repeated violations."
+        }
+      },
+      "required": [
+        "limits",
+        "response"
+      ],
+      "additionalProperties": false
+    },
+    "$schema": {
+      "type": "string",
+      "format": "uri-reference"
+    }
+  },
+  "required": [
+    "control-id",
+    "name",
+    "description",
+    "owner",
+    "implementation",
+    "evidence"
+  ],
+  "additionalProperties": false
+}

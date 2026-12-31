@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "sec-008.requirement.json",
+  "title": "High-risk operations",
+  "description": "Disable bulk updates and deletions by default and constrain destructive operations to explicit targets.",
+  "$comment": "OWASP LLM06: https://genai.owasp.org/llmrisk/llm062025-excessive-agency/",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "https://calm.finos.org/release/1.4/meta/control-requirement.json"
+    }
+  ],
+  "properties": {
+    "control-id": {
+      "const": "SEC-008"
+    },
+    "name": {
+      "const": "High-risk operations"
+    },
+    "description": {
+      "const": "Disable bulk updates and deletions by default and constrain destructive operations to explicit targets."
+    },
+    "owner": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Role accountable for the control in this scope."
+    },
+    "implementation": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "How and where the requirement is enforced."
+    },
+    "evidence": {
+      "type": "object",
+      "description": "References to reviewable evidence, not raw data.",
+      "properties": {
+        "targeting": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Verify individual allowlisting of delete operations and rejection of wildcard or unrestricted record selection."
+        },
+        "authorization": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Verify default bulk denial and require stronger authorization for high-risk operations or exclude them entirely."
+        }
+      },
+      "required": [
+        "targeting",
+        "authorization"
+      ],
+      "additionalProperties": false
+    },
+    "$schema": {
+      "type": "string",
+      "format": "uri-reference"
+    }
+  },
+  "required": [
+    "control-id",
+    "name",
+    "description",
+    "owner",
+    "implementation",
+    "evidence"
+  ],
+  "additionalProperties": false
+}

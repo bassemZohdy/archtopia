@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "sec-036.requirement.json",
+  "title": "Component provenance",
+  "description": "Admit only verified software, models, tools and dependencies from approved sources.",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "https://calm.finos.org/release/1.4/meta/control-requirement.json"
+    }
+  ],
+  "properties": {
+    "control-id": {
+      "const": "SEC-036"
+    },
+    "name": {
+      "const": "Component provenance"
+    },
+    "description": {
+      "const": "Admit only verified software, models, tools and dependencies from approved sources."
+    },
+    "owner": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Role accountable for the control in this scope."
+    },
+    "implementation": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "How and where the requirement is enforced."
+    },
+    "evidence": {
+      "type": "object",
+      "description": "References to reviewable evidence, not raw data.",
+      "properties": {
+        "inventory": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Trace each deployed artifact to its approved origin, immutable version or digest and dependency inventory."
+        },
+        "admission": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Verify that release checks reject artifacts with missing provenance, unexpected changes or failed integrity verification."
+        }
+      },
+      "required": [
+        "inventory",
+        "admission"
+      ],
+      "additionalProperties": false
+    },
+    "$schema": {
+      "type": "string",
+      "format": "uri-reference"
+    }
+  },
+  "required": [
+    "control-id",
+    "name",
+    "description",
+    "owner",
+    "implementation",
+    "evidence"
+  ],
+  "additionalProperties": false,
+  "$comment": "NIST CM-8, SR-4, SR-11, SI-7: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+}

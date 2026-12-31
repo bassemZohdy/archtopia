@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "recovery-objective.standard.json",
+  "title": "STD-008 Recovery objective",
+  "description": "Set maximum recovery duration and tolerable data loss in minutes.",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "https://calm.finos.org/release/1.4/meta/core.json#/defs/node"
+    }
+  ],
+  "properties": {
+    "recovery-objective": {
+      "type": "object",
+      "properties": {
+        "rto-minutes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "rpo-minutes": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "rto-minutes",
+        "rpo-minutes"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "recovery-objective"
+  ]
+}
