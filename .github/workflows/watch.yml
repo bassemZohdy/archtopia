@@ -1,0 +1,103 @@
+name: Nightly sources
+
+# Looks for news in the sources of tools/watch/sources.json. No model, no secret, no pull request.
+# The job that reads the web cannot write, and the job that writes does not read the web.
+
+on:
+  schedule:
+    - cron: '23 1 * * *' # UTC
+  workflow_dispatch:
+  pull_request: # a try without saving, when the list or the script changes
+    paths:
+      - 'tools/watch/**'
+      - '.github/workflows/watch.yml'
+
+permissions: {}
+
+concurrency:
+  group: watch-${{ github.event_name == 'pull_request' && github.ref || 'nightly' }}
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    name: Look for news
+    if: github.event_name == 'pull_request' || github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    outputs:
+      changed: ${{ steps.look.outputs.changed }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.14'
+      - name: Get what was seen before
+        run: |
+          code=0
+          git ls-remote --exit-code origin refs/heads/watch-state > /dev/null || code=$?
+          if [ "$code" = 0 ]; then
+            git fetch --depth 1 origin refs/heads/watch-state
+            git show FETCH_HEAD:state.json > "$RUNNER_TEMP/state.json"
+          elif [ "$code" = 2 ]; then
+            echo "No branch watch-state yet, so this is the first look."
+          else
+            exit "$code"
+          fi
+      - name: Look
+        id: look
+        run: |
+          mkdir "$RUNNER_TEMP/new"
+          code=0
+          python tools/watch/collect.py --state "$RUNNER_TEMP/state.json" --out "$RUNNER_TEMP/new/state.json" \
+            > "$RUNNER_TEMP/report.md" || code=$?
+          cat "$RUNNER_TEMP/report.md"
+          cat "$RUNNER_TEMP/report.md" >> "$GITHUB_STEP_SUMMARY"
+          if [ -f "$RUNNER_TEMP/new/state.json" ]; then echo "changed=true" >> "$GITHUB_OUTPUT"; fi
+          exit "$code"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: steps.look.outputs.changed == 'true' && github.event_name != 'pull_request'
+        with:
+          name: state
+          path: ${{ runner.temp }}/new/state.json
+          if-no-files-found: error
+          retention-days: 7
+
+  save:
+    name: Save what was seen
+    needs: collect
+    if: needs.collect.outputs.changed == 'true' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: state
+          path: ${{ runner.temp }}/new
+      - name: Commit to the branch watch-state, and to no other
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh auth setup-git
+          git config --global user.name 'github-actions[bot]'
+          git config --global user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git init --quiet --initial-branch watch-state state
+          cd state
+          git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git"
+          code=0
+          git ls-remote --exit-code origin refs/heads/watch-state > /dev/null || code=$?
+          if [ "$code" = 0 ]; then
+            git fetch --quiet --depth 1 origin refs/heads/watch-state
+            git reset --quiet --hard FETCH_HEAD
+          elif [ "$code" != 2 ]; then
+            exit "$code"
+          fi
+          cp "$RUNNER_TEMP/new/state.json" state.json
+          git add state.json
+          git commit --quiet --message "Sources seen on $(date -u +%F)"
+          git push origin HEAD:refs/heads/watch-state
