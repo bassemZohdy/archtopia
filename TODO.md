@@ -22,6 +22,7 @@ Work packages for the [plan](docs/plans/PLAN.md). The plan is final since 2026-1
 | **NAM** names, blocks nothing | `docs/audits/codex-names.md` | 1 | | | | |
 | **TST** tests and tools | `tests/evals/`, `tools/evaluate/` | | | 4, 5, 6 | 7, 8, 9 | |
 | **EXA** examples, blocks nothing | `examples/`, `tests/examples/` | | | | 2 | 3 |
+| **WCH** nightly look at the sources, blocks nothing | `tools/watch/`, `tests/watch/` | 1, 2 | | | | |
 | **WEB** page and listing | `site/`, `docs/listing.md` | | | 2 | | 3 |
 | **RET** old repositories | arch-skills, arch-clam | | | | | 1, 2 |
 | **OWN** Bassem | Decisions, accounts, reading | 3, 4, 8, 9, 15, 16, 17 | 5 | 6, 7 | 10 | 11 to 14 |
@@ -62,6 +63,7 @@ Listed first because the lanes wait for them. **Holds up** says what stands stil
   - The [estimate](docs/plans/PLAN.md#runs-until-the-release) goes step by step. The first step is 50 runs
   - Read the usage page before and after that step: the trial could not record it
 - [ ] **OWN-17** Make a signed-in Codex available for TST-8, or accept a release without that trial. *After:* nothing. *Holds up:* TST-8
+- [ ] **OWN-18** Decide whether a model analyses the news that the nightly job finds, with which login and how many runs. *After:* WCH-2. *Holds up:* nothing
 
 ## Stage 1: skeleton
 
@@ -74,6 +76,13 @@ Listed first because the lanes wait for them. **Holds up** says what stands stil
   - *Needs:* a signed-in Codex, so probably Bassem's computer
   - [ ] Plain requests for design, review and readiness, some about existing code, and some that need no skill
   - *Done when:* the skill that Codex picks is recorded for each request. What fails goes to Bassem before the descriptions and the reverse engineering text are finished
+- [ ] **WCH-1** Nightly collector without a model. *After:* PKG-4. *Files:* `tools/watch/`, `tests/watch/`, `.github/workflows/watch.yml`
+  - *Blocks nothing*
+  - [ ] A list of sources that the content already rests on; what was seen is kept on the branch `watch-state`
+  - [ ] No model, no secret, no pull request. The job that reads the web cannot write
+  - *Done when:* a run by hand on `main` has saved the first state, and a second run right after it finds nothing new and saves nothing
+- [ ] **WCH-2** Report after two weeks of nights. *After:* WCH-1. *Files:* `docs/audits/nightly-sources.md`
+  - *Done when:* it says how many nights had news, how many items could matter for the content, and which sources failed or only made noise
 
 ## Stage 2: move
 

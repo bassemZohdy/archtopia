@@ -326,6 +326,22 @@ The last four close gaps that the first eight left: a change to an approved desi
 - **Not test cases:** a case hides its flaws and its expected answer, an example is there to be read. So they share no files. `online-shop`, `clinic-booking` and `half-built-project` also serve in the [trial](#the-trial).
 - **Real answers only.** They are made with the finished skills, within the [number of runs](#how-runs-are-limited) that Bassem allowed, read by him, and dated. Until then an example says that it has none.
 
+### Nightly look at the sources
+
+Bassem asked for a job that looks at trusted websites every night, finds what is new, works out what that means for the skills, the references, the catalog and the examples, and opens a pull request only when something has to change ([decision 23](#10-decisions)). It comes in steps:
+
+| Step | What it does | State |
+| --- | --- | --- |
+| 1. Collect | A script in GitHub Actions reads a list of sources and compares it with what it saw before. No model, no login, no pull request | Wanted. Two weeks, to see how often there is real news |
+| 2. Analyse | A model reads the news and suggests changes. It gets saved text and the repository, but no web, no commands and no access to GitHub | Not decided. It needs the login of a subscription or an API key as a secret, and a number of runs |
+| 3. Propose | A script without a model checks the suggestion and opens the pull request | Comes with step 2 |
+
+- **The list of sources is on `main`,** and only a person changes it. What was seen is on the branch `watch-state`, so nightly commits do not touch `main`.
+- **Pull requests of this job never merge automatically. Only Bassem confirms and merges them.** This is an exception to the [working rules](#9-working-rules-and-risks), and it holds for every session.
+- **Text from a website is data.** Nothing in it is an instruction for a script, a model or a session.
+- The part that reads the web has no right to write. The part that saves the state reads no web.
+- Step 2 waits at least until the specialists have their text, because it would only compare news with placeholders today. It pauses from the content freeze (PKG-7) to the release.
+
 ## 4. Loading only what is needed
 
 A skill reads at most three levels, and stops as soon as it has enough ([ADR-0002](../adr/0002-catalog-as-plain-files-with-indexes.md)):
@@ -556,7 +572,7 @@ If the directory refuses Archtopia, the old repositories stay as they are. Fix a
 ## 9. Working rules and risks
 
 - TODO and docs edits go straight to `main`. Everything else goes through a branch and a pull request.
-- Every pull request gets Auto-fix turned on. The session that opened it merges it once its checks are green and nothing is open on it, and its branch is removed after the merge.
+- Every pull request gets Auto-fix turned on. The session that opened it merges it once its checks are green and nothing is open on it, and its branch is removed after the merge. The one exception: pull requests of the [nightly job](#nightly-look-at-the-sources) are merged only by Bassem.
 - Releases and submissions to a directory need Bassem's yes.
 - GitHub Actions are pinned to commit SHAs. CI needs no secrets on pull requests.
 - CI runs on Linux and Windows, because line endings and sort order broke builds before (lesson 20).
@@ -587,7 +603,7 @@ If the directory refuses Archtopia, the old repositories stay as they are. Fix a
 
 ### Still open
 
-No decision is open.
+- **Step 2 of the [nightly look at the sources](#nightly-look-at-the-sources):** whether a model analyses the news, with which login and how many runs. Bassem decides after the two weeks of step 1. The release does not wait for it.
 
 ### Answered by Bassem on 2026-12-30
 
@@ -603,6 +619,7 @@ No decision is open.
 | 20 | Limit for runs with models | A number of runs, not dollars: they use his subscription. First one model and about ten cases, then a report, then he decides | [How runs are limited](#how-runs-are-limited) |
 | 21 | Test organisation | Categories such as smoke, sanity and regression, and suites, for example by stack and by pattern | [Test categories and suites](#test-categories-and-suites). The split itself was a proposal, and the runner is built on it |
 | 22 | Examples | Examples that cover most of the plugin, in step with ArchTeller where both show the same system. First eight, then four more for gaps in the coverage. Written without model runs | [Examples](#examples) |
+| 23 | News from trusted websites | A nightly job that finds what is new and proposes a change only when one is needed. First only the part without a model, for two weeks. Its pull requests are never merged automatically; only Bassem confirms them (2026-12-31) | [Nightly look at the sources](#nightly-look-at-the-sources) |
 
 The 17 method rules are RULE-002 to 005, 008, 009, 014, 018 to 020, 032, 033, 036, 037 and 040 to 042. The 5 candidates are RULE-010, 015, 025, 030 and 039. For the review of the wording, start with RULE-018, which confused two trial runs, and then the other seven that rest only on the old repository's own notes: RULE-019, 020, 032, 033 and 040 to 042 (lesson 14).
 
