@@ -2,7 +2,7 @@
 
 Which of the three public skills does a request reach, or none? Three smoke cases also show that each skill loads and finds the shared library. No case here needs a judge model.
 
-The ten cases of the usage trial (TST-11): three smoke cases, five plain requests and two that need no skill. This command lists them and runs nothing:
+The ten cases of the usage trial (TST-11): three smoke cases, five plain requests and two that need no skill. They ran on 2026-12-30, five of them twice, and all passed ([report](../../../docs/audits/usage-trial.md)). The other cases here have not run yet. This command lists the ten and runs nothing:
 
 ```bash
 python tools/run_evals.py --tag usage-trial
@@ -17,7 +17,7 @@ python tools/run_evals.py --tag usage-trial
 | Smoke | The named skill was called, and the answer holds words that stand only in the last line of one library file |
 
 - The tag with the name of a skill says which one is expected. No such tag means none.
-- Only the choice is graded, not the answer. So the turns are few. A run that ends at this limit carries an error. Whether it can still pass is unknown until the first real run.
+- Only the choice is graded, not the answer. So the turns are few. A run that ends at this limit carries an error. None of the 15 runs in the usage trial reached it, so whether such a run can still pass is unknown.
 - These graders look for the `Skill` tool. In a run with and without the plugin they are scored only while no other kind of grader stands beside them, and `arm: both` on one of them would hide a miss. So keep them as they are.
 
 ## Smoke cases after the placeholders
