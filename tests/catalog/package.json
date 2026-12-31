@@ -1,0 +1,8 @@
+{
+  "name": "archtopia-catalog-tests",
+  "private": true,
+  "description": "The CALM CLI for the tests of the catalog. Nothing here ships.",
+  "devDependencies": {
+    "@finos/calm-cli": "1.78.0"
+  }
+}
