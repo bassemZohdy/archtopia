@@ -102,6 +102,7 @@ class WithRepository(unittest.TestCase):
         file = self.root / path
         file.parent.mkdir(parents=True, exist_ok=True)
         file.write_text(text, encoding="utf-8", newline="\n")
+        return file
 
     def case(self, path, tags, grader=GRADER):
         self.write(f"tests/evals/{path}/prompt.md", PROMPT.format(tags=tags))
@@ -280,7 +281,18 @@ class CheckFaults(WithRepository):
         self.prompt("'max_turns' has the wrong kind of value", "max_turns: 5", "max_turns: 'five'")
 
     def test_tool_that_needs_a_grant(self):
-        self.prompt("The tool 'Bash' needs a grant", "[Skill, Read]", "[Skill, Bash]")
+        for tool in ("Bash", "Write", "Edit", "'Bash(calm *)'", "WebFetch"):
+            with self.subTest(tool):
+                self.prompt(f"The tool {tool if tool[0] == chr(39) else repr(tool)} needs a grant", "[Skill, Read]",
+                            f"[Skill, {tool}]")
+
+    def test_other_grants_in_the_calm_suite(self):
+        for tool in ("Bash", "'Bash(*)'", "'Bash(calm:*)'", "'Bash(npm *)'", "'Write(//etc/**)'", "WebFetch"):
+            with self.subTest(tool):
+                self.write("tests/evals/calm/fifth/graders/words.md", GRADER)
+                self.write("tests/evals/calm/fifth/prompt.md", PROMPT.format(tags="regression").replace(
+                    "[Skill, Read]", f"[Skill, Write, Edit, 'Bash(calm *)', {tool}]"))
+                self.fault("needs a grant. The runner gives only Write, Edit, Bash(calm *), and only to the suite calm")
 
     def test_no_request(self):
         self.prompt("The request is missing", "\nA request.\n", "")
@@ -573,6 +585,83 @@ class Running(WithRepository):
         self.assertEqual(list(start["scaffolds"]), ["second"])
         if os.name != "nt":  # the stand-in ran the script as the tool does
             self.assertEqual(start["scaffolds"]["second"], ["app.py", "it's here/.hidden"])
+
+    def calm_cases(self):
+        """One case that writes, one that also calls the CLI, and what the CLI needs."""
+        for name, tools in (("writes", "Write, Edit"), ("calls", "Write, Edit, 'Bash(calm *)'")):
+            self.case(f"calm/{name}", "regression")
+            prompt = self.root / f"tests/evals/calm/{name}/prompt.md"
+            prompt.write_text(prompt.read_text(encoding="utf-8").replace("Read]", f"Read, {tools}]"), encoding="utf-8")
+            self.write(f"tests/evals/calm/{name}/files/README.md", "A system.\n")
+        script = self.write(f"{run_evals.CALM_MODULES}/{run_evals.CALM_SCRIPT}", "the CLI\n")
+        self.write(f"{run_evals.CALM_MODULES}/.bin/calm", "a link in a real folder\n")
+        for name in ("node", "bwrap", "socat"):
+            program = self.stand_in.programs / name
+            program.write_text('#!/bin/sh\necho "$2 with $(/bin/cat "$1")"\n', encoding="utf-8")
+            program.chmod(0o755)
+        self.before = self.files()
+        return script
+
+    @unittest.skipIf(os.name == "nt", "Windows has no sandbox")
+    def test_grants_only_for_the_cases_that_ask(self):
+        self.calm_cases()
+        code, output = self.run_tool("--allow", "6")
+        self.assertEqual(code, 0, output)
+        self.assertRegex(output, r"calm/calls .*, may use Write, Edit, Bash\(calm \*\)\n")
+        starts = {tuple(sorted(file.split("/")[-2] for file in start["files"]
+                               if file.startswith("evals/") and file.endswith("/prompt.md"))): start
+                  for start in self.stand_in.starts()}
+        self.assertEqual(sorted(starts), [("calls",), ("first", "fourth", "second", "third"), ("writes",)])
+        free, writes, calls = (starts[key] for key in sorted(starts, key=len, reverse=True)[:1] + [("writes",), ("calls",)])
+        self.assertNotIn("--allow-tools", free["arguments"])
+        self.assertEqual(writes["arguments"][-3:], ["--allow-tools", "Write", "Edit"])
+        self.assertEqual(calls["arguments"][-4:], ["--allow-tools", "Write", "Edit", "Bash(calm *)"])
+        self.assertIsNone(free["calm"])
+        self.assertIsNone(writes["calm"])
+        self.assertEqual(calls["calm"][1], "--version with the CLI")
+        self.assertIn(Path(calls["folder"]), Path(calls["calm"][0]).parents)
+        self.assertEqual([file for file in calls["files"] if "/.bin/" in file], [])
+        self.assertIn("All 1 runs of 1 planned", output)
+        self.assertIn("All 4 runs of 4 planned", output)
+        kept = sorted(file.name for file in (self.root / run_evals.RESULTS).glob("*/*/files/**/*") if file.is_file())
+        self.assertEqual(kept, ["new.architecture.json", "new.architecture.json"])
+
+    @unittest.skipIf(os.name == "nt", "Windows has no sandbox")
+    def test_blocked_shell_does_not_count(self):
+        self.calm_cases()
+        code, output = self.run_tool("--allow", "4", "--suite", "calm", "--model", "a", "--model", "b",
+                                     mode="read-only")
+        self.assertEqual(code, 2)
+        self.assertEqual(output.count("DOES NOT COUNT"), 1)
+        self.assertEqual(len(self.stand_in.starts()), 2, "The next model was started")
+        self.assertEqual(self.run_tool("--allow", "1", "--case", "writes", mode="read-only")[0], 0)
+
+    @unittest.skipIf(os.name == "nt", "Windows has no sandbox")
+    def test_missing_for_the_cli(self):
+        script = self.calm_cases()
+        run = ("--allow", "4", "--suite", "calm")
+        self.refused("without the plugin, the sandbox hides the CLI too", *run, "--with-without")
+        script.unlink()
+        self.before = self.files()
+        self.refused("npm ci --prefix tests/catalog", *run)
+        script.write_text("the CLI\n", encoding="utf-8")
+        self.before = self.files()
+        (self.stand_in.programs / "node").unlink()
+        self.refused("`node` was not found", *run)
+        with mock.patch.object(sys, "platform", "linux"):
+            (self.stand_in.programs / "bwrap").unlink()
+            self.refused("Install bwrap (packages", *run)
+        cases, options = run_evals.load(self.root)[1], run_evals.parse([])
+        with mock.patch.object(run_evals.os, "name", "nt"):
+            with self.assertRaisesRegex(run_evals.Refused, "Use WSL2"):
+                run_evals.check_grants(self.root, cases, options)
+        self.assertEqual(self.stand_in.starts(), [])
+        self.assertEqual(self.run_tool("--allow", "1", "--case", "writes")[0], 0)
+
+    def refused(self, message, *arguments):
+        code, output = self.run_tool(*arguments)
+        self.assertEqual(code, 1)
+        self.assertRegex(output, "REFUSED .*" + re.escape(message))
 
     def test_options(self):
         code, output = self.run_tool("--case", "first", "--allow", "8", "--with-without", "--repeat", "2", "--model",
