@@ -99,7 +99,7 @@ fatal: Remote branch claude not found in upstream origin
 Only the first path segment after /tree/ was treated as the Git ref. If the branch or tag name contains slashes, write each one as %2F, for example /tree/feature%2Flogin.
 ```
 
-A branch or tag without a slash, such as `main` or a release tag, should not have this problem. This could not be tested yet.
+A branch or tag without a slash does not have this problem. **Tested on 2026-12-31** with the same version of `skills`: `https://github.com/bassemZohdy/archtopia/tree/main/plugins/archtopia/skills` installs all three skills, and the files are the same as in the repository.
 
 ### What lands on disk
 
@@ -149,7 +149,7 @@ Nothing here needed an account. `codex login status` said "Not logged in", with 
 | `codex plugin add archtopia@archtopia` | Works, after the marketplace was added |
 | `codex plugin marketplace add bassemZohdy/archtopia` | **Fails** until the plugin is on `main`, exit code 1: "marketplace root does not contain a supported manifest" |
 
-The command to install is `codex plugin add`. There is no `codex plugin install`. The README sends the user to the plugin list in the app instead; that way was not tested.
+The command to install is `codex plugin add`. There is no `codex plugin install`. The README of the plugin shows the two commands that work.
 
 The installed copy is in `<temp>/.codex/plugins/cache/archtopia/archtopia/0.1.0/`. It has the same tree as in Claude Code, and no symlinks.
 
@@ -185,8 +185,7 @@ Claude Sonnet 5.6 in Claude Code 2.1.358 on Linux, the same day.
 
 ### Still to do
 
-1. **Claude chat, Cowork and a signed-in Codex** (OWN-3, for Bassem). How to install it there stands in the [TODO](../../TODO.md#for-bassem). In each app, start a new session and ask: "Use the architecture-review skill and run its layout test." Compare the answer with the marker words in the repository.
-2. The folder address with `/tree/main/`, for `npx skills add`.
+**Claude chat, Cowork and a signed-in Codex** (OWN-3, for Bassem). How to install it there stands in the [TODO](../../TODO.md#for-bassem). In each app, start a new session and ask: "Use the architecture-review skill and run its layout test." Compare the answer with the marker words in the repository.
 
 A test passes when the skill returns the right marker for all 11 files. If it reports a file that it could not read, note the number of the file and the reason that it gave.
 

@@ -7,7 +7,7 @@
 - **Last check:** 2026-12-31, everything that is left before the release and the submission. The outside rules were read again, and what was missing went into this plan and the tasks. The decisions did not change.
 - **Lessons:** [what the old repositories taught](../studies/lessons-from-old-repositories.md), with the evidence. Numbers such as "lesson 8" point there.
 
-Items marked **Agreed** were settled with Bassem on 2026-12-30. [Section 10](#10-decisions) lists his later answers. Everything else is a proposal.
+Items marked **Agreed** were settled with Bassem on 2026-12-30. [Section 10](#10-decisions) lists his later answers. Everything else was a proposal and became final with the plan.
 
 ## 1. Goal and limits
 
@@ -262,14 +262,14 @@ Each level contains the one before it. Smoke and sanity run in a session and not
 - **Stacks:** `java` (Spring, PostgreSQL, Kafka, Kubernetes), `typescript` (React, Node, serverless functions), `python` (web API, queue, model service). More only when somebody needs them.
 - **Patterns:** the six groups of the catalog: `ai`, `data`, `integration`, `messaging`, `resilience`, `structure`.
 
-For example, a case about lost events in a Java shop lives in `areas/integration` and carries `sanity`, `java` and `messaging`. CI checks without a model that every specialist, stack and pattern group has a case.
+For example, a case about lost events in a Java shop lives in `areas/integration` and carries `sanity`, `java` and `messaging`. `python tools/run_evals.py check` lists, without a model, each specialist, stack and pattern group that has no case yet. With `--complete` that is an error, and it has to pass before the trial.
 
 ### How runs are limited
 
 - **A run** is one case, once, on one model, with or without the plugin. Five cases with and without the plugin are ten runs. A dollar limit does not fit a subscription: the tool's dollar figure is an estimate at list price.
 - The runner prints the number of runs before it starts and refuses to go over the allowed number. Without a flag it only prints. Turns and time per case are capped too.
 - Cases are graded without a model where possible: which skill was used, which file was read, which words must or must not appear. A judge model makes [three extra short calls](https://code.claude.com/docs/en/plugin-evals.md) per grader and run.
-- **First a usage trial:** one model, ten cases, once each. Its report gives tokens and time per case. The share of the plan's limits is read by hand on the usage page before and after, at a quiet moment, because the tool does not report it. Then Bassem decides how many runs may follow.
+- **First a usage trial:** one model, ten cases, once each. It ran on 2026-12-30, with six more runs after it ([report](../audits/usage-trial.md)). Its report gives tokens and time per case. The share of the plan's limits is read by hand on the usage page before and after, at a quiet moment, because the tool does not report it. That was not done in the trial, so the next runs catch up on it. Then Bassem decides how many runs may follow.
 - That trial uses the placeholder skills, so it shows the cost of small cases only. A real design task reads more and costs more. The first three large cases are measured and reported again before the rest.
 
 ### Runs until the release
@@ -526,10 +526,9 @@ It goes into version 1.0.0, although OpenAI comes later: a change afterwards wou
 
 ### skills.sh
 
-There is no submission: a repository appears once people install from it with `npx skills add`. To do:
+There is no submission: a repository appears once people install from it with `npx skills add`.
 
-- Test `npx skills add bassemZohdy/archtopia` from a clean folder. If it does not find `plugins/archtopia/skills`, document the full folder address, which works for arch-skills.
-- Test that all three skills are installed together and find the library.
+- Tested with the placeholder plugin ([layout test](../audits/layout-test.md)): `npx skills add bassemZohdy/archtopia` finds all three skills without a folder address, installs them together, and they find the library. The full folder address works too. Repeat this at the release.
 - Keep a `SKILL.md` out of the repository root; it is reported to hide the others.
 - Quote descriptions that contain a colon.
 
@@ -602,8 +601,8 @@ No decision is open.
 | 18 | Names of the three skills | Rename them after their tasks | `architecture-design` (was `arch-orchestrator`), `architecture-review` (was `arch-review`) and `architecture-readiness` (was `arch-evaluate`). Reason: Codex CLI shows the model only names ([Codex guide](https://learn.chatgpt.com/docs/build-skills.md)) |
 | 19 | Reverse engineering | A lane of its own: analyse existing code at any stage, finished or not, and build the architecture from it | [Section 3](#reverse-engineering-for-code-at-any-stage), lane REV. It stays a specialist of `architecture-design`, as recommended |
 | 20 | Limit for runs with models | A number of runs, not dollars: they use his subscription. First one model and about ten cases, then a report, then he decides | [How runs are limited](#how-runs-are-limited) |
-| 21 | Test organisation | Categories such as smoke, sanity and regression, and suites, for example by stack and by pattern | [Test categories and suites](#test-categories-and-suites). The split itself is a proposal |
-| 22 | Examples | Examples that cover most of the plugin, in step with ArchTeller where both show the same system. First eight, then four more for gaps in the coverage. Written now, without model runs | [Examples](#examples) |
+| 21 | Test organisation | Categories such as smoke, sanity and regression, and suites, for example by stack and by pattern | [Test categories and suites](#test-categories-and-suites). The split itself was a proposal, and the runner is built on it |
+| 22 | Examples | Examples that cover most of the plugin, in step with ArchTeller where both show the same system. First eight, then four more for gaps in the coverage. Written without model runs | [Examples](#examples) |
 
 The 17 method rules are RULE-002 to 005, 008, 009, 014, 018 to 020, 032, 033, 036, 037 and 040 to 042. The 5 candidates are RULE-010, 015, 025, 030 and 039. For the review of the wording, start with RULE-018, which confused two trial runs, and then the other seven that rest only on the old repository's own notes: RULE-019, 020, 032, 033 and 040 to 042 (lesson 14).
 

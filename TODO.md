@@ -175,6 +175,7 @@ CAT-1 and ENT-2 are the scripted moves. They change no wording that needs judgme
   - [ ] Recheck products, editions of standards and legal dates that the lanes checked too long ago, and the source links of the controls
   - *Done when:* each dated fact has a check date, and the content is frozen for the trial
 - [ ] **TST-7** Regression in Claude Code (**runs models**). *After:* PKG-7, TST-5, TST-6, TST-10, CAT-6. *Files:* `docs/audits/trial-claude-code.md`
+  - [ ] First `python tools/run_evals.py check --complete`: no specialist may be without a case
   - [ ] Measure the first three large cases and report before the rest; then one suite at a time
   - [ ] Once with and once without the plugin; three times where they differ or fail; a second, small model for the smoke and choice cases and what failed
   - *Done when:* better, same or worse is recorded for each case, with the number of runs and the tokens
@@ -186,7 +187,6 @@ CAT-1 and ENT-2 are the scripted moves. They change no wording that needs judgme
   - *Done when:* one task per skill runs to its end, and no answer claims a check that did not run
 - [ ] **PKG-8** Fix or leave out what makes answers worse, and run those cases again (**runs models**). *After:* TST-7, TST-8, TST-9. *Files:* `S/`
   - *Done when:* no case is worse with the plugin, or Bassem accepts it by name
-
 - [ ] **EXA-2** Real answers for the examples (**runs models**: about one run each). *After:* PKG-8, EXA-1. *Files:* `examples/*/answer.md`, `examples/README.md`
   - *Blocks nothing:* the release does not wait for it
   - [ ] Take the answers of the trial where they are still valid
@@ -200,9 +200,9 @@ CAT-1 and ENT-2 are the scripted moves. They change no wording that needs judgme
 - [ ] **EXA-3** ArchTeller draws the approved shop design, and the page links to the examples. *After:* EXA-2, PKG-9. *Files:* `examples/README.md`, `site/`
   - *Needs:* Bassem's yes for the change in ArchTeller, which is made there
   - *Done when:* both repositories name each other's half, with the commit of the copied file
-- [ ] **PKG-9** Release 1.0.0. *After:* OWN-10, WEB-3. *Files:* `CHANGELOG.md`, `README.md`, `CONTRIBUTING.md`, `PRIVACY.md`, `SECURITY.md`, `site/`, `.claude-plugin/marketplace.json`, `.agents/plugins/marketplace.json`, `plugins/archtopia/.claude-plugin/plugin.json`, `plugins/archtopia/.codex-plugin/plugin.json`, `tools/check_package.py`, `tests/package/`
+- [ ] **PKG-9** Release 1.0.0. *After:* OWN-10, WEB-3. *Files:* `CHANGELOG.md`, `README.md`, `CONTRIBUTING.md`, `PRIVACY.md`, `SECURITY.md`, `site/`, `.claude-plugin/marketplace.json`, `.agents/plugins/marketplace.json`, `plugins/archtopia/README.md`, `plugins/archtopia/.claude-plugin/plugin.json`, `plugins/archtopia/.codex-plugin/plugin.json`, `tools/check_package.py`, `tests/package/`
   - [ ] Set the version and write the changelog
-  - [ ] Take "in preparation", "placeholder" and "under construction" out of both `plugin.json` files, both marketplace files, the page and the root documents
+  - [ ] Take "in preparation", "placeholder" and "under construction" out of both `plugin.json` files, both marketplace files, the README of the plugin, the page and the root documents
   - [ ] Point the listing links to the page, the privacy policy and the support address of OWN-9, in all files the same. The directory may read them only once
   - [ ] Add the `interface` block that OpenAI requires to the Codex manifest, with the text of WEB-2 and the icon, and let the package check demand it
   - [ ] Tag. If a session may not push a tag, Bassem does

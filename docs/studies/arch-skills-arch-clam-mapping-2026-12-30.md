@@ -6,7 +6,7 @@ Read-only study. Nothing was changed in either repository: no commits, branches 
 
 - `bassemZohdy/arch-clam` at `26e9e0e` (main, after PRs 1 and 2): package `calm-common` 0.2.0, FINOS CALM 1.4, `@finos/calm-cli` 1.78.0. No git tag exists yet.
 - `bassemZohdy/arch-skills` at `2a62d93` (main, plugin 0.5.3): `review-catalog/catalogs/core.catalog.json` (schema 1.1.0, catalog 0.2.0, status `proposed`), `review-catalog/checks/core.checks.json`, and the skills `arch-patterns`, `arch-review`, `arch-ai`, `arch-event`, `arch-integration`, `arch-resilience`, `arch-perf` and others.
-- The ArchTeller CALM analysis of today (`/mnt/project-files/archteller/calm-analysis-2026-12-30.md`) for what ArchTeller reads.
+- The ArchTeller CALM analysis of today (a working file outside this repository) for what ArchTeller reads.
 
 **Counts as they stand today** (the coordinator's brief said 100 controls and 20 patterns; main now has more):
 
