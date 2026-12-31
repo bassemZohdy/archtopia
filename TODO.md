@@ -9,14 +9,14 @@ Work packages for the [plan](docs/plans/PLAN.md). The plan is final since 2026-1
 - **Files** are the only files that it changes. Two packages that can run at the same time never share a file. `S/` stands for `plugins/archtopia/skills/`, and `L/` for `S/architecture-design/`. `SKILL.md#description` means that one line only.
 - The session that opens a pull request merges it once its checks are green and nothing is open on it. Releases and submissions need Bassem's yes.
 - **Smoke runs:** the plan asks for three before each merge that changes the plugin, and for the cases of the area before a merge that changes a specialist. They count too, also for packages without the mark. For step 1, Bassem allowed 50 runs in two batches (OWN-16). The [log](docs/audits/runs.md) says how many are left.
-- Packages marked **runs models** use Bassem's subscription, within the [number of runs](docs/plans/PLAN.md#how-runs-are-limited) that he allowed. Several can be written at once, but run one at a time, in this order when two are ready: ENT-1, SPC-1, ENT-3, ENT-5, ENT-4, TST-5, REV-3, CAT-6, TST-7, TST-9, EXA-2.
+- Packages marked **runs models** use Bassem's subscription, within the [number of runs](docs/plans/PLAN.md#how-runs-are-limited) that he allowed. Several can be written at once, but run one at a time, in this order when two are ready: SPC-1, ENT-3, ENT-5, ENT-4, TST-5, REV-3, CAT-6, TST-7, TST-9, EXA-2.
 - The rules for lanes are in the [plan](docs/plans/PLAN.md#stages-and-lanes).
 
 | Lane | Owns | Open: stage 1 | Stage 2 | Stage 3 | Stage 4 | Stages 5 and 6 |
 | --- | --- | --- | --- | --- | --- | --- |
 | **PKG** package and CI | Root files, manifests, checks | | 5 | 6 | 7, 8 | 9 |
 | **CAT** catalog | `L/catalog/` | | 1, 2, 3, 4 | 5, 6 | | |
-| **ENT** entry points | The three skills, `L/framework/` | 1 | 2 | 3, 4, 5 | | |
+| **ENT** entry points | The three skills, `L/framework/` | | 2 | 3, 4, 5 | | |
 | **SPC** specialists | `L/specialists/` | | | 1, then 2 to 8 side by side | | |
 | **REV** reverse engineering | `L/specialists/arch-reverse/`, `tests/evals/reverse/` | | | 2, 3 | | |
 | **NAM** names, blocks nothing | `docs/audits/codex-names.md` | 1 | | | | |
@@ -59,7 +59,7 @@ Listed first because the lanes wait for them. **Holds up** says what stands stil
 - [ ] **OWN-15** In the repository settings, turn on "Automatically delete head branches" and "Private vulnerability reporting". *After:* OWN-1. *Holds up:* nothing; until then Bassem deletes merged branches by hand, because sessions may not
   - Seen on 2026-12-31: both are off. `SECURITY.md` sends people to the second one
   - Give the repository a description, topics and the address of the page: today the description is only "Archtopia"
-- [ ] **OWN-20** Say how many runs may follow for step 2, the content. *After:* CAT-2, CAT-4, ENT-1, ENT-2. *Holds up:* SPC-1, ENT-3, ENT-4, ENT-5
+- [ ] **OWN-20** Say how many runs may follow for step 2, the content. *After:* CAT-2, CAT-4, ENT-2. *Holds up:* SPC-1, ENT-3, ENT-4, ENT-5
   - The [estimate](docs/plans/PLAN.md#runs-until-the-release) is about 130. The reports of step 1 correct it
 - [ ] **OWN-21** Say how many runs the trial may use. *After:* PKG-6. *Holds up:* TST-7, TST-9
 - [ ] **OWN-18** Decide which sources join the list, and whether a model analyses the news that the nightly job finds, with which login and how many runs. *After:* WCH-2. *Holds up:* WCH-4
@@ -69,10 +69,6 @@ Listed first because the lanes wait for them. **Holds up** says what stands stil
 
 ## Stage 1: skeleton
 
-- [ ] **ENT-1** Descriptions (**runs models**). *After:* OWN-16. *Files:* `S/*/SKILL.md#description`
-  - [ ] Say in `architecture-design` that it builds the architecture from existing code, finished or not
-  - [ ] Start from the wording of arch-skills 0.5.3; tune it on the placeholder skills, which show the same names and descriptions
-  - *Done when:* the old requests do at least as well as before (24 of 36 and 19 of 42 runs), compared as a share on the number of runs that Bassem allowed, and unrelated work reaches no skill
 - [ ] **NAM-1** Early test of the three names in Codex, on the placeholder plugin. *After:* PKG-2. *Files:* `docs/audits/codex-names.md`
   - *Blocks nothing:* no package waits for it. The release goes out without a test in Codex, so this is only worth doing if a signed-in Codex turns up
   - *Needs:* a signed-in Codex, so probably Bassem's computer
@@ -248,6 +244,7 @@ Merged packages, one line each. Their details are in the pull requests, and what
 - [x] **OWN-2** The usage trial is allowed
 - [x] **OWN-16** 50 runs on Sonnet for step 1, the descriptions and the move, in two batches of 25 with a pause between them and a report after each (2026-12-31)
 - [x] **OWN-17** Release without a test in Codex, and say so in the release notes. TST-8 is dropped with it (2026-12-31)
+- [x] **ENT-1** Descriptions: existing code at every stage, and threat models. All 32 cases of `choice` passed on Sonnet ([log](docs/audits/runs.md)). Pull request 17
 - [x] **PKG-1** Repository files. Pull request 1
 - [x] **PKG-2** Placeholder plugin. Pull request 2
 - [x] **PKG-3** Layout test in Claude Code and with `npx skills add`: [record](docs/audits/layout-test.md). Pull request 4
