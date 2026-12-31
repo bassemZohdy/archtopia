@@ -13,7 +13,7 @@ No case here has been run.
 python tools/run_evals.py --suite reverse --with-without     # with and without the plugin; prints only the plan
 ```
 
-The runner copies only the case into the working folder, so `expected/`, this file and the plan stay out of reach. The graders do lie in the temporary copy of the plugin: look in the trace that the model did not open them. To try a project by hand, do the same: use a copy of `files/` in an empty folder with a neutral name and without Git history.
+The runner copies only the case into the working folder, so `expected/`, this file and the plan stay out of reach. The [tool](https://code.claude.com/docs/en/plugin-evals.md) hides the case itself, with its graders, from the model. To try a project by hand, do the same: use a copy of `files/` in an empty folder with a neutral name and without Git history.
 
 ```sh
 mkdir -p /tmp/orchard
