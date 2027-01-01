@@ -8,6 +8,9 @@ A run is one case, once, on one model, with or without the plugin. Every run use
 is signed in. Several filters narrow the choice; one filter given twice widens it. The runner copies the plugin and the
 chosen cases to a temporary folder and starts `claude plugin eval` there, so nothing is written into the plugin.
 
+Only the cases of the suite `calm` may write files, and some of them may call the CALM CLI. They start on their own, so
+no other case gets these grants. The CLI comes from the tests of the catalog: npm ci --prefix tests/catalog
+
 Needs Python 3.10 or later, Git for --changed, and Claude Code for a run. Exit code 0: fine. 1: refused, a mistake in
 the case files, or a case that did not pass. Other codes come from `claude plugin eval`: 2 is a partial run, 130 an
 interrupted one.
@@ -40,9 +43,19 @@ MAX_TURNS, MAX_SECONDS = 60, 1800  # upper limits for one run
 STOP_SECONDS = 60  # after Ctrl+C, for claude to write what it has
 JUDGE_CALLS = 3  # by a judge model, for each paid grader and run
 
-# The tools that a case gets without a grant. The runner gives no grants.
+# The tools that a case gets without a grant.
 FREE_TOOLS = {"Read", "Glob", "Grep", "Skill", "Agent", "TodoWrite", "TaskCreate", "TaskGet", "TaskList", "TaskUpdate",
               "TaskStop"}
+# The only grants, and only for one suite. `claude plugin eval` gives a grant to every case of a start, so cases with
+# different grants never share one. It runs each shell command in a sandbox: no writing outside the working folder, no
+# reading of the home folder, no network.
+GRANT_SUITE, CALM = "calm", "Bash(calm *)"
+GRANTS = ("Write", "Edit", CALM)
+CALM_MODULES = "tests/catalog/node_modules"
+CALM_SCRIPT = "@finos/calm-cli/dist/index.js"
+CALM_FOLDER = ".calm-cli"  # in the copy of the plugin: the sandbox hides the home folder and other temporary files
+BLOCKED = "Read-only file system"
+KEPT = "*.architecture.json"  # what such a case writes, kept with the results
 CASE_FIELDS = {"description": str, "expected_outcome": str, "tags": list, "max_turns": int, "timeout_seconds": int,
                "allowed_tools": list, "disallowed_tools": list}
 REFUSED_FIELDS = {"runs": "The runner sets the number of runs, with --repeat.",
@@ -81,6 +94,7 @@ class Case(NamedTuple):
     turns: int
     seconds: int
     paid: int  # number of graders that ask a judge model
+    grants: tuple  # what the runner has to allow
 
 
 # Reading. The files use a small part of YAML, so that this reader and the tool cannot understand them differently.
@@ -259,8 +273,11 @@ def read_case(root, folder, suites):
             elif tag in skills and tag not in suites["suites"].get(suite, [tag]):
                 yield f"The tag {tag!r} belongs to another suite, {skills[tag]}. Move the case, or drop the tag."
         for tool in fields.get("allowed_tools", []):
+            if tool in GRANTS and suite == GRANT_SUITE:
+                continue
             if tool not in FREE_TOOLS:
-                yield f"The tool {tool!r} needs a grant, and the runner gives none."
+                yield (f"The tool {tool!r} needs a grant. The runner gives only {', '.join(GRANTS)}, and only to the "
+                       f"suite {GRANT_SUITE}.")
 
     attempt("prompt.md", check_prompt)
     if (folder / "case.yaml").exists():
@@ -276,8 +293,9 @@ def read_case(root, folder, suites):
         return None, problems
     paid = sum(read_front_matter(grader)[0]["type"] in PAID for grader in graders)
     category = next(tag for tag in fields["tags"] if tag in CATEGORIES)
+    grants = tuple(tool for tool in GRANTS if tool in fields.get("allowed_tools", []))
     return Case(folder, suite, folder.name, category, fields["tags"], fields["max_turns"], fields["timeout_seconds"],
-                paid), []
+                paid, grants), []
 
 
 def check_suites(root, suites):
@@ -398,7 +416,8 @@ def print_plan(cases, options):
     width = max(len(f"{case.suite}/{case.name}") for case in cases)
     for case in cases:
         print(f"{f'{case.suite}/{case.name}':{width}}  {case.category:10}  at most {case.turns} turns and "
-              f"{case.seconds} s" + (f", {case.paid} paid graders" if case.paid else ""))
+              f"{case.seconds} s" + (f", {case.paid} paid graders" if case.paid else "")
+              + (f", may use {', '.join(case.grants)}" if case.grants else ""))
     runs = len(cases) * options.repeat * arms * models
     judges = sum(case.paid for case in cases) * JUDGE_CALLS * options.repeat * arms * models
     print(f"\nRuns: {runs} ({len(cases)} cases x {options.repeat} repeats x {arms} arms x {models} models)")
@@ -427,12 +446,47 @@ def prepare(root, cases, place):
     return plugin
 
 
-def start(command, place):
+def check_grants(root, cases, options):
+    """Refuse before the first run what would only fail in it and still count."""
+    if any(CALM in case.grants for case in cases):
+        if options.with_without:
+            raise Refused("Cases that call the CALM CLI cannot run with --with-without: without the plugin, the sandbox "
+                          "hides the CLI too. Leave these cases out, or leave out the option.")
+        if os.name == "nt":
+            raise Refused("Cases that call the CALM CLI need a sandbox, and Windows has none. Use WSL2.")
+        missing = [name for name in ("bwrap", "socat") if sys.platform == "linux" and not shutil.which(name)]
+        if missing:
+            raise Refused(f"Cases that call the CALM CLI need a sandbox. Install {' and '.join(missing)} "
+                          "(packages bubblewrap and socat).")
+        if not Path(root, CALM_MODULES, CALM_SCRIPT).is_file():
+            raise Refused("The CALM CLI is not there. Run: npm ci --prefix tests/catalog")
+        if not shutil.which("node"):
+            raise Refused("The CALM CLI needs Node.js, and `node` was not found.")
+
+
+def provide_calm(root, plugin):
+    """Put the CALM CLI and Node.js into the temporary copy of the plugin. Returns the folder of the command `calm`."""
+    folder = plugin / CALM_FOLDER
+    # Without the links in .bin: the sandbox hides every file of a plugin that a link points to.
+    shutil.copytree(Path(root, CALM_MODULES), folder / "node_modules", ignore=shutil.ignore_patterns(".bin"))
+    shutil.copy2(Path(shutil.which("node")).resolve(), folder / "node")
+    programs = folder / "bin"
+    programs.mkdir()
+    calm = programs / "calm"
+    calm.write_text(f"#!/bin/sh\nexec {shlex.quote(str(folder / 'node'))} "
+                    f"{shlex.quote(str(folder / 'node_modules' / CALM_SCRIPT))} \"$@\"\n", encoding="utf-8")
+    calm.chmod(0o755)
+    return programs
+
+
+def start(command, place, programs=None):
     """Run the command to its end and return its exit code. It never outlives this function."""
     scratch = Path(place, "t")
     scratch.mkdir(exist_ok=True)
     # The tool keeps its sandboxes in the folder for temporary files, so they disappear with ours.
     env = {**os.environ, **dict.fromkeys(("TMPDIR", "TMP", "TEMP"), str(scratch))}
+    if programs:
+        env["PATH"] = os.pathsep.join([str(programs), env.get("PATH", os.defpath)])
     process = subprocess.Popen(command, cwd=place, env=env)
     try:
         try:
@@ -518,35 +572,61 @@ def summarize(folder, planned):
         print(f"PARTIAL: {result.get('partialReason')}. Not every run took place.")
 
 
+def shell_was_blocked(folder):
+    """In some containers the sandbox lets no shell command write. Then each one ends with an error, `calm` too."""
+    return any(BLOCKED in trace.read_text(encoding="utf-8", errors="replace") for trace in folder.glob("trace-*.jsonl"))
+
+
+def keep_files(place, folder):
+    """Copy the files that the model wrote. They would disappear with the temporary folder."""
+    scratch = Path(place, "t")
+    for file in sorted(scratch.rglob(KEPT)):
+        if file.is_file() and not file.is_symlink():
+            copy = folder / "files" / file.relative_to(scratch)
+            copy.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(file, copy)
+
+
 def execute(root, cases, options, runs):
     claude = shutil.which("claude")
     if not claude:
         raise Refused("The command `claude` was not found. Install Claude Code and sign in.")
+    check_grants(root, cases, options)
     models = options.model or [None]
+    groups = [[case for case in cases if case.grants == grants]
+              for grants in sorted({case.grants for case in cases})]
     results = Path(root, RESULTS, datetime.now().strftime("%Y-%m-%dT%H-%M-%S-%f"))
     code = 0
-    with tempfile.TemporaryDirectory(prefix="archtopia-", ignore_cleanup_errors=True) as place:
-        place = Path(place).resolve()
-        plugin = prepare(root, cases, place)
-        for number, model in enumerate(models, 1):
+    for number, (model, group) in enumerate(((model, group) for model in models for group in groups), 1):
+        with tempfile.TemporaryDirectory(prefix="archtopia-", ignore_cleanup_errors=True) as place:
+            place = Path(place).resolve()
+            plugin = prepare(root, group, place)
+            programs = provide_calm(root, plugin) if CALM in group[0].grants else None
             folder = results / str(number)
             folder.mkdir(parents=True)
             command = [claude, "plugin", "eval", str(plugin), "--runs", str(options.repeat),
                        "--ablation", "with-without" if options.with_without else "none",
                        "--no-publish", "--trust-plugin", "--keep-temp", "--output-dir", str(folder)]
-            command += ["--scaffold"] if any((case.folder / FILES).is_dir() for case in cases) else []
+            command += ["--scaffold"] if any((case.folder / FILES).is_dir() for case in group) else []
             command += ["--model", model] if model else []
             command += ["--judge-model", options.judge_model] if options.judge_model else []
+            command += ["--allow-tools", *group[0].grants] if group[0].grants else []
             print(f"\nStarting: {subprocess.list2cmdline(command)}", flush=True)
-            ended = start(command, place)
+            ended = start(command, place, programs)
             print(f"\nResult{f' for {model}' if model else ''}, exit code {ended}")
-            summarize(folder, runs // len(models))
+            summarize(folder, runs * len(group) // len(cases) // len(models))
+            if group[0].grants:
+                keep_files(place, folder)
+            if CALM in group[0].grants and shell_was_blocked(folder):
+                print(f"DOES NOT COUNT: a shell command ended with {BLOCKED!r}, so `calm` could not end with exit code 0. "
+                      "Run these cases on another machine.")
+                ended = 2
             print(f"Raw result: {folder}")
             code = code or ended
-            if ended not in (0, 1):  # partial, interrupted or worse: do not start the next model
-                break
-    if place.exists():
-        print(f"Could not remove all temporary files. Delete {place}")
+        if place.exists():
+            print(f"Could not remove all temporary files. Delete {place}")
+        if ended not in (0, 1):  # partial, interrupted or worse: do not start the next one
+            break
     return code
 
 

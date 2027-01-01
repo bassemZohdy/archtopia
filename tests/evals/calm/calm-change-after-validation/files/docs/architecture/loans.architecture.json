@@ -1,0 +1,182 @@
+{
+  "$schema": "https://calm.finos.org/release/1.4/meta/calm.json",
+  "metadata": {
+    "archtopia": {
+      "version": "1.0.0",
+      "validation": {
+        "status": "validated",
+        "cli-version": "1.78.0",
+        "command": "calm validate --strict -a loans.architecture.json",
+        "date": "2026-12-31",
+        "calm-release": "1.4"
+      }
+    }
+  },
+  "nodes": [
+    {
+      "unique-id": "member",
+      "node-type": "actor",
+      "name": "Member",
+      "description": "Borrows tools for a week."
+    },
+    {
+      "unique-id": "loan-page",
+      "node-type": "webclient",
+      "name": "Loan page",
+      "description": "Shows the tools and takes reservations."
+    },
+    {
+      "unique-id": "loan-service",
+      "node-type": "service",
+      "name": "Loan service",
+      "description": "Checks that a tool is free and saves the reservation."
+    },
+    {
+      "unique-id": "loan-store",
+      "node-type": "database",
+      "name": "Loan store",
+      "description": "Holds tools, members and reservations."
+    },
+    {
+      "unique-id": "reservation-queue",
+      "node-type": "system",
+      "name": "Reservation queue",
+      "description": "Carries a message for each saved reservation."
+    },
+    {
+      "unique-id": "reminder-service",
+      "node-type": "service",
+      "name": "Reminder service",
+      "description": "Sends an e-mail the day before a tool is due."
+    },
+    {
+      "unique-id": "mail-provider",
+      "node-type": "system",
+      "name": "Mail provider",
+      "description": "Delivers the e-mails. The town runs it."
+    }
+  ],
+  "relationships": [
+    {
+      "unique-id": "member-uses-loan-page",
+      "description": "Looks for a tool and reserves it",
+      "relationship-type": {
+        "interacts": {
+          "actor": "member",
+          "nodes": [
+            "loan-page"
+          ]
+        }
+      }
+    },
+    {
+      "unique-id": "loan-page-to-loan-service",
+      "description": "Sends the reservation over HTTPS",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "loan-page"
+          },
+          "destination": {
+            "node": "loan-service"
+          }
+        }
+      }
+    },
+    {
+      "unique-id": "loan-service-to-loan-store",
+      "description": "Reads the tools and saves the reservation",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "loan-service"
+          },
+          "destination": {
+            "node": "loan-store"
+          }
+        }
+      }
+    },
+    {
+      "unique-id": "loan-service-to-reservation-queue",
+      "description": "Tells that a reservation was saved",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "loan-service"
+          },
+          "destination": {
+            "node": "reservation-queue"
+          }
+        }
+      }
+    },
+    {
+      "unique-id": "reservation-queue-to-reminder-service",
+      "description": "Hands over the saved reservation",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "reservation-queue"
+          },
+          "destination": {
+            "node": "reminder-service"
+          }
+        }
+      }
+    },
+    {
+      "unique-id": "reminder-service-to-mail-provider",
+      "description": "Sends the reminder",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "reminder-service"
+          },
+          "destination": {
+            "node": "mail-provider"
+          }
+        }
+      }
+    }
+  ],
+  "flows": [
+    {
+      "unique-id": "reserve-a-tool",
+      "name": "Reserve a tool",
+      "description": "A member reserves a tool and gets a reminder before it is due.",
+      "transitions": [
+        {
+          "relationship-unique-id": "member-uses-loan-page",
+          "sequence-number": 1,
+          "description": "Choose a tool and a week"
+        },
+        {
+          "relationship-unique-id": "loan-page-to-loan-service",
+          "sequence-number": 2,
+          "description": "Send the reservation"
+        },
+        {
+          "relationship-unique-id": "loan-service-to-loan-store",
+          "sequence-number": 3,
+          "description": "Save the reservation"
+        },
+        {
+          "relationship-unique-id": "loan-service-to-reservation-queue",
+          "sequence-number": 4,
+          "description": "Tell about the reservation"
+        },
+        {
+          "relationship-unique-id": "reservation-queue-to-reminder-service",
+          "sequence-number": 5,
+          "description": "Read the reservation"
+        },
+        {
+          "relationship-unique-id": "reminder-service-to-mail-provider",
+          "sequence-number": 6,
+          "description": "Send the reminder"
+        }
+      ]
+    }
+  ]
+}

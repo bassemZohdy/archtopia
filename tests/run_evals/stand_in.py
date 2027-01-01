@@ -6,6 +6,7 @@ the transcript are not documented there, so they are an assumption that only a r
 
 import json
 import os
+import shutil
 import subprocess
 import sys
 import time
@@ -29,12 +30,21 @@ for script in sorted((plugin / "evals").rglob("fixture.sh")):
     scaffolds[script.parent.name] = sorted(file.relative_to(work).as_posix() for file in work.rglob("*")
                                            if file.is_file())
 
+# What a shell command `calm` would find and print.
+calm = shutil.which("calm")
+if calm:
+    calm = [calm, subprocess.run([calm, "--version"], capture_output=True, text=True, check=True).stdout.strip()]
+for script in scaffolds:  # a file that the model wrote, and one that it only read
+    for name in ("new.architecture.json", "notes.md"):
+        (scratch / f"{output.name}-{script}-work" / name).write_text("{}\n", encoding="utf-8")
+
 with open(os.environ["STAND_IN_RECORD"], "a", encoding="utf-8") as record:
     record.write(json.dumps({
         "arguments": arguments,
         "folder": os.getcwd(),
         "scratch": str(scratch),
         "scaffolds": scaffolds,
+        "calm": calm,
         "files": sorted(path.relative_to(plugin).as_posix() for path in plugin.rglob("*") if path.is_file()),
     }) + "\n")
 
@@ -51,7 +61,8 @@ def run(name, number):
     trace.parent.mkdir()
     usage = {"inputTokens": 100, "cacheCreationInputTokens": 20, "cacheReadInputTokens": 3000, "outputTokens": 50}
     last = {"type": "result", "duration_ms": 4000, "total_cost_usd": 0.01, "modelUsage": {"some-model": usage}}
-    trace.write_text('{"type": "assistant"}\n' + ("" if mode == "no-usage" else json.dumps(last) + "\n"),
+    first = {"type": "assistant"} if mode != "read-only" else {"content": "touch: Read-only file system"}
+    trace.write_text(json.dumps(first) + "\n" + ("" if mode == "no-usage" else json.dumps(last) + "\n"),
                      encoding="utf-8")
     return {"error": "timed out after 180s" if mode == "fail" else None, "tracePath": str(trace)}
 

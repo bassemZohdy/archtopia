@@ -22,7 +22,7 @@ A run needs `--allow` with a number of runs, and Bassem decides that number. Res
 - The name of a case is its folder. It is unique over all suites.
 - `prompt.md` needs `tags`, with exactly one of `smoke`, `sanity` and `regression`, and `max_turns` and `timeout_seconds`. It may not set `runs` or `model`: the runner does.
 - Tag a case with the specialists of its suite that it covers. The check reports what has no case yet.
-- Use the tools `Skill`, `Read`, `Glob`, `Grep` and the like. The runner gives no grant for others, such as `Write` or `Bash`.
+- Use the tools `Skill`, `Read`, `Glob`, `Grep` and the like. The runner refuses others, such as `Write` or `Bash`. The only exception is the suite [`calm`](calm/README.md).
 - Prefer the graders `regex`, `tool_used`, `tool_order` and `file_exists`. `llm` and `baseline` ask a judge model three times per run.
 - Write no `case.yaml`. The runner makes one, with a script that copies `files/` into the empty working folder. Windows needs Git Bash for that.
 - Put single quotes around patterns. The reader accepts only simple `key: value` lines.
