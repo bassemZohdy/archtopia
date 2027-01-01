@@ -91,8 +91,8 @@ Listed first because the lanes wait for them. **Holds up** says what stands stil
   - Smoke, the design, review, readiness and reverse engineering cases have been run, and the cases by area on the new texts of SPC-2 to SPC-8: [log](docs/audits/runs.md)
   - A question about one concern now opens its specialist. Pull request 44
   - [ ] The two [CALM cases](tests/evals/calm/README.md) that call the CLI. The sandbox of the cloud container blocks them, so they need another machine with Linux, macOS or WSL2
-  - [ ] Bassem: what should the two reviews of the order desk expect for "Copies of data are kept current"? All four runs of `review-order-desk` and `review-order-desk-again` say `unknown`, because of the standby replica or the copied invoice address. Suggested: accept `unknown` when the answer gives one of these reasons
-  - *Done when:* both are settled, and the log counts the runs
+  - Decided by Bassem on 2027-01-01: both reviews of the order desk may answer `unknown` for "Copies of data are kept current", when the answer gives the reason. Pull request 47
+  - *Done when:* the CALM cases have run, and the log counts the runs
 - [ ] **PKG-6** Make the text checks block. *After:* OWN-6, SPC-2 to SPC-8, all done. *Files:* `tools/check_text.py`, `tests/text/`
   - Pull request 46. The list is empty on `main`
   - *Done when:* the list of open places is empty, and CI fails on a new one
