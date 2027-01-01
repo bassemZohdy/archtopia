@@ -1,6 +1,6 @@
 # Solution Architecture: [System Name]
 
-> One coherent document — not assembled specialist reports. Normalize terminology,
+> One coherent document — not a stack of separate reports. Normalize terminology,
 > deduplicate recommendations, and keep traceability to requirements throughout.
 
 ## 1. Executive Summary
@@ -94,6 +94,6 @@
 
 [Every validation gate with pass/fail and evidence]
 
-## Appendix: Skill Selection
+## Appendix: Specialists
 
 [Concise selection table: which specialists contributed and why]

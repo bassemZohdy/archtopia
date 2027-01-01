@@ -1,147 +1,115 @@
-# DAP records and runtime contract
+# Records of an architecture project
 
-Supported execution contract: framework 1.0.0, schema 2.0.0, rubric 1.0.0.
-Schema 2 corrects the incomplete earlier wire format; it does not invent new
-normative DAP gates. Old examples are historical inputs, not ready baselines.
-Migrate explicitly and obtain fresh evidence; never manufacture historical approval.
+The format is called DAP: framework 1.0.0, records 2.0.0, criteria 1.0.0. Use it only when a project keeps formal records. A skill writes these files as text. Nothing in this folder computes or checks them.
 
-## Artifact layout
+`project-schema.json` names every field and every allowed value. When this page and the schema differ, the schema is right. `config.example.json` is an example of the settings, with empty places for the names that only people can fill in.
 
-An assessed project has an explicit process/manifest.json with a unique files
-array. Include these files and every local evidence artifact cited by assessments:
+## The files
 
-- architecture.md (twelve arc42 sections by default)
-- sources.json, requirements.json, constraints.json
-- design-elements.json, decisions.json, verification.json, traceability.json
-- process/config.json, process/state.json, process/assessment.json
-- process/reviews.json, process/exceptions.json
-- process/questions.json, process/assumptions.json, process/history.jsonl
+All paths start at one folder of the project, such as `docs/architecture/`.
 
-The evaluator additionally snapshots the manifest itself, the installed schema
-and rubric, and an external configuration if supplied. Undeclared files do not
-affect evaluation. Evidence must resolve within the frozen set; capture external
-evidence with its original URL, version and provenance instead of assuming a
-live page is immutable. Do not put credentials into evidence records.
+| File | Holds |
+| --- | --- |
+| `architecture.md` | The architecture description: the twelve sections of arc42, as headings `## 1. …` to `## 12. …` |
+| `sources.json` | SRC: talks, documents and code that statements come from |
+| `requirements.json` | REQ |
+| `constraints.json` | CON: limits that bind the design, and whether an exception is allowed |
+| `design-elements.json` | DES: the parts and important statements of the design |
+| `decisions.json` | ADR |
+| `verification.json` | VER: how something will be checked, or was |
+| `traceability.json` | The links between all of these |
+| `process/config.json` | Scope, people with authority, limits, weights |
+| `process/state.json` | Where the work stands |
+| `process/questions.json`, `process/assumptions.json`, `process/exceptions.json` | Q, ASM, EXC |
+| `process/reviews.json` | Who looked at what, for which revision, and the answer |
+| `process/assessment.json` | The results of an evaluation, check by check |
+| `process/history.jsonl` | One line of JSON for each round or change |
+| `process/manifest.json` | `{"files": […]}`: every file that belongs to the baseline, with the evidence |
 
-Evidence locators name a manifested file, optionally with a fragment: a JSON
-pointer for JSON files (`requirements.json#/0/id`), an exact Markdown heading or
-`id` attribute (`architecture.md#3. Context and Scope`, `evidence.md#Review`), or
-a verbatim quote of at least 12 characters in other text. A bare file name needs
-non-empty content. A short word that merely occurs somewhere in the file, or a
-JSON file cited without a pointer, does not resolve.
+Each record file is a list. Evidence from outside is copied into the folder, with its address, version and date, because a web page can change. Never store passwords, keys or more personal data than needed.
 
-## Record schemas and identifiers
+## What every record has
 
-project-schema.json is the structural source of truth. Collections are arrays.
-SRC, REQ, CON, DES, ADR, VER, Q, ASM and EXC IDs are typed and globally unique.
-Records carry owner, source/source_revision, revision, baseline_revision and
-status. Preserve superseded records; active records belong to the candidate.
+`id`, `owner`, `source`, `source_revision`, `revision`, `baseline_revision` and `status`.
 
-Sources require confirmed provenance and evidence. Requirements have a named
-scope, priority, acceptance criteria, verification IDs and dependencies. Quality
-requirements also contain stimulus/environment/element/response/threshold.
-Constraints record whether they bind the design and whether a human policy may
-permit an exception. Priority is not authority to waive an obligation.
+- **IDs** look like `REQ-001`, are unique in the whole project and are never used again.
+- **`revision`** counts the changes of this record. **`baseline_revision`** says to which version of the whole it belongs.
+- Replaced records stay, with the status `superseded`.
+- Leave empty what is not known, and add a question. An invented owner or source is worse than an empty field.
 
-Significant designs declare whether a decision is required and list decision IDs.
-Inventory significant assertions as well as named components. Missing ADR IDs
-remain in the decision denominator rather than disappearing. ADRs record context,
-alternatives, criteria, evidence, uncertainty, consequences, dependencies,
-supersession and disposition. Significant proposals cannot become accepted through
-a generated score. DES and ADR implications explicitly classify security, privacy,
-compliance, reversibility, high risk, cross-team impact and cost/currency/horizon.
+## What the kinds add
 
-Verification records include method, acceptance threshold, environment, owner and
-protected targets. Planned is distinct from passed/failed execution; executed
-results need evidence. Questions/assumptions carry owner, impact and blocking
-status. Exceptions carry obligation, residual risk, compensating controls,
-authority, expiry and evidence. Non-waivable obligations cannot be excepted.
+| Kind | Status | What matters |
+| --- | --- | --- |
+| Source | `confirmed`, `unconfirmed`, `superseded` | Only a confirmed source with evidence carries a requirement |
+| Requirement | `active`, `proposed`, `superseded`, `rejected` | Scope, priority (`must`, `should`, `could`, `wont`), acceptance criteria, verifications, dependencies. One about quality also names stimulus, environment, element, response and threshold |
+| Constraint | `active`, `proposed`, `superseded`, `rejected` | Whether it binds, and whether it may be waived. A low priority is no permission to ignore a duty |
+| Design element | `active`, `deprecated`, `superseded` | Significant or supporting, whether it needs a decision, which decisions, and the implications. An important element without its decision stays in the list, with the gap |
+| Decision | `proposed`, `accepted`, `rejected`, `deprecated`, `superseded` | Context, alternatives, criteria, evidence, uncertainty, consequences, dependencies, what it replaces, and the implications |
+| Verification | `planned`, `passed`, `failed`, `superseded` | Method, limit for passing, environment, targets. `passed` and `failed` need evidence |
+| Question | `open`, `answered`, `superseded` | Effect, and whether it blocks |
+| Assumption | `open`, `validated`, `rejected`, `superseded` | Effect, when it has to be checked, and whether it blocks |
+| Exception | `pending`, `approved`, `rejected`, `expired` | The duty, the reason, the remaining risk, what is done against it, until when, and who approved it with which evidence |
 
-## Typed graph
+**Implications** of a design element or a decision say, one by one, whether it touches security, privacy or compliance, cannot be undone, has a high risk or touches several teams, and what it costs with currency and period. They decide which people have to look at it. When in doubt, set them.
 
-Every link has from, to, type, rationale and evidence. Supported types are listed
-in project-schema.json. Source links establish requirement/constraint provenance.
-Requirement/constraint-to-design links or paths through accepted ADRs justify
-design scope. A significant choice also needs the relevant accepted ADR path.
-DES-to-VER links must agree with verification targets and requirement plans.
-Reverse edges are optional; coverage is derived from the same semantic graph.
-Superseded-only, dangling and circular-only paths cannot establish justification.
-The generated RTM is a projection under evaluations/, not a second source of truth.
+## Evidence
 
-## Checkpoint and transitions
+A place names a file from the manifest and the spot in it:
 
-process/state.json uses {revision, state, state_hash}. state_hash is SHA-256 of
-canonical sorted compact UTF-8 JSON plus newline. Use the checkpoint helper
-with an explicit expected revision. Exclusive lock plus atomic replacement
-prevents two cooperating writers from committing the same revision. A leftover
-lock after interruption requires inspection and deliberate recovery, not timeout
-approval or automatic deletion.
+- a pointer in a JSON file: `requirements.json#/0/id`
+- the exact heading in a Markdown file: `architecture.md#3. Context and Scope`
+- an exact quote of twelve characters or more in another text file
 
-State records run_id, stage, mode, versions, baseline_revision, round,
-elapsed_minutes, answered_questions, pending_questions, gate_results,
-pending_reviews, next_action, subject_hash, stability, blocking_findings,
-mandatory_conflicts and incomplete_operations. Stability records confirmed,
-participants, round_id, before_hash, after_hash and evidence. Its hashes cover
-requirements, constraints and sources; participants include requirement owners.
+A word that happens to stand somewhere in a file is no evidence. Neither is a file name for a JSON file without a pointer.
 
-A subject hash binds substantive assessed files and contract versions. Checkpoint,
-review, assessment, history, exceptions and manifest-control files are excluded
-from the subject hash to avoid circular signatures, but included in the full
-input manifest and freshness checks. Reconcile changes and record new dispositions;
-do not copy old signatures onto changed evidence.
+## Links
 
-Interview mode stops at the requirements handoff. Create/update use the same
-execution engine. Requirement changes re-enter interview, design changes re-enter
-design, authority changes re-enter review. Propagate dependency impacts and
-reassess the full candidate. Scripts do not conduct interviews or grant approval.
+Each link has `from`, `to`, `type`, `rationale` and `evidence`. The types are in the schema, such as `requirement_to_design` or `design_to_verification`.
 
-## Assessments and human reviews
+- A requirement leads from its source to a design element and on to a verification.
+- If the design element needs a decision, the way goes over an accepted one that is linked to the requirement as well.
+- A verification names its targets, and the links say the same.
+- A replaced decision, a circle or a link to something that is not there justifies nothing.
 
-process/assessment.json has requirements_quality, decision_coverage and
-artifact_completeness arrays. Generate expected IDs from the rubric:
-dimension:target_id:criterion. Each check also names dimension, target_id,
-criterion, result, baseline_revision, subject_hash, assessor, evidence (locator
-array) and rationale. Missing checks are unknown, duplicates/foreign checks
-invalid. N/A requires reason, authorized_by and authorization_evidence, and cannot
-waive mandatory convergence. No semantic truth is inferred from file existence.
+A table of requirements and their design is a view made from these links. Do not maintain it as a second truth.
 
-Q expands eleven checks per active in-scope requirement plus five set checks and
-one stability check. D expands ten per significant inventoried decision. A expands
-three per arc42 section and three per supporting group. Scope and delivery
-exclusions remain explicit. Empty required populations prevent S. Exact rational
-arithmetic computes S; only display is rounded, to one decimal with ties to even
-on the exact value (never on a binary float).
+## State
 
-Use numbered level-two headings in architecture.md (1 through 12). Passing arc42
-checks cite the matching section's exact heading, for example
-architecture.md#3. Context and Scope. Empty/TBD sections, unrelated headings and
-generated evaluation content cannot establish section completeness.
+`process/state.json` has a `revision` that goes up by one with each save, and `state` with:
 
-process/reviews.json is a list of dispositions with id, kind, targets, status,
-reviewer, baseline_revision, subject_hash, reviewed_at, expires_at and evidence.
-Kinds include architecture, security, privacy, compliance, irreversible,
-high_risk, cross_team and cost. Reviewers must match the configured authority map.
-All significant accepted decisions require architecture disposition; implications
-add mandatory reviews. This implementation conservatively requires human reviews;
-it does not auto-accept under a low-risk delegation. Unset policy escalates.
-Recorded identities are assertions to adjudicate, not cryptographic authentication.
+- the run, the stage and the mode, the versions of the format, and the baseline revision
+- the round, the minutes used, and the questions that are answered or pending
+- the results of the gates so far, the pending reviews and the next action
+- `stability`: whether the owners of the requirements confirmed them, who took part, in which round, and the evidence
+- findings that block, conflicts with fixed limits, and work that was begun and not finished
 
-config.example.json is intentionally unapproved: complete its empty ownership and
-evidence fields and explicitly adopt weights/thresholds. Missing policy blocks
-readiness; invalid weights prevent S but do not suppress independent findings.
+Before you save, read the file again. If its revision is not the one that you started from, somebody else has worked on it: merge first, and do not overwrite.
 
-## Freshness and publication
+## How the work moves
 
-Hash raw bytes for assessed files, except architecture.md: exclude one region
-between DAP EVALUATION BEGIN/END HTML comment markers and normalize trailing
-whitespace. Generated evaluations/ output is excluded entirely. Input changes,
-including assessment, review, external config, rubric and schema changes,
-invalidate reports. Calculation consumes one byte snapshot and checks it again
-before claiming current results.
+- An interview ends with the confirmed requirements. It does not turn into a design by itself.
+- A changed requirement leads back to the interview, a changed design to the design, a changed authority to the reviews. Follow the links to see what else is touched.
+- After a change, give the baseline a new revision. An approval or an assessment that names an older revision is stale. Record a new one. Never move the old one over.
 
-The publisher writes immutable timestamp/UUID reports and Markdown summaries
-under evaluations/, then promotes latest.json after checking freshness.
-Only the canonical latest destination is accepted; source overwrite is refused.
-arch-doc can link the generated summary in its appendix. Publishing is explicitly
-authorized and separate from read-only assessment. A failed assessment may be
-published as blocked; publication is not architecture approval.
+## Reviews and authority
+
+- A review in `process/reviews.json` has `id`, `kind`, `targets`, `status`, `reviewer`, `baseline_revision`, `reviewed_at`, `expires_at` and `evidence`.
+- The kinds are `architecture`, `security`, `privacy`, `compliance`, `irreversible`, `high_risk`, `cross_team` and `cost`.
+- Each accepted decision of importance needs an architecture review. The implications add the others.
+- Only a person whom `process/config.json` names for that kind can approve. If nobody is named, the question goes to the user. An agent approves nothing, and what it writes down about a person is a statement, not a signature.
+- A duty that allows no exception cannot have one.
+
+## Settings
+
+Copy `config.example.json` and have people fill in and approve it: who decides, who reviews, what counts as a high risk, from which cost on, how long an interview may take, and the four weights. The numbers in the example are examples. Without approved weights there is no overall score, and all other findings still count.
+
+## Fields for checksums
+
+The optional tool of this repository compares files by checksum. Its guide says which fields it needs and prints the values. Skills never write such a value and leave the field out or empty: a made-up one looks like proof. Without them, the tool counts the assessments as unknown and says so.
+
+## Evaluation
+
+The skill `architecture-readiness` holds the criteria, the counting rules and the gates. Its results go to `process/assessment.json`, one entry for each check: `id`, `dimension`, `target_id`, `criterion`, `result`, `baseline_revision`, `assessor`, `evidence` and `rationale`. The file groups them by dimension.
+
+Reports go to a new file in `evaluations/`, only when the user asks for it, and never over an older one. That folder does not belong to the baseline. A report may be published while gates are still open, and publication is not architecture approval.
