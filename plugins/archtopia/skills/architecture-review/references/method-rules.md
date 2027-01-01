@@ -11,7 +11,7 @@ Go through the table for every review. If the condition is not met, the answer i
 | RULE-018 Views agree | There are two or more views or documents of the same system | Each view agrees with the views beside it, and with the requirements, constraints and decisions that it refers to | Your own comparison. A contradiction is a `fail`, also when somebody owns it. A part that is left out on purpose is none, if the view says so |
 | RULE-003 Concerns have a view | The description follows a structure of viewpoints and views | Each recorded concern of a stakeholder is answered by at least one view | The list of concerns, and the view for each |
 | RULE-004 Edition of the description standard | The organization uses a standard for architecture descriptions, such as ISO/IEC/IEEE 42010 | The description says which edition it follows | A sentence in the description |
-| RULE-020 Level of C4 diagrams | There is a C4 diagram | Each C4 diagram names its level in the title and shows only elements of that level | The title and the elements |
+| RULE-020 Level of C4 diagrams | There is a C4 diagram | Each C4 diagram names its level in the title. It breaks one element down into parts of that level, and shows people and neighbours only as context | The title and the elements. A context diagram breaks nothing down: it shows the system as a whole, with its people and neighbours |
 
 ## Contracts and names
 
