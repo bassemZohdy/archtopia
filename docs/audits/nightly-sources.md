@@ -27,7 +27,7 @@ Two candidates could be read on 2027-01-01. None is on the list yet, because Bas
 | Candidate | Who writes | How often | Feed | Terms | Kind | Assessment |
 | --- | --- | --- | --- | --- | --- | --- |
 | [MITRE ATLAS](https://github.com/mitre-atlas/atlas-data), attacks on AI systems | MITRE | About once a month. Newest: v2026.12, 2026-12-23 | [Atom](https://github.com/mitre-atlas/atlas-data/releases.atom), works | Not read | Official | **Suggested.** Little noise, and it fits `arch-ai` and `arch-security`. Neither names it today |
-| [Anthropic engineering](https://www.anthropic.com/engineering) | The vendor's engineers | Three entries in October and November 2026, none in December | None seen | Not read | Official only for its own products | Not now: without a feed the script cannot read it |
+| [Anthropic engineering](https://www.anthropic.com/engineering) | The vendor's engineers | Four entries in October and November 2026, none seen for December | None seen | Not read | Official only for its own products | Not now: without a feed the script cannot read it |
 
 **Out of reach.** The network of the cloud session refuses these hosts, so nothing about them is checked here. This says nothing about the sites.
 
