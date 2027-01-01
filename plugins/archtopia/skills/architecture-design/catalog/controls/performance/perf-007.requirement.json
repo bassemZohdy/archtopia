@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "perf-007.requirement.json",
+  "title": "Endurance",
+  "description": "Maintain service targets throughout sustained operation.",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "https://calm.finos.org/release/1.4/meta/control-requirement.json"
+    }
+  ],
+  "properties": {
+    "control-id": {
+      "const": "PERF-007"
+    },
+    "name": {
+      "const": "Endurance"
+    },
+    "description": {
+      "const": "Maintain service targets throughout sustained operation."
+    },
+    "owner": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Role accountable for the control in this scope."
+    },
+    "implementation": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "How and where the requirement is enforced."
+    },
+    "evidence": {
+      "type": "object",
+      "description": "References to reviewable evidence, not raw data.",
+      "properties": {
+        "duration": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Run a representative workload across expected maintenance, cleanup and refresh cycles."
+        },
+        "trend": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Compare early and late latency, resource use and errors against defined drift limits."
+        }
+      },
+      "required": [
+        "duration",
+        "trend"
+      ],
+      "additionalProperties": false
+    },
+    "$schema": {
+      "type": "string",
+      "format": "uri-reference"
+    }
+  },
+  "required": [
+    "control-id",
+    "name",
+    "description",
+    "owner",
+    "implementation",
+    "evidence"
+  ],
+  "additionalProperties": false
+}

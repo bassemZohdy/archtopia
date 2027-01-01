@@ -1,0 +1,232 @@
+{
+  "$schema": "https://calm.finos.org/release/1.4/meta/calm.json",
+  "$id": "queue-load-leveling.pattern.json",
+  "title": "PAT-009 Queue-based load leveling",
+  "description": "Short demand spikes exceed processing capacity.",
+  "type": "object",
+  "properties": {
+    "nodes": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "prefixItems": [
+        {
+          "$ref": "https://calm.finos.org/release/1.4/meta/core.json#/defs/node",
+          "type": "object",
+          "properties": {
+            "unique-id": {
+              "const": "producer"
+            },
+            "node-type": {
+              "const": "service"
+            },
+            "name": {
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Producer"
+            },
+            "description": {
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Submits work and handles deferral or rejection at saturation."
+            }
+          },
+          "required": [
+            "unique-id",
+            "node-type",
+            "name",
+            "description"
+          ]
+        },
+        {
+          "$ref": "https://calm.finos.org/release/1.4/meta/core.json#/defs/node",
+          "type": "object",
+          "properties": {
+            "unique-id": {
+              "const": "queue"
+            },
+            "node-type": {
+              "const": "service"
+            },
+            "name": {
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Queue"
+            },
+            "description": {
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Buffers admitted work within a size and age limit."
+            }
+          },
+          "required": [
+            "unique-id",
+            "node-type",
+            "name",
+            "description"
+          ]
+        },
+        {
+          "$ref": "https://calm.finos.org/release/1.4/meta/core.json#/defs/node",
+          "type": "object",
+          "properties": {
+            "unique-id": {
+              "const": "worker"
+            },
+            "node-type": {
+              "const": "service"
+            },
+            "name": {
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Worker"
+            },
+            "description": {
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Pulls work at a rate the destination can sustain."
+            }
+          },
+          "required": [
+            "unique-id",
+            "node-type",
+            "name",
+            "description"
+          ]
+        },
+        {
+          "$ref": "https://calm.finos.org/release/1.4/meta/core.json#/defs/node",
+          "type": "object",
+          "properties": {
+            "unique-id": {
+              "const": "destination"
+            },
+            "node-type": {
+              "const": "service"
+            },
+            "name": {
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Destination"
+            },
+            "description": {
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Has limited processing capacity that bursts must not exceed."
+            }
+          },
+          "required": [
+            "unique-id",
+            "node-type",
+            "name",
+            "description"
+          ]
+        }
+      ]
+    },
+    "relationships": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "prefixItems": [
+        {
+          "$ref": "https://calm.finos.org/release/1.4/meta/core.json#/defs/relationship",
+          "type": "object",
+          "properties": {
+            "unique-id": {
+              "const": "producer-to-queue"
+            },
+            "description": {
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Buffer admitted work"
+            },
+            "relationship-type": {
+              "const": {
+                "connects": {
+                  "source": {
+                    "node": "producer"
+                  },
+                  "destination": {
+                    "node": "queue"
+                  }
+                }
+              }
+            }
+          },
+          "required": [
+            "unique-id",
+            "description",
+            "relationship-type"
+          ]
+        },
+        {
+          "$ref": "https://calm.finos.org/release/1.4/meta/core.json#/defs/relationship",
+          "type": "object",
+          "properties": {
+            "unique-id": {
+              "const": "worker-to-queue"
+            },
+            "description": {
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Pull work at a controlled rate"
+            },
+            "relationship-type": {
+              "const": {
+                "connects": {
+                  "source": {
+                    "node": "worker"
+                  },
+                  "destination": {
+                    "node": "queue"
+                  }
+                }
+              }
+            }
+          },
+          "required": [
+            "unique-id",
+            "description",
+            "relationship-type"
+          ]
+        },
+        {
+          "$ref": "https://calm.finos.org/release/1.4/meta/core.json#/defs/relationship",
+          "type": "object",
+          "properties": {
+            "unique-id": {
+              "const": "worker-to-destination"
+            },
+            "description": {
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Process against downstream capacity"
+            },
+            "relationship-type": {
+              "const": {
+                "connects": {
+                  "source": {
+                    "node": "worker"
+                  },
+                  "destination": {
+                    "node": "destination"
+                  }
+                }
+              }
+            }
+          },
+          "required": [
+            "unique-id",
+            "description",
+            "relationship-type"
+          ]
+        }
+      ]
+    }
+  },
+  "required": [
+    "nodes",
+    "relationships"
+  ]
+}

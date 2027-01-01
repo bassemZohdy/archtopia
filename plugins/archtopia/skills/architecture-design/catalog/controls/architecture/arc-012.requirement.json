@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "arc-012.requirement.json",
+  "title": "Request idempotency",
+  "description": "Prevent repeated submissions of the same logical command from producing additional effects.",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "https://calm.finos.org/release/1.4/meta/control-requirement.json"
+    }
+  ],
+  "properties": {
+    "control-id": {
+      "const": "ARC-012"
+    },
+    "name": {
+      "const": "Request idempotency"
+    },
+    "description": {
+      "const": "Prevent repeated submissions of the same logical command from producing additional effects."
+    },
+    "owner": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Role accountable for the control in this scope."
+    },
+    "implementation": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "How and where the requirement is enforced."
+    },
+    "evidence": {
+      "type": "object",
+      "description": "References to reviewable evidence, not raw data.",
+      "properties": {
+        "identity": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Document the caller scope, request identifier, matching parameters and supported deduplication window."
+        },
+        "duplicate": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Submit concurrent and delayed copies and verify one business effect, equivalent results and rejection of a reused identifier with changed intent."
+        }
+      },
+      "required": [
+        "identity",
+        "duplicate"
+      ],
+      "additionalProperties": false
+    },
+    "$schema": {
+      "type": "string",
+      "format": "uri-reference"
+    }
+  },
+  "required": [
+    "control-id",
+    "name",
+    "description",
+    "owner",
+    "implementation",
+    "evidence"
+  ],
+  "additionalProperties": false,
+  "$comment": "AWS Builders Library: https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/"
+}

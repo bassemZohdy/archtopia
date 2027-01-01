@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "sec-012.requirement.json",
+  "title": "Sensitive data minimization",
+  "description": "Limit model inputs to information necessary for the specific request.",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "https://calm.finos.org/release/1.4/meta/control-requirement.json"
+    }
+  ],
+  "properties": {
+    "control-id": {
+      "const": "SEC-012"
+    },
+    "name": {
+      "const": "Sensitive data minimization"
+    },
+    "description": {
+      "const": "Limit model inputs to information necessary for the specific request."
+    },
+    "owner": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Role accountable for the control in this scope."
+    },
+    "implementation": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "How and where the requirement is enforced."
+    },
+    "evidence": {
+      "type": "object",
+      "description": "References to reviewable evidence, not raw data.",
+      "properties": {
+        "minimization": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Compare transmitted fields with task needs and verify omission or masking of unnecessary personal information."
+        },
+        "secret-exclusion": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Verify that tokens, passwords, secrets and other credentials never enter model context, responses or telemetry."
+        }
+      },
+      "required": [
+        "minimization",
+        "secret-exclusion"
+      ],
+      "additionalProperties": false
+    },
+    "$schema": {
+      "type": "string",
+      "format": "uri-reference"
+    }
+  },
+  "required": [
+    "control-id",
+    "name",
+    "description",
+    "owner",
+    "implementation",
+    "evidence"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "sec-047.requirement.json",
+  "title": "Vulnerability remediation",
+  "description": "Find and correct exploitable weaknesses in code, dependencies and runtime images within agreed deadlines.",
+  "$comment": "NIST RA-5, SI-2: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "https://calm.finos.org/release/1.4/meta/control-requirement.json"
+    }
+  ],
+  "properties": {
+    "control-id": {
+      "const": "SEC-047"
+    },
+    "name": {
+      "const": "Vulnerability remediation"
+    },
+    "description": {
+      "const": "Find and correct exploitable weaknesses in code, dependencies and runtime images within agreed deadlines."
+    },
+    "owner": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Role accountable for the control in this scope."
+    },
+    "implementation": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "How and where the requirement is enforced."
+    },
+    "evidence": {
+      "type": "object",
+      "description": "References to reviewable evidence, not raw data.",
+      "properties": {
+        "detection": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Verify that scans cover every deployed artifact and that newly published vulnerabilities trigger reassessment without a new release."
+        },
+        "remediation": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Trace sampled findings from detection to a tested fix or an approved, expiring exception and compare elapsed time with the deadline for their severity."
+        }
+      },
+      "required": [
+        "detection",
+        "remediation"
+      ],
+      "additionalProperties": false
+    },
+    "$schema": {
+      "type": "string",
+      "format": "uri-reference"
+    }
+  },
+  "required": [
+    "control-id",
+    "name",
+    "description",
+    "owner",
+    "implementation",
+    "evidence"
+  ],
+  "additionalProperties": false
+}

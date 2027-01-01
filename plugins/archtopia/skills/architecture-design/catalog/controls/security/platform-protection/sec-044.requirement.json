@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "sec-044.requirement.json",
+  "title": "Shared resource isolation",
+  "description": "Prevent residual information from crossing tenant or workload boundaries when shared resources are reused.",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "https://calm.finos.org/release/1.4/meta/control-requirement.json"
+    }
+  ],
+  "properties": {
+    "control-id": {
+      "const": "SEC-044"
+    },
+    "name": {
+      "const": "Shared resource isolation"
+    },
+    "description": {
+      "const": "Prevent residual information from crossing tenant or workload boundaries when shared resources are reused."
+    },
+    "owner": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Role accountable for the control in this scope."
+    },
+    "implementation": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "How and where the requirement is enforced."
+    },
+    "evidence": {
+      "type": "object",
+      "description": "References to reviewable evidence, not raw data.",
+      "properties": {
+        "reuse": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Identify reusable storage, buffers and temporary workspaces and document isolation or clearing before reassignment."
+        },
+        "handover": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Reassign a resource containing synthetic markers and verify that the next authorized consumer cannot observe the previous contents."
+        }
+      },
+      "required": [
+        "reuse",
+        "handover"
+      ],
+      "additionalProperties": false
+    },
+    "$schema": {
+      "type": "string",
+      "format": "uri-reference"
+    }
+  },
+  "required": [
+    "control-id",
+    "name",
+    "description",
+    "owner",
+    "implementation",
+    "evidence"
+  ],
+  "additionalProperties": false,
+  "$comment": "NIST SC-4: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+}

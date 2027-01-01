@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ops-001.requirement.json",
+  "title": "Service reliability objectives",
+  "description": "Define user-visible reliability targets and actions for excessive failures.",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "https://calm.finos.org/release/1.4/meta/control-requirement.json"
+    }
+  ],
+  "properties": {
+    "control-id": {
+      "const": "OPS-001"
+    },
+    "name": {
+      "const": "Service reliability objectives"
+    },
+    "description": {
+      "const": "Define user-visible reliability targets and actions for excessive failures."
+    },
+    "owner": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Role accountable for the control in this scope."
+    },
+    "implementation": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "How and where the requirement is enforced."
+    },
+    "evidence": {
+      "type": "object",
+      "description": "References to reviewable evidence, not raw data.",
+      "properties": {
+        "indicator": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Specify successful and eligible events, exclusions, target and time window."
+        },
+        "budget": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Recalculate the allowed failure budget and verify escalation when consumption exceeds policy."
+        }
+      },
+      "required": [
+        "indicator",
+        "budget"
+      ],
+      "additionalProperties": false
+    },
+    "$schema": {
+      "type": "string",
+      "format": "uri-reference"
+    }
+  },
+  "required": [
+    "control-id",
+    "name",
+    "description",
+    "owner",
+    "implementation",
+    "evidence"
+  ],
+  "additionalProperties": false
+}

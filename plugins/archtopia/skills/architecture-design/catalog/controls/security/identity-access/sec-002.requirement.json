@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "sec-002.requirement.json",
+  "title": "Service identity",
+  "description": "Authenticate each calling workload independently of any delegated user identity.",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "https://calm.finos.org/release/1.4/meta/control-requirement.json"
+    }
+  ],
+  "properties": {
+    "control-id": {
+      "const": "SEC-002"
+    },
+    "name": {
+      "const": "Service identity"
+    },
+    "description": {
+      "const": "Authenticate each calling workload independently of any delegated user identity."
+    },
+    "owner": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Role accountable for the control in this scope."
+    },
+    "implementation": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "How and where the requirement is enforced."
+    },
+    "evidence": {
+      "type": "object",
+      "description": "References to reviewable evidence, not raw data.",
+      "properties": {
+        "identity": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Verify that the receiving service checks the caller's identity, intended recipient and credential validity before processing."
+        },
+        "scope": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Confirm that a valid user context cannot authorize an untrusted workload or expand its service permissions."
+        }
+      },
+      "required": [
+        "identity",
+        "scope"
+      ],
+      "additionalProperties": false
+    },
+    "$schema": {
+      "type": "string",
+      "format": "uri-reference"
+    }
+  },
+  "required": [
+    "control-id",
+    "name",
+    "description",
+    "owner",
+    "implementation",
+    "evidence"
+  ],
+  "additionalProperties": false,
+  "$comment": "NIST IA-9, AC-6: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+}

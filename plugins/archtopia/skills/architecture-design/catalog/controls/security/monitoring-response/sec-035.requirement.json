@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "sec-035.requirement.json",
+  "title": "Incident response readiness",
+  "description": "Exercise a documented process for containing incidents, preserving evidence and returning to service.",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "https://calm.finos.org/release/1.4/meta/control-requirement.json"
+    }
+  ],
+  "properties": {
+    "control-id": {
+      "const": "SEC-035"
+    },
+    "name": {
+      "const": "Incident response readiness"
+    },
+    "description": {
+      "const": "Exercise a documented process for containing incidents, preserving evidence and returning to service."
+    },
+    "owner": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Role accountable for the control in this scope."
+    },
+    "implementation": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "How and where the requirement is enforced."
+    },
+    "evidence": {
+      "type": "object",
+      "description": "References to reviewable evidence, not raw data.",
+      "properties": {
+        "readiness": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Verify named response roles, escalation routes, containment authority and criteria for safe restoration."
+        },
+        "exercise": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Review a timed exercise covering detection through recovery, including evidence handling and assigned corrective actions."
+        }
+      },
+      "required": [
+        "readiness",
+        "exercise"
+      ],
+      "additionalProperties": false
+    },
+    "$schema": {
+      "type": "string",
+      "format": "uri-reference"
+    }
+  },
+  "required": [
+    "control-id",
+    "name",
+    "description",
+    "owner",
+    "implementation",
+    "evidence"
+  ],
+  "additionalProperties": false,
+  "$comment": "NIST IR-3, IR-4: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+}

@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "risk-review.decorator.standard.json",
+  "title": "DEC-009 Risk review",
+  "description": "Associate a threat scenario and mitigation review with a trust boundary.",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "https://calm.finos.org/release/1.4/meta/decorators.json#/defs/decorator"
+    }
+  ],
+  "properties": {
+    "unique-id": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "type": {
+      "const": "risk-review"
+    },
+    "target-type": {
+      "const": [
+        "architecture"
+      ]
+    },
+    "target": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "applies-to": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "data": {
+      "type": "object",
+      "properties": {
+        "scenario": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "mitigation-ref": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "disposition": {
+          "enum": [
+            "open",
+            "mitigated",
+            "accepted",
+            "transferred"
+          ]
+        },
+        "owner-role": {
+          "type": "string",
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "scenario",
+        "mitigation-ref",
+        "disposition",
+        "owner-role"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "unique-id",
+    "type",
+    "target-type",
+    "target",
+    "applies-to",
+    "data"
+  ]
+}

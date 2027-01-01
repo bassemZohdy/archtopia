@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "cmp-005.requirement.json",
+  "title": "Individual rights requests",
+  "description": "Fulfil applicable individual rights requests within the governing deadlines.",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "https://calm.finos.org/release/1.4/meta/control-requirement.json"
+    }
+  ],
+  "properties": {
+    "control-id": {
+      "const": "CMP-005"
+    },
+    "name": {
+      "const": "Individual rights requests"
+    },
+    "description": {
+      "const": "Fulfil applicable individual rights requests within the governing deadlines."
+    },
+    "owner": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Role accountable for the control in this scope."
+    },
+    "implementation": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "How and where the requirement is enforced."
+    },
+    "evidence": {
+      "type": "object",
+      "description": "References to reviewable evidence, not raw data.",
+      "properties": {
+        "intake": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Verify requester identity, authority, applicable rights and due date before processing."
+        },
+        "completion": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Trace a request across relevant stores and processors to a documented response or justified refusal."
+        }
+      },
+      "required": [
+        "intake",
+        "completion"
+      ],
+      "additionalProperties": false
+    },
+    "$schema": {
+      "type": "string",
+      "format": "uri-reference"
+    }
+  },
+  "required": [
+    "control-id",
+    "name",
+    "description",
+    "owner",
+    "implementation",
+    "evidence"
+  ],
+  "additionalProperties": false
+}

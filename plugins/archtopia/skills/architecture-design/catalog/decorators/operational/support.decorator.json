@@ -1,0 +1,19 @@
+{
+  "$schema": "../../standards/decorators/operational/support.decorator.standard.json",
+  "unique-id": "example-support",
+  "type": "support",
+  "target-type": [
+    "architecture"
+  ],
+  "target": [
+    "../examples/cache-aside.architecture.json"
+  ],
+  "applies-to": [
+    "application"
+  ],
+  "data": {
+    "runbook-ref": "example:read-runbook",
+    "dashboard-ref": "example:read-dashboard",
+    "escalation-ref": "example:rotation"
+  }
+}

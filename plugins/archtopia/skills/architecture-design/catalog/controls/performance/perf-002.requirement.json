@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "perf-002.requirement.json",
+  "title": "Sustained throughput",
+  "description": "Sustain the required useful processing rate within latency and error limits.",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "https://calm.finos.org/release/1.4/meta/control-requirement.json"
+    }
+  ],
+  "properties": {
+    "control-id": {
+      "const": "PERF-002"
+    },
+    "name": {
+      "const": "Sustained throughput"
+    },
+    "description": {
+      "const": "Sustain the required useful processing rate within latency and error limits."
+    },
+    "owner": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Role accountable for the control in this scope."
+    },
+    "implementation": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "How and where the requirement is enforced."
+    },
+    "evidence": {
+      "type": "object",
+      "description": "References to reviewable evidence, not raw data.",
+      "properties": {
+        "profile": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Specify demand rate, concurrency, payload distribution and duration."
+        },
+        "capacity": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Measure successful completions per time unit and verify that backlog remains within bounds."
+        }
+      },
+      "required": [
+        "profile",
+        "capacity"
+      ],
+      "additionalProperties": false
+    },
+    "$schema": {
+      "type": "string",
+      "format": "uri-reference"
+    }
+  },
+  "required": [
+    "control-id",
+    "name",
+    "description",
+    "owner",
+    "implementation",
+    "evidence"
+  ],
+  "additionalProperties": false
+}

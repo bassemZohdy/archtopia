@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "arc-013.requirement.json",
+  "title": "Concurrent update safety",
+  "description": "Prevent a stale modification from silently overwriting a newer accepted change.",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "https://calm.finos.org/release/1.4/meta/control-requirement.json"
+    }
+  ],
+  "properties": {
+    "control-id": {
+      "const": "ARC-013"
+    },
+    "name": {
+      "const": "Concurrent update safety"
+    },
+    "description": {
+      "const": "Prevent a stale modification from silently overwriting a newer accepted change."
+    },
+    "owner": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Role accountable for the control in this scope."
+    },
+    "implementation": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "How and where the requirement is enforced."
+    },
+    "evidence": {
+      "type": "object",
+      "description": "References to reviewable evidence, not raw data.",
+      "properties": {
+        "conflict-policy": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Define version checks or serialization rules for each concurrently mutable resource."
+        },
+        "race": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Submit conflicting updates based on the same version and verify explicit conflict handling or a documented merge without lost changes."
+        }
+      },
+      "required": [
+        "conflict-policy",
+        "race"
+      ],
+      "additionalProperties": false
+    },
+    "$schema": {
+      "type": "string",
+      "format": "uri-reference"
+    }
+  },
+  "required": [
+    "control-id",
+    "name",
+    "description",
+    "owner",
+    "implementation",
+    "evidence"
+  ],
+  "additionalProperties": false,
+  "$comment": "RFC 9110 section 13.1.1: https://www.rfc-editor.org/rfc/rfc9110.html#section-13.1.1"
+}

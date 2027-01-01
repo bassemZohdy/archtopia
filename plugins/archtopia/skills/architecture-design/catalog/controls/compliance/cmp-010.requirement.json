@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "cmp-010.requirement.json",
+  "title": "Privacy notice accuracy",
+  "description": "Provide applicable privacy notices that reflect actual collection, use and sharing practices.",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "https://calm.finos.org/release/1.4/meta/control-requirement.json"
+    }
+  ],
+  "properties": {
+    "control-id": {
+      "const": "CMP-010"
+    },
+    "name": {
+      "const": "Privacy notice accuracy"
+    },
+    "description": {
+      "const": "Provide applicable privacy notices that reflect actual collection, use and sharing practices."
+    },
+    "owner": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Role accountable for the control in this scope."
+    },
+    "implementation": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "How and where the requirement is enforced."
+    },
+    "evidence": {
+      "type": "object",
+      "description": "References to reviewable evidence, not raw data.",
+      "properties": {
+        "comparison": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Compare the notice with active data flows, purposes, recipients and available rights."
+        },
+        "delivery": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Demonstrate delivery of the correct notice version at required collection points and after material changes."
+        }
+      },
+      "required": [
+        "comparison",
+        "delivery"
+      ],
+      "additionalProperties": false
+    },
+    "$schema": {
+      "type": "string",
+      "format": "uri-reference"
+    }
+  },
+  "required": [
+    "control-id",
+    "name",
+    "description",
+    "owner",
+    "implementation",
+    "evidence"
+  ],
+  "additionalProperties": false,
+  "$comment": "NIST PT-5: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+}

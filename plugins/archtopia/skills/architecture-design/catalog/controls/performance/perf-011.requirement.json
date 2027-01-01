@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "perf-011.requirement.json",
+  "title": "Blocking resource contention",
+  "description": "Keep execution capacity available when slow input or output operations accumulate.",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "https://calm.finos.org/release/1.4/meta/control-requirement.json"
+    }
+  ],
+  "properties": {
+    "control-id": {
+      "const": "PERF-011"
+    },
+    "name": {
+      "const": "Blocking resource contention"
+    },
+    "description": {
+      "const": "Keep execution capacity available when slow input or output operations accumulate."
+    },
+    "owner": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Role accountable for the control in this scope."
+    },
+    "implementation": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "How and where the requirement is enforced."
+    },
+    "evidence": {
+      "type": "object",
+      "description": "References to reviewable evidence, not raw data.",
+      "properties": {
+        "wait-profile": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Measure blocked workers, queue wait and available execution slots under representative dependency latency."
+        },
+        "progress": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Demonstrate that unrelated requests continue to progress within their wait-time target as concurrent waits increase."
+        }
+      },
+      "required": [
+        "wait-profile",
+        "progress"
+      ],
+      "additionalProperties": false
+    },
+    "$schema": {
+      "type": "string",
+      "format": "uri-reference"
+    }
+  },
+  "required": [
+    "control-id",
+    "name",
+    "description",
+    "owner",
+    "implementation",
+    "evidence"
+  ],
+  "additionalProperties": false,
+  "$comment": "Azure synchronous I/O: https://learn.microsoft.com/en-us/azure/architecture/antipatterns/synchronous-io/"
+}
