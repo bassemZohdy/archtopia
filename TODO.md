@@ -28,7 +28,7 @@ Work packages for the [plan](docs/plans/PLAN.md). The plan is final since 2026-1
 | **OWN** Bassem | Decisions, accounts, reading | 3, 15, 18 | 5 | 6, 7 | 8, 9, 10, 21 | 11 to 14, 19 |
 
 **The longest chain** decides when the plugin can be submitted, so keep it moving before anything else. What is left of it:
-OWN-6 → SPC-2 to SPC-8 → PKG-6 → OWN-8 → TST-6 → TST-7 and TST-9 → PKG-8 → OWN-9 and OWN-10 → WEB-3 → PKG-9 → OWN-11. Two of the last steps, OWN-8 and OWN-9, are on it because they wait for the skills and for the release.
+SPC-2 to SPC-8 → OWN-6 → PKG-6 → OWN-8 → TST-6 → TST-7 and TST-9 → PKG-8 → OWN-9 and OWN-10 → WEB-3 → PKG-9 → OWN-11. Two of the last steps, OWN-8 and OWN-9, are on it because they wait for the skills and for the release.
 
 **How many sessions:** up to ten in stage 3, when the specialists fan out. Three to five are a sensible number, because more would mostly wait for Bassem's reading or the shared usage limit.
 
@@ -46,7 +46,8 @@ Listed first because the lanes wait for them. **Holds up** says what stands stil
   - In the [portal](https://claude.ai/directory/manage): **Submit new**, **Plugin bundle**, repository `bassemZohdy/archtopia`, path `plugins/archtopia`, then **Validate**. Stop there
   - Use the account that should own the listing for good: a repository folder belongs to the first organization that submits it. Submitting needs a paid plan and GitHub connected in that account
   - Checked without Bassem on 2027-01-01 with Claude Code 2.1.358: `claude plugin validate --strict --profile directory plugins/archtopia` finds nothing on `main` after the merges. It is a part of the portal's checks and does not check if the name is taken. A search of the directory on 2026-12-31 found no Archtopia. The nearest name was AITOPIA, a plugin for images and video
-- [ ] **OWN-6** Read the pilot specialist `arch-security`. *After:* SPC-1. *Holds up:* SPC-2 to SPC-8
+- [ ] **OWN-6** Read the specialists once, all together: the pilot `arch-security` on `main`, and the seven pull requests of SPC-2 to SPC-8. *After:* SPC-1, SPC-2 to SPC-8 written. *Holds up:* PKG-6
+  - Bassem decided on 2027-01-01 to have all of them written in one go and to review them once at the end, instead of reading the pilot first
 - [ ] **OWN-7** Read the wording of the 17 method rules, RULE-018 first. *After:* ENT-4. *Holds up:* PKG-7, which freezes the content
 - [ ] **OWN-8** Name a real system for the trial, and somebody who can judge the answers. Postponed by Bassem until the skills are written. *After:* PKG-6. *Holds up:* TST-6
 - [ ] **OWN-9** Point archtopia.dev at the page, and choose a support address: the issues page, or one of your own. Postponed by Bassem until the release. *After:* PKG-8. *Holds up:* WEB-3
@@ -88,20 +89,20 @@ Listed first because the lanes wait for them. **Holds up** says what stands stil
 
 ## Stage 3: content
 
-- [ ] **SPC-2** compliance, governance, ai. *After:* OWN-6. *Files:* `L/specialists/arch-compliance/`, `L/specialists/arch-governance/`, `L/specialists/arch-ai/`
-- [ ] **SPC-3** data, ddd, api, integration, event. *After:* OWN-6. *Files:* `L/specialists/arch-data/`, `L/specialists/arch-ddd/`, `L/specialists/arch-api/`, `L/specialists/arch-integration/`, `L/specialists/arch-event/`
-- [ ] **SPC-4** microservices, resilience, observability, perf, cloud. *After:* OWN-6. *Files:* `L/specialists/arch-microservices/`, `L/specialists/arch-resilience/`, `L/specialists/arch-observability/`, `L/specialists/arch-perf/`, `L/specialists/arch-cloud/`
-- [ ] **SPC-5** devops, test, fitness, features, metrics, cost. *After:* OWN-6. *Files:* `L/specialists/arch-devops/`, `L/specialists/arch-test/`, `L/specialists/arch-fitness/`, `L/specialists/arch-features/`, `L/specialists/arch-metrics/`, `L/specialists/arch-cost/`
-- [ ] **SPC-6** patterns, principles, antipatterns, migration, refactoring. *After:* OWN-6. *Files:* `L/specialists/arch-patterns/`, `L/specialists/arch-principles/`, `L/specialists/arch-antipatterns/`, `L/specialists/arch-migration/`, `L/specialists/arch-refactoring/`
-- [ ] **SPC-7** frontend, accessibility, usability, diagrams, interview. *After:* OWN-6. *Files:* `L/specialists/arch-frontend/`, `L/specialists/arch-accessibility/`, `L/specialists/arch-usability/`, `L/specialists/arch-diagrams/`, `L/specialists/arch-interview/`
-- [ ] **SPC-8** decision, doc: the two with the most templates. *After:* OWN-6. *Files:* `L/specialists/arch-decision/`, `L/specialists/arch-doc/`
+- [ ] **SPC-2** compliance, governance, ai. *After:* SPC-1. *Files:* `L/specialists/arch-compliance/`, `L/specialists/arch-governance/`, `L/specialists/arch-ai/`
+- [ ] **SPC-3** data, ddd, api, integration, event. *After:* SPC-1. *Files:* `L/specialists/arch-data/`, `L/specialists/arch-ddd/`, `L/specialists/arch-api/`, `L/specialists/arch-integration/`, `L/specialists/arch-event/`
+- [ ] **SPC-4** microservices, resilience, observability, perf, cloud. *After:* SPC-1. *Files:* `L/specialists/arch-microservices/`, `L/specialists/arch-resilience/`, `L/specialists/arch-observability/`, `L/specialists/arch-perf/`, `L/specialists/arch-cloud/`
+- [ ] **SPC-5** devops, test, fitness, features, metrics, cost. *After:* SPC-1. *Files:* `L/specialists/arch-devops/`, `L/specialists/arch-test/`, `L/specialists/arch-fitness/`, `L/specialists/arch-features/`, `L/specialists/arch-metrics/`, `L/specialists/arch-cost/`
+- [ ] **SPC-6** patterns, principles, antipatterns, migration, refactoring. *After:* SPC-1. *Files:* `L/specialists/arch-patterns/`, `L/specialists/arch-principles/`, `L/specialists/arch-antipatterns/`, `L/specialists/arch-migration/`, `L/specialists/arch-refactoring/`
+- [ ] **SPC-7** frontend, accessibility, usability, diagrams, interview. *After:* SPC-1. *Files:* `L/specialists/arch-frontend/`, `L/specialists/arch-accessibility/`, `L/specialists/arch-usability/`, `L/specialists/arch-diagrams/`, `L/specialists/arch-interview/`
+- [ ] **SPC-8** decision, doc: the two with the most templates. *After:* SPC-1. *Files:* `L/specialists/arch-decision/`, `L/specialists/arch-doc/`
   - *SPC-2 to SPC-8 are done when:* the text check is clean for their folders, and each specialist follows the recipe of the pilot
 - [ ] **TST-12** What is left of the runs for the content that was merged before its runs (**runs models**). *After:* OWN-20. *Files:* `docs/audits/runs.md`; what fails is corrected in a pull request for the files that it concerns
   - Smoke, the design, review, readiness and reverse engineering cases have been run: [log](docs/audits/runs.md)
   - [ ] The two [CALM cases](tests/evals/calm/README.md) that call the CLI. The sandbox of the cloud container blocks them, so they need another machine with Linux, macOS or WSL2
   - [ ] Bassem: what should the two reviews of the order desk expect for "Copies of data are kept current"? All four runs of `review-order-desk` and `review-order-desk-again` say `unknown`, because of the standby replica or the copied invoice address. Suggested: accept `unknown` when the answer gives one of these reasons
   - *Done when:* both are settled, and the log counts the runs
-- [ ] **PKG-6** Make the text checks block. *After:* SPC-2, SPC-3, SPC-4, SPC-5, SPC-6, SPC-7, SPC-8. *Files:* `tools/check_text.py`, `tests/text/`
+- [ ] **PKG-6** Make the text checks block. *After:* OWN-6, SPC-2, SPC-3, SPC-4, SPC-5, SPC-6, SPC-7, SPC-8. *Files:* `tools/check_text.py`, `tests/text/`
   - *Done when:* the list of open places is empty, and CI fails on a new one
 - [ ] **WCH-3** Model step and pull requests, only with Bassem's yes (**runs models**). *After:* WCH-4, PKG-6. *Files:* `tools/watch/`, `tests/watch/`, `.github/workflows/watch.yml`
   - *Blocks nothing.* The release does not wait for it, and it pauses from PKG-7 to the release
