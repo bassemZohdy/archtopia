@@ -13,6 +13,23 @@ For a DAP invocation, read `../../framework/contribution-contract.md`. Keep stan
 within their requested scope. Use `assets/strategy-template.md` and record VER register with requirement/constraint/design mappings, method, acceptance threshold, environment, owner and planned versus executed evidence.
 Return evidence-linked proposals and VER plans, not invented approvals or delivery proof.
 
+## Controls from the catalog
+
+The catalog gives each control an evidence check, and each pattern a list of what to
+verify beyond the diagram. This specialist turns both into tests.
+
+1. Read `../../catalog/by-skill.md`, the row `arch-test`. It says what to load.
+2. Start from the controls and patterns that were already selected for this task. Do not select new ones here.
+   When nothing was selected, say so and work from the requirements.
+3. For each of them open the evidence check, or the part "Verify beyond the diagram".
+   Write one test that would show `pass` and one observation that would show `fail`.
+4. Give one of the four answers `pass`, `fail`, `unknown` or `does not apply`.
+   A planned test that did not run is `unknown`, not `pass`.
+5. Where the index says "own rule", say that the control is a rule of this library and not an outside standard.
+6. Never make up an ID. Without a control, name the requirement or the decision instead.
+
+If the catalog is missing, go on with this file and say that no control was looked up.
+
 ## Workflow
 
 ```
@@ -106,8 +123,9 @@ Verify service contracts between teams.
 ```
 
 **Tools:**
-- Pact — Contract testing framework
-- Spring Cloud Contract — JVM contracts
+- Pact — several languages, driven by the consumer
+- Spring Cloud Contract — JVM, driven by the provider
+- Postman — several languages, based on collections
 
 ### E2E Tests
 
@@ -196,6 +214,7 @@ the coverage of critical requirements and failure modes.
 | **Fragile Tests** | Break with changes | Stable selectors |
 | **Slow Tests** | Block CI pipeline | Parallelize, optimize |
 | **Flaky Tests** | Non-deterministic | Isolate, fix |
+| **Test Interdependence** | Tests affect each other | Independent tests |
 
 ## Examples
 
@@ -211,8 +230,7 @@ the coverage of critical requirements and failure modes.
 
 ## Further Reading
 
-- `references/test-deep-dive.md` — Test Architecture Deep Dive
-- `references/test-strategy.md` — Test Pyramid Reference
+- `references/test-deep-dive.md` — Choice of the test portfolio and mutation testing
 
 ## Cross-skill handoff
 

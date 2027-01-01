@@ -13,6 +13,21 @@ For a DAP invocation, read `../../framework/contribution-contract.md`. Keep stan
 within their requested scope. Use `assets/review-template.md` and record flag/experiment IDs, exposure and privacy policy, owner/expiry, guardrail thresholds, approval, kill-switch checks and removal criteria.
 Return evidence-linked proposals and VER plans, not invented approvals or delivery proof.
 
+## Controls from the catalog
+
+The catalog holds controls with an ID, a requirement, checks and a source.
+Use them for a design and for a review, so that the advice can be checked.
+
+1. Read `../../catalog/by-skill.md`, the row `arch-features`. It names the groups and says how many to load.
+2. Pick the groups from the flags, the rollout and the way back of this task, not from habit.
+3. Open the index of each group. Name the ID, the requirement and what the evidence shows.
+4. In a design, tie each control to a flag or a step of the rollout. In a review, give one of the
+   four answers `pass`, `fail`, `unknown` or `does not apply`. No evidence means `unknown`, not `fail`.
+5. Where the index says "own rule", say that the control is a rule of this library and not an outside standard.
+6. When no control fits, write the finding without an ID. Never make up an ID.
+
+If the catalog is missing, go on with this file and say that no control was looked up.
+
 ## Workflow
 
 ```
@@ -136,7 +151,7 @@ license, hosting model and support lifecycle before selection.
 3. **Testing** - Test both states
 4. **Rollout** - Gradually enable
 5. **Monitoring** - Track usage and errors
-6. **Cleanup** - Remove flag when stable
+6. **Cleanup** - Retire temporary flags after rollout; give permanent entitlement or operational flags an owner and a review
 
 ### Cleanup Checklist
 
@@ -166,7 +181,16 @@ test them periodically instead of deleting every flag after a rollout.
 
 ## Further Reading
 
-- `references/feature-management.md` — Feature Management Reference
+- [OpenFeature specification](https://openfeature.dev/specification/) — vendor-neutral evaluation API
+
+### Editions and dates
+
+These were looked up on 2027-01-01. Standards change, so check the source again
+before a date or an edition decides something.
+
+| Source | Edition seen |
+|--------|--------------|
+| OpenFeature | CNCF incubating project; specification 0.9.0 and OFREP 0.3.0 named in the project update of mid-2026 |
 
 ## Cross-skill handoff
 

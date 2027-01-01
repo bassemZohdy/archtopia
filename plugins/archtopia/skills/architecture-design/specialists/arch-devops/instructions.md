@@ -13,6 +13,24 @@ For a DAP invocation, read `../../framework/contribution-contract.md`. Keep stan
 within their requested scope. Use `assets/review-template.md` and record artifact identity and provenance, environment ownership, promotion approvals, rollout/rollback thresholds and verification evidence.
 Return evidence-linked proposals and VER plans, not invented approvals or delivery proof.
 
+## Controls from the catalog
+
+The catalog holds controls with an ID, a requirement, checks and a source.
+Use them for a design and for a review, so that the advice can be checked.
+
+1. Read `../../catalog/by-skill.md`, the row `arch-devops`. It names the groups and says how many to load.
+2. Pick the groups from the pipeline, the environments and the release of this task, not from habit.
+3. Open the index of each group. Name the ID, the requirement and what the evidence shows.
+4. In a design, tie each control to a risk and to a stage of the pipeline. In a review, give one of the
+   four answers `pass`, `fail`, `unknown` or `does not apply`. No evidence means `unknown`, not `fail`.
+5. Where the index says "own rule", say that the control is a rule of this library and not an outside standard.
+6. When no control fits, write the finding without an ID. Never make up an ID.
+
+The same row names patterns. A pattern is a choice, not a duty. Look only at what the pattern needs from the rollout.
+When one fits, name its ID, its cost and what has to be verified beyond the diagram.
+
+If the catalog is missing, go on with this file and say that no control was looked up.
+
 ## Workflow
 
 ```
@@ -201,7 +219,7 @@ graph LR
 |------|-------------|
 | **ArgoCD** | Kubernetes GitOps with UI |
 | **Flux** | GitOps toolkit |
-| **Jenkins X** | Cloud-native CI/CD |
+| **Jenkins X** | Cloud-native CI/CD; renamed to JayeX in 2026, so check its state before adopting it |
 
 ## Step 6: Environments & Release Management
 
@@ -291,13 +309,23 @@ not prove that the deployed artifact is the one that was reviewed.
 
 ## Further Reading
 
-- `references/devops-practices.md` — CI/CD, IaC, and release-management deep dive
-- `references/deployment-strategies.md` — Blue-green, canary, and rolling comparison
-- `references/deployment-deep-dive.md` — Kubernetes, GitOps, and advanced deployment
+- `references/devops-practices.md` — Comparison of the strategies, rollback triggers, quality gates and more about Kubernetes
 
 For release provenance, use the [SLSA v1.2 specification](https://slsa.dev/spec/v1.2/)
 and record which build/source track properties are verified. SBOM generation and
 provenance verification are complementary controls.
+
+### Editions and dates
+
+These were looked up on 2027-01-01. Standards change, so check the source again
+before a date or an edition decides something.
+
+| Source | Edition seen |
+|--------|--------------|
+| DORA metrics | Five metrics; newest report found: 2025 |
+| SLSA | 1.2, November 2025 |
+| Ingress NGINX | Retired in March 2026 |
+| Jenkins X | Renamed to JayeX, announced in April 2026 |
 
 ## Cross-skill handoff
 

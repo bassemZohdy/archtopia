@@ -33,7 +33,7 @@ module.exports = {
 ```yaml
 # GitHub Actions
 - name: Run architecture tests
-  run: ./gradlew test --tests "*ArchitectureTest*"
+  run: execute the architecture test suite
 ```
 
 ## Scope, evidence and DAP handoff
@@ -62,3 +62,12 @@ Record protected decision/requirement, rule ID and scope, measurement, tolerated
 
 Leave execution evidence empty for planned verification. A recommendation,
 checkbox or generated test is not proof of implementation or human approval.
+
+## Controls checked
+
+One row for each control that was looked up in the catalog. Without evidence the answer is `unknown`.
+
+| Control ID | Requirement in short | Fitness function | Answer: pass / fail / unknown / does not apply | Evidence or what is missing |
+| --- | --- | --- | --- | --- |
+
+Groups that would fit but were not opened:

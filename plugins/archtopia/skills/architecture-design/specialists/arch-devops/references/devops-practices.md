@@ -1,57 +1,80 @@
 # DevOps Practices Reference
 
-**Source:** Kubernetes documentation, GitOps best practices
+This file adds to `../instructions.md`. The tools, the strategies, the principles of GitOps,
+the DORA metrics and the release types stand there and are not repeated here.
 
-## Infrastructure as Code
+**Source:** Kubernetes documentation, GitOps best practices, Google SRE, Continuous Delivery
 
-| Tool | Type | Use Case |
-|------|------|----------|
-| **Terraform** | Multi-cloud | Infrastructure provisioning |
-| **Pulumi** | Multi-cloud | IaC with programming languages |
-| **CloudFormation** | AWS | AWS-specific provisioning |
-| **Ansible** | Config mgmt | Configuration and deployment |
+## Strategy Comparison
 
-## IaC Best Practices
+| Strategy | Downtime | Cost | Complexity | Rollback |
+|----------|----------|------|------------|----------|
+| **Blue-Green** | Low when cutover is validated | Parallel capacity | High | Traffic switch only while state-compatible |
+| **Canary** | Depends on routing, capacity and health | Variable | Medium | Stop exposure; reconcile affected state |
+| **Rolling** | Depends on readiness, draining and capacity | May need surge capacity | Medium | Requires mixed-version/state compatibility |
+| **Recreate** | Yes | Low | Low | Slow |
+
+Separate application rollback from data recovery. Account for writes since cutover,
+schema compatibility, replay and reconciliation before restoring or switching back.
+Use expand/migrate/contract changes and verify quantitative promotion/abort criteria.
+
+## Rollback Triggers
+
+- Error rate exceeds threshold
+- Performance or error-budget degradation beyond the workload's adopted threshold
+- Critical bug discovered
+- Security vulnerability identified
+- Data integrity issue
+
+## CI/CD Practices
 
 | Practice | Description |
 |----------|-------------|
-| **Version Control** | Store IaC in Git |
-| **Modular Design** | Reusable modules |
-| **State Management** | Remote state with locking |
-| **Plan/Apply** | Review changes before apply |
-| **Testing** | Validate before deploy |
-| **Immutable Infrastructure** | Replace, don't modify |
+| **Fast builds** | Keep commit-stage feedback short (about 10 minutes is a common goal); set the target from measured team feedback needs |
+| **Automated rollback** | Quick recovery capability |
+| **Infrastructure tests** | Validate before deploy |
+| **Externalized configuration** | Config outside code |
 
-## Kubernetes Architecture
+## Quality Gates
 
-### Core Components
+Adopt gates against the workload's SLOs, risk and measured baseline; coverage
+alone does not prove correct behavior.
+
+| Gate | Metric | Threshold |
+|------|--------|-----------|
+| **Coverage** | Critical behavior exercised | Project-defined threshold and review |
+| **Security** | Vulnerability findings | Risk-based release policy |
+| **Performance** | Response time | Workload SLO and measured baseline |
+| **Complexity** | Cyclomatic | Risk-adjusted review threshold |
+
+## Environment Parity
+
+| Environment | Parity with production |
+|-------------|------------------------|
+| **Local** | Low |
+| **Development** | Medium |
+| **Staging** | High |
+
+## Kubernetes
+
+### More Components
 
 | Component | Description |
 |-----------|-------------|
-| **Pod** | Smallest deployable unit |
-| **Deployment** | Manages pod replicas |
-| **Service** | Network endpoint for pods |
-| **Ingress / Gateway API** | External access routing; prefer Gateway API for new routing designs and verify the controller's support lifecycle |
-| **ConfigMap** | Configuration data |
-| **Secret** | Sensitive configuration |
 | **StatefulSet** | Stateful applications |
 | **DaemonSet** | Node-level services |
 | **Job/CronJob** | Batch workloads |
 
-### Kubernetes Best Practices
+### More Practices
 
 | Practice | Description |
 |----------|-------------|
-| **Resource Limits** | Set CPU/memory requests and limits |
-| **Health Checks** | Liveness, readiness, startup probes |
-| **Rolling Updates** | Validate capacity, readiness, draining and mixed-version compatibility before claiming no downtime |
-| **Horizontal Scaling** | HPA based on metrics |
-| **Network Policies** | Restrict pod communication |
+| **Startup probes** | Give a slow start time before the liveness probe counts |
 | **Pod Security Standards** | Enforce security policies |
 | **RBAC** | Role-based access control |
 | **Secrets Management** | External secrets operators |
 
-### Kubernetes Objects
+### Objects
 
 | Object | Purpose |
 |--------|---------|
@@ -60,57 +83,3 @@
 | **Annotation** | Non-identifying metadata |
 | **Finalizer** | Delays deletion until cleanup obligations complete |
 | **Owner Reference** | Garbage collection |
-
-## GitOps Principles
-
-1. **Declarative** - System state described declaratively
-2. **Versioned** - Entire state stored in Git
-3. **Automated** - Changes applied automatically
-4. **Self-healing** - System reconciles to desired state
-
-### GitOps Tools
-
-| Tool | Description |
-|------|-------------|
-| **ArgoCD** | Kubernetes GitOps |
-| **Flux** | GitOps toolkit |
-| **Jenkins X** | Cloud-native CI/CD |
-
-## Configuration Management
-
-| Pattern | Description |
-|---------|-------------|
-| **Immutable Infrastructure** | Replace, don't modify |
-| **Configuration as Code** | Version-controlled configs |
-| **Secrets Management** | Vault, AWS Secrets Manager |
-| **Feature Flags** | Runtime feature control |
-| **Externalized Configuration** | Config outside code |
-
-## CI/CD Pipeline
-
-### Pipeline Stages
-
-```
-Code → Build → Test → Security → Stage → Deploy → Monitor
-```
-
-### Pipeline Tools
-
-| Stage | Tools |
-|-------|-------|
-| **Version Control** | Git, GitHub, GitLab |
-| **Build** | Maven, npm, Docker |
-| **Test** | JUnit, pytest, Jest |
-| **Security** | Snyk, Trivy, SonarQube |
-| **Deploy** | ArgoCD, Flux, Jenkins |
-| **Monitor** | Prometheus, Grafana |
-
-## Infrastructure Security
-
-| Concern | Solution |
-|---------|----------|
-| **Secrets** | HashiCorp Vault, AWS Secrets Manager |
-| **Network** | Network policies, security groups |
-| **Image Scanning** | Trivy, Clair, Snyk |
-| **Runtime Security** | Falco, Sysdig |
-| **Compliance** | Open Policy Agent, Kyverno |
