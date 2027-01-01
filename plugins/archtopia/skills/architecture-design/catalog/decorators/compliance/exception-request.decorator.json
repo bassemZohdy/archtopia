@@ -1,0 +1,21 @@
+{
+  "$schema": "../../standards/decorators/compliance/exception-request.decorator.standard.json",
+  "unique-id": "example-exception-request",
+  "type": "exception-request",
+  "target-type": [
+    "architecture"
+  ],
+  "target": [
+    "../examples/cache-aside.architecture.json"
+  ],
+  "applies-to": [
+    "application-to-origin"
+  ],
+  "data": {
+    "control-id": "CMP-008",
+    "request-ref": "example:request-01",
+    "owner-role": "policy-owner",
+    "expires-on": "2027-01-31",
+    "compensating-measure": "Manual review before each transfer"
+  }
+}

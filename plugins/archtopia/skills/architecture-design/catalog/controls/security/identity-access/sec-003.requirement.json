@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "sec-003.requirement.json",
+  "title": "Delegated authorization",
+  "description": "Preserve the initiating user's identity and authorization context on every delegated request.",
+  "$comment": "OWASP LLM06: https://genai.owasp.org/llmrisk/llm062025-excessive-agency/; NIST AC-3: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "https://calm.finos.org/release/1.4/meta/control-requirement.json"
+    }
+  ],
+  "properties": {
+    "control-id": {
+      "const": "SEC-003"
+    },
+    "name": {
+      "const": "Delegated authorization"
+    },
+    "description": {
+      "const": "Preserve the initiating user's identity and authorization context on every delegated request."
+    },
+    "owner": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Role accountable for the control in this scope."
+    },
+    "implementation": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "How and where the requirement is enforced."
+    },
+    "evidence": {
+      "type": "object",
+      "description": "References to reviewable evidence, not raw data.",
+      "properties": {
+        "delegation": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Trace a request across each boundary and verify that effective privileges never exceed the user's permissions."
+        },
+        "resource-check": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Confirm that the receiving service independently authorizes the principal, operation and target without trusting model decisions."
+        }
+      },
+      "required": [
+        "delegation",
+        "resource-check"
+      ],
+      "additionalProperties": false
+    },
+    "$schema": {
+      "type": "string",
+      "format": "uri-reference"
+    }
+  },
+  "required": [
+    "control-id",
+    "name",
+    "description",
+    "owner",
+    "implementation",
+    "evidence"
+  ],
+  "additionalProperties": false
+}

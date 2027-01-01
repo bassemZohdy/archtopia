@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "sec-018.requirement.json",
+  "title": "Scope restrictions",
+  "description": "Enforce configurable restrictions on terms and topics within an explicitly approved business scope.",
+  "$comment": "OWASP LLM01: https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "https://calm.finos.org/release/1.4/meta/control-requirement.json"
+    }
+  ],
+  "properties": {
+    "control-id": {
+      "const": "SEC-018"
+    },
+    "name": {
+      "const": "Scope restrictions"
+    },
+    "description": {
+      "const": "Enforce configurable restrictions on terms and topics within an explicitly approved business scope."
+    },
+    "owner": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Role accountable for the control in this scope."
+    },
+    "implementation": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "How and where the requirement is enforced."
+    },
+    "evidence": {
+      "type": "object",
+      "description": "References to reviewable evidence, not raw data.",
+      "properties": {
+        "policy": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Inspect the configured scope, restricted terms and denied topics and verify changes take effect."
+        },
+        "refusal": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Check that out-of-scope requests are refused without exposing internal filtering rules."
+        }
+      },
+      "required": [
+        "policy",
+        "refusal"
+      ],
+      "additionalProperties": false
+    },
+    "$schema": {
+      "type": "string",
+      "format": "uri-reference"
+    }
+  },
+  "required": [
+    "control-id",
+    "name",
+    "description",
+    "owner",
+    "implementation",
+    "evidence"
+  ],
+  "additionalProperties": false
+}

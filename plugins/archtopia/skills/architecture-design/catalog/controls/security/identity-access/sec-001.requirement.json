@@ -1,4 +1,68 @@
 {
-  "title": "Placeholder for the layout test",
-  "description": "This is not a control. A control schema will replace this file. LAYOUT-TEST: indigo-badger"
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "sec-001.requirement.json",
+  "title": "Privileged authentication",
+  "description": "Require individual accounts and multifactor authentication for privileged human access.",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "https://calm.finos.org/release/1.4/meta/control-requirement.json"
+    }
+  ],
+  "properties": {
+    "control-id": {
+      "const": "SEC-001"
+    },
+    "name": {
+      "const": "Privileged authentication"
+    },
+    "description": {
+      "const": "Require individual accounts and multifactor authentication for privileged human access."
+    },
+    "owner": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Role accountable for the control in this scope."
+    },
+    "implementation": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "How and where the requirement is enforced."
+    },
+    "evidence": {
+      "type": "object",
+      "description": "References to reviewable evidence, not raw data.",
+      "properties": {
+        "coverage": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Verify that administrative interfaces and remote management paths require distinct factors and identify the operator."
+        },
+        "lifecycle": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Verify that revoked authenticators stop working and recovery requires verified identity and an audit record."
+        }
+      },
+      "required": [
+        "coverage",
+        "lifecycle"
+      ],
+      "additionalProperties": false
+    },
+    "$schema": {
+      "type": "string",
+      "format": "uri-reference"
+    }
+  },
+  "required": [
+    "control-id",
+    "name",
+    "description",
+    "owner",
+    "implementation",
+    "evidence"
+  ],
+  "additionalProperties": false,
+  "$comment": "NIST IA-2, IA-5: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
 }

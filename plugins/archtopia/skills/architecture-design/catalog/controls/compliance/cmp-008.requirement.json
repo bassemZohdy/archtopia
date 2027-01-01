@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "cmp-008.requirement.json",
+  "title": "Evidence and exceptions",
+  "description": "Review control evidence and govern permitted exceptions through expiry.",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "https://calm.finos.org/release/1.4/meta/control-requirement.json"
+    }
+  ],
+  "properties": {
+    "control-id": {
+      "const": "CMP-008"
+    },
+    "name": {
+      "const": "Evidence and exceptions"
+    },
+    "description": {
+      "const": "Review control evidence and govern permitted exceptions through expiry."
+    },
+    "owner": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Role accountable for the control in this scope."
+    },
+    "implementation": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "How and where the requirement is enforced."
+    },
+    "evidence": {
+      "type": "object",
+      "description": "References to reviewable evidence, not raw data.",
+      "properties": {
+        "freshness": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Verify evidence scope, collection date, review interval and responsible assessor."
+        },
+        "exception": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Verify authority, compensating measures, remediation owner and expiry for each permitted exception; escalate overdue items."
+        }
+      },
+      "required": [
+        "freshness",
+        "exception"
+      ],
+      "additionalProperties": false
+    },
+    "$schema": {
+      "type": "string",
+      "format": "uri-reference"
+    }
+  },
+  "required": [
+    "control-id",
+    "name",
+    "description",
+    "owner",
+    "implementation",
+    "evidence"
+  ],
+  "additionalProperties": false
+}

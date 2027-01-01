@@ -1,0 +1,21 @@
+{
+  "$schema": "../../standards/decorators/performance/benchmark.decorator.standard.json",
+  "unique-id": "example-benchmark",
+  "type": "benchmark",
+  "target-type": [
+    "flow"
+  ],
+  "target": [
+    "../examples/cache-miss.flow.json"
+  ],
+  "applies-to": [
+    "cache-miss"
+  ],
+  "data": {
+    "run-ref": "example:load-run",
+    "percentile": 95,
+    "latency-ms": 72,
+    "completions-per-second": 235,
+    "duration-minutes": 30
+  }
+}

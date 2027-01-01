@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ops-002.requirement.json",
+  "title": "Actionable monitoring",
+  "description": "Detect service degradation and route alerts to the responsible operator.",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "https://calm.finos.org/release/1.4/meta/control-requirement.json"
+    }
+  ],
+  "properties": {
+    "control-id": {
+      "const": "OPS-002"
+    },
+    "name": {
+      "const": "Actionable monitoring"
+    },
+    "description": {
+      "const": "Detect service degradation and route alerts to the responsible operator."
+    },
+    "owner": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Role accountable for the control in this scope."
+    },
+    "implementation": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "How and where the requirement is enforced."
+    },
+    "evidence": {
+      "type": "object",
+      "description": "References to reviewable evidence, not raw data.",
+      "properties": {
+        "signals": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Verify coverage of traffic, latency, errors and saturation for critical paths."
+        },
+        "routing": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Exercise an alert through notification, acknowledgment, escalation and a linked runbook."
+        }
+      },
+      "required": [
+        "signals",
+        "routing"
+      ],
+      "additionalProperties": false
+    },
+    "$schema": {
+      "type": "string",
+      "format": "uri-reference"
+    }
+  },
+  "required": [
+    "control-id",
+    "name",
+    "description",
+    "owner",
+    "implementation",
+    "evidence"
+  ],
+  "additionalProperties": false
+}

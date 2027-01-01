@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "sec-045.requirement.json",
+  "title": "Minimal runtime functionality",
+  "description": "Enable only the services, interfaces and features required for each runtime role.",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "https://calm.finos.org/release/1.4/meta/control-requirement.json"
+    }
+  ],
+  "properties": {
+    "control-id": {
+      "const": "SEC-045"
+    },
+    "name": {
+      "const": "Minimal runtime functionality"
+    },
+    "description": {
+      "const": "Enable only the services, interfaces and features required for each runtime role."
+    },
+    "owner": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Role accountable for the control in this scope."
+    },
+    "implementation": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "How and where the requirement is enforced."
+    },
+    "evidence": {
+      "type": "object",
+      "description": "References to reviewable evidence, not raw data.",
+      "properties": {
+        "baseline": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Compare enabled components and listening interfaces with a reviewed role-specific baseline."
+        },
+        "enforcement": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Verify that unnecessary debug interfaces, sample applications and unused services remain disabled after redeployment."
+        }
+      },
+      "required": [
+        "baseline",
+        "enforcement"
+      ],
+      "additionalProperties": false
+    },
+    "$schema": {
+      "type": "string",
+      "format": "uri-reference"
+    }
+  },
+  "required": [
+    "control-id",
+    "name",
+    "description",
+    "owner",
+    "implementation",
+    "evidence"
+  ],
+  "additionalProperties": false,
+  "$comment": "NIST CM-7: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+}

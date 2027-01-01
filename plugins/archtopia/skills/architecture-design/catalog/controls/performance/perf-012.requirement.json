@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "perf-012.requirement.json",
+  "title": "Database processing headroom",
+  "description": "Protect essential database operations from competing analytical or computational workloads.",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "https://calm.finos.org/release/1.4/meta/control-requirement.json"
+    }
+  ],
+  "properties": {
+    "control-id": {
+      "const": "PERF-012"
+    },
+    "name": {
+      "const": "Database processing headroom"
+    },
+    "description": {
+      "const": "Protect essential database operations from competing analytical or computational workloads."
+    },
+    "owner": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Role accountable for the control in this scope."
+    },
+    "implementation": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "How and where the requirement is enforced."
+    },
+    "evidence": {
+      "type": "object",
+      "description": "References to reviewable evidence, not raw data.",
+      "properties": {
+        "profile": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Measure database time and resource use by workload class during peak mixed activity."
+        },
+        "isolation-test": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Run representative reports alongside transactions and verify the agreed transaction latency and database headroom."
+        }
+      },
+      "required": [
+        "profile",
+        "isolation-test"
+      ],
+      "additionalProperties": false
+    },
+    "$schema": {
+      "type": "string",
+      "format": "uri-reference"
+    }
+  },
+  "required": [
+    "control-id",
+    "name",
+    "description",
+    "owner",
+    "implementation",
+    "evidence"
+  ],
+  "additionalProperties": false,
+  "$comment": "Azure busy database: https://learn.microsoft.com/en-us/azure/architecture/antipatterns/busy-database/"
+}

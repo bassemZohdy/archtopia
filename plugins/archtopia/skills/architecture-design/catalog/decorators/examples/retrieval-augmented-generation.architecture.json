@@ -1,0 +1,188 @@
+{
+  "$schema": "https://calm.finos.org/release/1.4/meta/calm.json",
+  "nodes": [
+    {
+      "unique-id": "client",
+      "node-type": "service",
+      "name": "Client",
+      "description": "Asks questions on behalf of an authenticated user."
+    },
+    {
+      "unique-id": "assistant",
+      "node-type": "service",
+      "name": "Assistant",
+      "description": "Assembles context from authorized fragments and checks answers before release."
+    },
+    {
+      "unique-id": "retriever",
+      "node-type": "service",
+      "name": "Retriever",
+      "description": "Applies the current permissions of the user to every fragment.",
+      "controls": {
+        "security": {
+          "description": "Authorization of retrieved content",
+          "requirements": [
+            {
+              "requirement-url": "../../controls/security/knowledge-memory/sec-024.requirement.json",
+              "config": {
+                "control-id": "SEC-024",
+                "name": "Retrieval and cache authorization",
+                "description": "Apply current source permissions to every retrieved fragment and cached answer before use.",
+                "owner": "Example service owner",
+                "implementation": "The retriever filters every search by the current source permissions of the user.",
+                "evidence": {
+                  "access": "example:access-results",
+                  "revocation": "example:revocation-results"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "unique-id": "index",
+      "node-type": "database",
+      "name": "Index",
+      "description": "Holds fragments with their source revision and access metadata.",
+      "data-lifecycle": {
+        "locations": [
+          "example:region-a"
+        ],
+        "retention-days": 90,
+        "disposal-policy": "example:index-disposal"
+      }
+    },
+    {
+      "unique-id": "ingestion",
+      "node-type": "service",
+      "name": "Ingestion",
+      "description": "Admits approved content and removes withdrawn content."
+    },
+    {
+      "unique-id": "source",
+      "node-type": "database",
+      "name": "Source",
+      "description": "Is the authoritative content and permission record."
+    },
+    {
+      "unique-id": "model",
+      "node-type": "service",
+      "name": "Model",
+      "description": "Generates text from the supplied context; holds no authority to grant access.",
+      "model-endpoint": {
+        "provider-ref": "example:provider",
+        "model": "example-model",
+        "version": "2026-01",
+        "approval-ref": "example:model-approval"
+      },
+      "controls": {
+        "security": {
+          "description": "Restriction to approved model providers",
+          "requirements": [
+            {
+              "requirement-url": "../../controls/security/communications/sec-017.requirement.json",
+              "config": {
+                "control-id": "SEC-017",
+                "name": "Model provider restrictions",
+                "description": "Restrict inference, speech and embedding traffic to approved endpoints, including fallback routes.",
+                "owner": "Example service owner",
+                "implementation": "Outbound rules allow only the approved model endpoint; no fallback is configured.",
+                "evidence": {
+                  "egress": "example:egress-results",
+                  "inventory": "example:inventory-results"
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "unique-id": "client-to-assistant",
+      "description": "Ask a question with the user identity",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "client"
+          },
+          "destination": {
+            "node": "assistant"
+          }
+        }
+      }
+    },
+    {
+      "unique-id": "assistant-to-retriever",
+      "description": "Request relevant fragments for the user",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "assistant"
+          },
+          "destination": {
+            "node": "retriever"
+          }
+        }
+      }
+    },
+    {
+      "unique-id": "retriever-to-index",
+      "description": "Search fragments the user may read",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "retriever"
+          },
+          "destination": {
+            "node": "index"
+          }
+        }
+      }
+    },
+    {
+      "unique-id": "assistant-to-model",
+      "description": "Generate an answer from the selected fragments",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "assistant"
+          },
+          "destination": {
+            "node": "model"
+          }
+        }
+      }
+    },
+    {
+      "unique-id": "ingestion-to-source",
+      "description": "Read approved content and permissions",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "ingestion"
+          },
+          "destination": {
+            "node": "source"
+          }
+        }
+      }
+    },
+    {
+      "unique-id": "ingestion-to-index",
+      "description": "Add, replace and remove fragments",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "ingestion"
+          },
+          "destination": {
+            "node": "index"
+          }
+        }
+      }
+    }
+  ]
+}

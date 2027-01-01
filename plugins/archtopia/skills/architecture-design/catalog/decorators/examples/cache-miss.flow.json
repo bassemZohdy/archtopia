@@ -1,0 +1,24 @@
+{
+  "$schema": "https://calm.finos.org/release/1.4/meta/flow.json",
+  "architecture-url": "cache-aside.architecture.json",
+  "unique-id": "cache-miss",
+  "name": "Cache miss",
+  "description": "Retrieve a missing record and populate the cache.",
+  "transitions": [
+    {
+      "relationship-unique-id": "application-to-cache",
+      "sequence-number": 1,
+      "description": "Check for a cached value"
+    },
+    {
+      "relationship-unique-id": "application-to-origin",
+      "sequence-number": 2,
+      "description": "Read the source record on a miss"
+    },
+    {
+      "relationship-unique-id": "application-to-cache",
+      "sequence-number": 3,
+      "description": "Populate the cache"
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ops-012.requirement.json",
+  "title": "Overload protection",
+  "description": "Preserve critical service functions when offered load exceeds safe capacity.",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "https://calm.finos.org/release/1.4/meta/control-requirement.json"
+    }
+  ],
+  "properties": {
+    "control-id": {
+      "const": "OPS-012"
+    },
+    "name": {
+      "const": "Overload protection"
+    },
+    "description": {
+      "const": "Preserve critical service functions when offered load exceeds safe capacity."
+    },
+    "owner": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Role accountable for the control in this scope."
+    },
+    "implementation": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "How and where the requirement is enforced."
+    },
+    "evidence": {
+      "type": "object",
+      "description": "References to reviewable evidence, not raw data.",
+      "properties": {
+        "admission": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Define saturation signals, work priorities, rejection behavior and permitted degraded responses."
+        },
+        "overload": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Exceed capacity in a controlled test and confirm critical throughput, explicit refusal of excess work and recovery after demand drops."
+        }
+      },
+      "required": [
+        "admission",
+        "overload"
+      ],
+      "additionalProperties": false
+    },
+    "$schema": {
+      "type": "string",
+      "format": "uri-reference"
+    }
+  },
+  "required": [
+    "control-id",
+    "name",
+    "description",
+    "owner",
+    "implementation",
+    "evidence"
+  ],
+  "additionalProperties": false,
+  "$comment": "Google SRE: https://sre.google/sre-book/addressing-cascading-failures/"
+}

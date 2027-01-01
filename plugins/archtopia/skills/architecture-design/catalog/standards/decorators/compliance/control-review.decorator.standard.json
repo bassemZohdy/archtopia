@@ -1,4 +1,84 @@
 {
-  "title": "Placeholder for the layout test",
-  "description": "This is not a standard. A decorator standard schema will replace this file. LAYOUT-TEST: marble-sparrow"
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "control-review.decorator.standard.json",
+  "title": "DEC-003 Control review",
+  "description": "Associate a dated control assessment with an evidence reference.",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "https://calm.finos.org/release/1.4/meta/decorators.json#/defs/decorator"
+    }
+  ],
+  "properties": {
+    "unique-id": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "type": {
+      "const": "control-review"
+    },
+    "target-type": {
+      "const": [
+        "architecture"
+      ]
+    },
+    "target": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "applies-to": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "data": {
+      "type": "object",
+      "properties": {
+        "control-id": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "review-date": {
+          "type": "string",
+          "format": "date"
+        },
+        "outcome": {
+          "enum": [
+            "pending",
+            "met",
+            "not-met",
+            "not-applicable"
+          ]
+        },
+        "evidence-ref": {
+          "type": "string",
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "control-id",
+        "review-date",
+        "outcome",
+        "evidence-ref"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "unique-id",
+    "type",
+    "target-type",
+    "target",
+    "applies-to",
+    "data"
+  ]
 }

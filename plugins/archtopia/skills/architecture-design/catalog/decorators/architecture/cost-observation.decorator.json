@@ -1,0 +1,20 @@
+{
+  "$schema": "../../standards/decorators/architecture/cost-observation.decorator.standard.json",
+  "unique-id": "example-cost-observation",
+  "type": "cost-observation",
+  "target-type": [
+    "architecture"
+  ],
+  "target": [
+    "../examples/cache-aside.architecture.json"
+  ],
+  "applies-to": [
+    "application"
+  ],
+  "data": {
+    "period": "2026-11",
+    "amount": 125.5,
+    "currency": "USD",
+    "cost-center": "example-platform"
+  }
+}

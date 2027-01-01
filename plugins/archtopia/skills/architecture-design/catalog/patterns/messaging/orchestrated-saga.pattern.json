@@ -1,0 +1,232 @@
+{
+  "$schema": "https://calm.finos.org/release/1.4/meta/calm.json",
+  "$id": "orchestrated-saga.pattern.json",
+  "title": "PAT-013 Orchestrated saga",
+  "description": "A workflow spans local transactions with compensating actions.",
+  "type": "object",
+  "properties": {
+    "nodes": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "prefixItems": [
+        {
+          "$ref": "https://calm.finos.org/release/1.4/meta/core.json#/defs/node",
+          "type": "object",
+          "properties": {
+            "unique-id": {
+              "const": "orchestrator"
+            },
+            "node-type": {
+              "const": "service"
+            },
+            "name": {
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Orchestrator"
+            },
+            "description": {
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Decides the next step or compensation and resumes after interruption."
+            }
+          },
+          "required": [
+            "unique-id",
+            "node-type",
+            "name",
+            "description"
+          ]
+        },
+        {
+          "$ref": "https://calm.finos.org/release/1.4/meta/core.json#/defs/node",
+          "type": "object",
+          "properties": {
+            "unique-id": {
+              "const": "workflow-state"
+            },
+            "node-type": {
+              "const": "database"
+            },
+            "name": {
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Workflow state"
+            },
+            "description": {
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Records step outcomes so progress survives a restart."
+            }
+          },
+          "required": [
+            "unique-id",
+            "node-type",
+            "name",
+            "description"
+          ]
+        },
+        {
+          "$ref": "https://calm.finos.org/release/1.4/meta/core.json#/defs/node",
+          "type": "object",
+          "properties": {
+            "unique-id": {
+              "const": "participant-a"
+            },
+            "node-type": {
+              "const": "service"
+            },
+            "name": {
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Participant A"
+            },
+            "description": {
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Runs the first local transaction and offers its compensation."
+            }
+          },
+          "required": [
+            "unique-id",
+            "node-type",
+            "name",
+            "description"
+          ]
+        },
+        {
+          "$ref": "https://calm.finos.org/release/1.4/meta/core.json#/defs/node",
+          "type": "object",
+          "properties": {
+            "unique-id": {
+              "const": "participant-b"
+            },
+            "node-type": {
+              "const": "service"
+            },
+            "name": {
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Participant B"
+            },
+            "description": {
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Runs the next local transaction and offers its compensation."
+            }
+          },
+          "required": [
+            "unique-id",
+            "node-type",
+            "name",
+            "description"
+          ]
+        }
+      ]
+    },
+    "relationships": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "prefixItems": [
+        {
+          "$ref": "https://calm.finos.org/release/1.4/meta/core.json#/defs/relationship",
+          "type": "object",
+          "properties": {
+            "unique-id": {
+              "const": "orchestrator-to-workflow-state"
+            },
+            "description": {
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Persist step outcomes and recovery progress"
+            },
+            "relationship-type": {
+              "const": {
+                "connects": {
+                  "source": {
+                    "node": "orchestrator"
+                  },
+                  "destination": {
+                    "node": "workflow-state"
+                  }
+                }
+              }
+            }
+          },
+          "required": [
+            "unique-id",
+            "description",
+            "relationship-type"
+          ]
+        },
+        {
+          "$ref": "https://calm.finos.org/release/1.4/meta/core.json#/defs/relationship",
+          "type": "object",
+          "properties": {
+            "unique-id": {
+              "const": "orchestrator-to-participant-a"
+            },
+            "description": {
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Request the first local transaction or compensation"
+            },
+            "relationship-type": {
+              "const": {
+                "connects": {
+                  "source": {
+                    "node": "orchestrator"
+                  },
+                  "destination": {
+                    "node": "participant-a"
+                  }
+                }
+              }
+            }
+          },
+          "required": [
+            "unique-id",
+            "description",
+            "relationship-type"
+          ]
+        },
+        {
+          "$ref": "https://calm.finos.org/release/1.4/meta/core.json#/defs/relationship",
+          "type": "object",
+          "properties": {
+            "unique-id": {
+              "const": "orchestrator-to-participant-b"
+            },
+            "description": {
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Request the next local transaction or compensation"
+            },
+            "relationship-type": {
+              "const": {
+                "connects": {
+                  "source": {
+                    "node": "orchestrator"
+                  },
+                  "destination": {
+                    "node": "participant-b"
+                  }
+                }
+              }
+            }
+          },
+          "required": [
+            "unique-id",
+            "description",
+            "relationship-type"
+          ]
+        }
+      ]
+    }
+  },
+  "required": [
+    "nodes",
+    "relationships"
+  ]
+}

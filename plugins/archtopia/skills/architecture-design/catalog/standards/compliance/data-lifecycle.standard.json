@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "data-lifecycle.standard.json",
+  "title": "STD-011 Data lifecycle",
+  "description": "Declare where a component may store data, how long it keeps it and how it disposes of it.",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "https://calm.finos.org/release/1.4/meta/core.json#/defs/node"
+    }
+  ],
+  "properties": {
+    "data-lifecycle": {
+      "type": "object",
+      "properties": {
+        "locations": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "retention-days": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "disposal-policy": {
+          "type": "string",
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "locations",
+        "retention-days",
+        "disposal-policy"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "data-lifecycle"
+  ]
+}

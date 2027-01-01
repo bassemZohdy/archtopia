@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ops-003.requirement.json",
+  "title": "Production readiness",
+  "description": "Verify operational prerequisites before accepting production traffic.",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "https://calm.finos.org/release/1.4/meta/control-requirement.json"
+    }
+  ],
+  "properties": {
+    "control-id": {
+      "const": "OPS-003"
+    },
+    "name": {
+      "const": "Production readiness"
+    },
+    "description": {
+      "const": "Verify operational prerequisites before accepting production traffic."
+    },
+    "owner": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Role accountable for the control in this scope."
+    },
+    "implementation": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "How and where the requirement is enforced."
+    },
+    "evidence": {
+      "type": "object",
+      "description": "References to reviewable evidence, not raw data.",
+      "properties": {
+        "dependencies": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Confirm dependency owners, support arrangements, quotas, capacity evidence and applicable licensing constraints."
+        },
+        "handover": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Demonstrate that on-call staff can use approved runbooks and escalation paths before sign-off."
+        }
+      },
+      "required": [
+        "dependencies",
+        "handover"
+      ],
+      "additionalProperties": false
+    },
+    "$schema": {
+      "type": "string",
+      "format": "uri-reference"
+    }
+  },
+  "required": [
+    "control-id",
+    "name",
+    "description",
+    "owner",
+    "implementation",
+    "evidence"
+  ],
+  "additionalProperties": false
+}

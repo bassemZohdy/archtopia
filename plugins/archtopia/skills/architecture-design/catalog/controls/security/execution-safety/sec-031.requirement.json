@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "sec-031.requirement.json",
+  "title": "Emergency suspension",
+  "description": "Give authorized operators a way to stop automated execution independently of the model.",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "https://calm.finos.org/release/1.4/meta/control-requirement.json"
+    }
+  ],
+  "properties": {
+    "control-id": {
+      "const": "SEC-031"
+    },
+    "name": {
+      "const": "Emergency suspension"
+    },
+    "description": {
+      "const": "Give authorized operators a way to stop automated execution independently of the model."
+    },
+    "owner": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Role accountable for the control in this scope."
+    },
+    "implementation": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "How and where the requirement is enforced."
+    },
+    "evidence": {
+      "type": "object",
+      "description": "References to reviewable evidence, not raw data.",
+      "properties": {
+        "stop": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Exercise suspension during active work and verify that inference, output delivery and new tool dispatch stop, including queued and delegated work."
+        },
+        "restart": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Verify that outstanding external actions are reconciled and that resumption requires an authorized, recorded decision without automatic replay."
+        }
+      },
+      "required": [
+        "stop",
+        "restart"
+      ],
+      "additionalProperties": false
+    },
+    "$schema": {
+      "type": "string",
+      "format": "uri-reference"
+    }
+  },
+  "required": [
+    "control-id",
+    "name",
+    "description",
+    "owner",
+    "implementation",
+    "evidence"
+  ],
+  "additionalProperties": false,
+  "$comment": "Agents: https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html"
+}

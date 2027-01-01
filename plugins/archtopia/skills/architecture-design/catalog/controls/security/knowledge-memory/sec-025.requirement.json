@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "sec-025.requirement.json",
+  "title": "Persistent memory integrity",
+  "description": "Limit what automated systems may persist and verify the scope and integrity of recalled memory.",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "https://calm.finos.org/release/1.4/meta/control-requirement.json"
+    }
+  ],
+  "properties": {
+    "control-id": {
+      "const": "SEC-025"
+    },
+    "name": {
+      "const": "Persistent memory integrity"
+    },
+    "description": {
+      "const": "Limit what automated systems may persist and verify the scope and integrity of recalled memory."
+    },
+    "owner": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Role accountable for the control in this scope."
+    },
+    "implementation": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "How and where the requirement is enforced."
+    },
+    "evidence": {
+      "type": "object",
+      "description": "References to reviewable evidence, not raw data.",
+      "properties": {
+        "write-policy": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Confirm that only authorized writers can persist permitted fields after sensitive-data checks, with origin, expiry and size limits."
+        },
+        "recall": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Verify that expired, altered or out-of-scope entries are excluded and that recalled text cannot grant privileges or replace policy."
+        }
+      },
+      "required": [
+        "write-policy",
+        "recall"
+      ],
+      "additionalProperties": false
+    },
+    "$schema": {
+      "type": "string",
+      "format": "uri-reference"
+    }
+  },
+  "required": [
+    "control-id",
+    "name",
+    "description",
+    "owner",
+    "implementation",
+    "evidence"
+  ],
+  "additionalProperties": false,
+  "$comment": "Agents: https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html"
+}

@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ops-011.requirement.json",
+  "title": "Service health signaling",
+  "description": "Distinguish whether an instance can accept traffic from whether it requires restart.",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "https://calm.finos.org/release/1.4/meta/control-requirement.json"
+    }
+  ],
+  "properties": {
+    "control-id": {
+      "const": "OPS-011"
+    },
+    "name": {
+      "const": "Service health signaling"
+    },
+    "description": {
+      "const": "Distinguish whether an instance can accept traffic from whether it requires restart."
+    },
+    "owner": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Role accountable for the control in this scope."
+    },
+    "implementation": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "How and where the requirement is enforced."
+    },
+    "evidence": {
+      "type": "object",
+      "description": "References to reviewable evidence, not raw data.",
+      "properties": {
+        "signals": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Document startup, readiness and liveness criteria, probe deadlines and routing or restart actions."
+        },
+        "transitions": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Exercise slow startup and temporary dependency loss and verify traffic removal and recovery without unnecessary restart cycles."
+        }
+      },
+      "required": [
+        "signals",
+        "transitions"
+      ],
+      "additionalProperties": false
+    },
+    "$schema": {
+      "type": "string",
+      "format": "uri-reference"
+    }
+  },
+  "required": [
+    "control-id",
+    "name",
+    "description",
+    "owner",
+    "implementation",
+    "evidence"
+  ],
+  "additionalProperties": false,
+  "$comment": "Azure health endpoints: https://learn.microsoft.com/en-us/azure/architecture/patterns/health-endpoint-monitoring"
+}

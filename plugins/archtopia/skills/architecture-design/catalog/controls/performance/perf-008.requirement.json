@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "perf-008.requirement.json",
+  "title": "Performance regression",
+  "description": "Compare significant changes against a reproducible performance baseline.",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "https://calm.finos.org/release/1.4/meta/control-requirement.json"
+    }
+  ],
+  "properties": {
+    "control-id": {
+      "const": "PERF-008"
+    },
+    "name": {
+      "const": "Performance regression"
+    },
+    "description": {
+      "const": "Compare significant changes against a reproducible performance baseline."
+    },
+    "owner": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Role accountable for the control in this scope."
+    },
+    "implementation": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "How and where the requirement is enforced."
+    },
+    "evidence": {
+      "type": "object",
+      "description": "References to reviewable evidence, not raw data.",
+      "properties": {
+        "baseline": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Record release, workload, dataset, environment and measurement method."
+        },
+        "gate": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Verify that regressions beyond the agreed tolerance require resolution or authorized disposition before promotion."
+        }
+      },
+      "required": [
+        "baseline",
+        "gate"
+      ],
+      "additionalProperties": false
+    },
+    "$schema": {
+      "type": "string",
+      "format": "uri-reference"
+    }
+  },
+  "required": [
+    "control-id",
+    "name",
+    "description",
+    "owner",
+    "implementation",
+    "evidence"
+  ],
+  "additionalProperties": false
+}

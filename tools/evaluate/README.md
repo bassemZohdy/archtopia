@@ -104,7 +104,7 @@ Missing or broken project files also give a report and code 1. Then `assessable`
 ## Data
 
 - `data/criteria-catalog.json` is the rubric that the tool counts with. It is the tool's own. The readable list of criteria in the skill `architecture-readiness` is written from it.
-- `data/project-schema.json` is the format of the records. It belongs to the plugin, in `framework/` of the skill `architecture-design`. The tool reads it there when the file exists, and uses the copy here until then.
+- `project-schema.json` is the format of the records. It belongs to the plugin, in `framework/` of the skill `architecture-design`. The tool reads it there.
 
 Both files count towards the hashes. A change to one of them makes earlier reports stale and earlier approvals invalid.
 

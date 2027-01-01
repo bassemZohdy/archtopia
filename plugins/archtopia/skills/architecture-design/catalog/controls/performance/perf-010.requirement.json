@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "perf-010.requirement.json",
+  "title": "Payload efficiency",
+  "description": "Limit data fetched and transferred to the volume needed for a bounded unit of work.",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "https://calm.finos.org/release/1.4/meta/control-requirement.json"
+    }
+  ],
+  "properties": {
+    "control-id": {
+      "const": "PERF-010"
+    },
+    "name": {
+      "const": "Payload efficiency"
+    },
+    "description": {
+      "const": "Limit data fetched and transferred to the volume needed for a bounded unit of work."
+    },
+    "owner": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Role accountable for the control in this scope."
+    },
+    "implementation": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "How and where the requirement is enforced."
+    },
+    "evidence": {
+      "type": "object",
+      "description": "References to reviewable evidence, not raw data.",
+      "properties": {
+        "transfer-budget": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Define permitted record counts, returned fields and byte limits for each high-volume operation."
+        },
+        "measurement": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Measure retrieved versus consumed data at maximum supported sizes and verify bounded paging or streaming where necessary."
+        }
+      },
+      "required": [
+        "transfer-budget",
+        "measurement"
+      ],
+      "additionalProperties": false
+    },
+    "$schema": {
+      "type": "string",
+      "format": "uri-reference"
+    }
+  },
+  "required": [
+    "control-id",
+    "name",
+    "description",
+    "owner",
+    "implementation",
+    "evidence"
+  ],
+  "additionalProperties": false,
+  "$comment": "Azure extraneous fetching: https://learn.microsoft.com/en-us/azure/architecture/antipatterns/extraneous-fetching/"
+}
