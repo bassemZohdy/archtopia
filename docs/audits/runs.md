@@ -5,7 +5,7 @@ Bassem allows model runs step by step ([plan](../plans/PLAN.md#how-runs-are-limi
 | Allowed | For | Used | Left |
 | --- | --- | --- | --- |
 | 10 and 6, on 2026-12-30 | [Usage trial](usage-trial.md) | 16 | 0 |
-| 50, on 2026-12-31 | Step 1: descriptions and move. Sonnet only, two batches of 25, a pause between them for the limit of the Pro plan, a report after each | 35 | 15 |
+| 50, on 2026-12-31 | Step 1: descriptions and move. Sonnet only, two batches of 25, a pause between them for the limit of the Pro plan, a report after each | 47 | 3 |
 
 ## Step 1, batch 1: 25 runs on 2026-12-31
 
@@ -38,7 +38,12 @@ Same model and version, each case once, at commit `827c91d` of the branch of ENT
 
 **Both parts of step 1 so far:** 35 runs, 1,166,007 tokens in, 49,616 out, about 1.61 USD at list price.
 
-## Step 1, the 15 runs that are left
+## Step 1, batch 2, second part: 12 smoke runs on 2027-01-01
 
-- **12 smoke runs:** three each for the merges of CAT-1, ENT-2, CAT-2 and CAT-4.
-- **Three in reserve** for repeats.
+Same model and version. The three smoke cases, each once, before each merge of the move: pull requests 18, 19, 21 and 22. **All twelve passed.**
+
+- Each run used the branch together with everything that was merged before it.
+- **Usage:** 528,289 tokens in, of these 389,337 from the cache; 5,711 out; 62 seconds; about 0.65 USD at list price.
+- **Not covered:** the pull requests 26 to 33 came after these runs. Their new texts for the three skills, `arch-security` and `arch-reverse` were merged without a run, on Bassem's word. TST-12 in the [TODO](../../TODO.md) catches up.
+
+**Three runs are left** in reserve for repeats.

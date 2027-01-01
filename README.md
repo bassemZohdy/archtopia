@@ -2,7 +2,7 @@
 
 Architecture skills for AI agents, together with a catalog of controls, patterns and standards in [FINOS CALM](https://calm.finos.org/) 1.4. Domain: archtopia.dev, not online yet.
 
-**Status: under construction.** The plan is final. The plugin can be installed, but it holds only placeholders that test the layout. It does no architecture work yet.
+**Status: under construction.** The plan is final. The plugin holds the real skills and the catalog, but nothing is released. Most specialists still have their old texts, and the new texts of the three skills have not been tested with a model yet.
 
 Archtopia will combine two repositories, which stay in use until its plugin is accepted:
 

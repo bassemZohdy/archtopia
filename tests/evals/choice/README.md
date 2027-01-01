@@ -20,9 +20,9 @@ python tools/run_evals.py --tag usage-trial
 - Only the choice is graded, not the answer. So the turns are few. A run that ends at this limit carries an error. None of the 15 runs in the usage trial reached it, so whether such a run can still pass is unknown.
 - These graders look for the `Skill` tool. In a run with and without the plugin they are scored only while no other kind of grader stands beside them, and `arm: both` on one of them would hide a miss. So keep them as they are.
 
-## Smoke cases after the placeholders
+## Smoke cases and the files that they quote
 
-The requests and the check for the skill stay useful. The words in each `graders/marker.md` do not: they come from the placeholder files. When one of these files gets its real text (ENT-2, CAT-2, ENT-3), put words of its new last line into the grader. They have to stand nowhere else in the plugin. A test in `tests/run_evals/` fails until that is done.
+Each `graders/marker.md` holds words of the last line of one file. When that last line changes, put words of the new one into the grader. They have to stand nowhere else in the plugin. A test in `tests/run_evals/` fails until that is done.
 
 | Case | File in `architecture-design` |
 | --- | --- |

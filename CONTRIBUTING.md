@@ -28,7 +28,7 @@ A change to a decision needs a new [decision record](docs/adr/). An accepted rec
 - The plugin folder holds text, JSON and one icon only: no scripts, no hooks, no package launchers and no install commands for the agent to run.
 - The skills must work without Python, Node or the CALM command line tool.
 - Files are UTF-8 with LF line endings. Do not add a `.gitattributes`.
-- The catalog indexes will be generated from the JSON files. Today they are placeholders. Do not edit generated ones by hand.
+- The catalog indexes are generated from the JSON files with `tools/build_indexes.py`. Do not edit them by hand.
 - IDs of controls and patterns are never reused.
 - Name a source for a fact, or say that there is none.
 - No credentials or personal data, also not in examples.
