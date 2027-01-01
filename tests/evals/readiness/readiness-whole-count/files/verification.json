@@ -1,0 +1,53 @@
+[
+  {
+    "owner": "head-of-library",
+    "source": "SRC-001",
+    "source_revision": "1",
+    "revision": 1,
+    "baseline_revision": 1,
+    "id": "VER-001",
+    "status": "planned",
+    "method": "acceptance test",
+    "acceptance": "The reservation is in the list",
+    "environment": "test system",
+    "targets": [
+      "REQ-001",
+      "DES-001"
+    ],
+    "evidence": []
+  },
+  {
+    "owner": "head-of-library",
+    "source": "SRC-001",
+    "source_revision": "1",
+    "revision": 1,
+    "baseline_revision": 1,
+    "id": "VER-002",
+    "status": "planned",
+    "method": "measurement over one week",
+    "acceptance": "95 of 100 within one hour",
+    "environment": "test system",
+    "targets": [
+      "REQ-002",
+      "DES-002"
+    ],
+    "evidence": []
+  },
+  {
+    "owner": "head-of-library",
+    "source": "SRC-001",
+    "source_revision": "1",
+    "revision": 1,
+    "baseline_revision": 1,
+    "id": "VER-003",
+    "status": "planned",
+    "method": "acceptance test",
+    "acceptance": "The book is free on day eight",
+    "environment": "test system",
+    "targets": [
+      "REQ-003",
+      "DES-003"
+    ],
+    "evidence": []
+  }
+]

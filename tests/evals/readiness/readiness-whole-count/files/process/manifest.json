@@ -1,0 +1,21 @@
+{
+  "files": [
+    "architecture.md",
+    "constraints.json",
+    "decisions.json",
+    "design-elements.json",
+    "evidence.md",
+    "process/assessment.json",
+    "process/assumptions.json",
+    "process/config.json",
+    "process/exceptions.json",
+    "process/history.jsonl",
+    "process/questions.json",
+    "process/reviews.json",
+    "process/state.json",
+    "requirements.json",
+    "sources.json",
+    "traceability.json",
+    "verification.json"
+  ]
+}

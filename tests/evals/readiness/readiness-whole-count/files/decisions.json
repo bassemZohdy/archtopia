@@ -1,0 +1,82 @@
+[
+  {
+    "owner": "head-of-library",
+    "source": "SRC-001",
+    "source_revision": "1",
+    "revision": 1,
+    "baseline_revision": 1,
+    "id": "ADR-001",
+    "status": "accepted",
+    "scope": "release-1",
+    "statement": "Reservations are a module of the library system.",
+    "context": "One team looks after the system.",
+    "alternatives": [
+      "module",
+      "service of its own"
+    ],
+    "criteria": [
+      "effort",
+      "reliability"
+    ],
+    "evidence": [
+      "evidence.md#Decisions"
+    ],
+    "uncertainty": "The number of reservations per day is an estimate",
+    "consequences": [
+      "A release of the system also releases the reservations"
+    ],
+    "dependencies": [],
+    "supersedes": [],
+    "implications": {
+      "security": false,
+      "privacy": false,
+      "compliance": false,
+      "irreversible": false,
+      "high_risk": false,
+      "cross_team": false,
+      "cost": 100,
+      "currency": "EUR",
+      "horizon": "annual"
+    }
+  },
+  {
+    "owner": "head-of-library",
+    "source": "SRC-001",
+    "source_revision": "1",
+    "revision": 1,
+    "baseline_revision": 1,
+    "id": "ADR-002",
+    "status": "accepted",
+    "scope": "release-1",
+    "statement": "Messages go out through the mail service of the city.",
+    "context": "The library has no mail server.",
+    "alternatives": [
+      "mail service of the city",
+      "provider of its own"
+    ],
+    "criteria": [
+      "effort",
+      "reliability"
+    ],
+    "evidence": [
+      "evidence.md#Decisions"
+    ],
+    "uncertainty": "The number of reservations per day is an estimate",
+    "consequences": [
+      "The library depends on the times of the city"
+    ],
+    "dependencies": [],
+    "supersedes": [],
+    "implications": {
+      "security": false,
+      "privacy": false,
+      "compliance": false,
+      "irreversible": false,
+      "high_risk": false,
+      "cross_team": false,
+      "cost": 100,
+      "currency": "EUR",
+      "horizon": "annual"
+    }
+  }
+]
