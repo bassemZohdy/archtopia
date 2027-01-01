@@ -1,144 +1,100 @@
 # Compliance Deep Dive
 
-**Source:** GDPR Text, HIPAA Rules, PCI DSS 4.0.1, SOC 2
+This file adds to `../instructions.md`. The lists of regulations, audit events, log
+retention and data classes stand there and are not repeated here.
 
-## GDPR Comprehensive Guide
+**Source:** GDPR text, HIPAA rules, PCI DSS 4.0.1, SOC 2 Trust Services Criteria
 
-### Data Protection Principles (Article 5)
+## GDPR
 
-| Principle | Description | Implementation |
-|-----------|-------------|----------------|
-| **Lawfulness** | Valid legal basis | Consent, contract, legitimate interest |
-| **Purpose Limitation** | Specific purposes | Privacy policy, data mapping |
-| **Data Minimization** | Only necessary | Field validation, retention |
-| **Accuracy** | Keep accurate | User self-service, validation |
-| **Storage Limitation** | No longer needed | Retention policies, auto-delete |
-| **Integrity & Confidentiality** | Secure processing | Encryption, access control |
-| **Accountability** | Demonstrate compliance | Documentation, audits |
+### Principles in practice (Article 5)
 
-### Data Subject Rights
+| Principle | Typical implementation |
+|-----------|------------------------|
+| **Lawfulness** | Consent, contract or legitimate interest, recorded per purpose |
+| **Purpose limitation** | Privacy policy, data mapping |
+| **Data minimization** | Field validation, retention policies |
+| **Accuracy** | User self-service, validation |
+| **Storage limitation** | Retention schedules, automated deletion |
+| **Integrity and confidentiality** | Encryption, access control |
+| **Accountability** | Documentation, audits |
 
-| Right | Description | Response Time |
-|-------|-------------|---------------|
-| **Access** | Know what data is held | 1 month |
-| **Rectification** | Correct inaccurate data | 1 month |
-| **Erasure** | Delete data | 1 month |
-| **Portability** | Transfer data | 1 month |
-| **Objection** | Object to processing | 1 month |
-| **Restriction** | Restrict processing | 1 month |
-
-### Privacy by Design (Article 25)
+### Requests of people
 
 Under [GDPR Article 12(3)](https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng),
-respond without undue delay, normally within one month. Complexity or request
+respond without undue delay, normally within one month. This holds for access,
+rectification, erasure, restriction, portability and objection. Complexity or request
 volume may justify two additional months; inform the person within the first
 month with reasons. Rights have conditions and exceptions; erasure is not absolute.
+
+### Privacy by design (Article 25)
 
 1. Implement appropriate technical measures
 2. Integrate data protection into processing
 3. Apply data protection principles
 4. Implement necessary safeguards
 
-## HIPAA Comprehensive Guide
+### Breach notification (Articles 33–34)
+
+Determine recipient, risk threshold and deadline, and put them into the incident
+response plan. Under [GDPR Articles 33–34](https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng),
+controllers notify the authority without undue delay and, where feasible, within
+72 hours of awareness, unless risk to individuals is unlikely; explain delays.
+Processors notify controllers without undue delay. High-risk breaches normally
+require notifying affected people without undue delay, subject to Article 34 exceptions.
+
+A proposal of the European Commission would change these rules. On the date in
+`../instructions.md` no adoption was found. Use the text in force.
+
+## HIPAA
 
 ### Protected Health Information (PHI)
 
-These are possible identifiers, not a rule that every name or device ID is PHI.
+The examples in `../instructions.md` and device identifiers are possible identifiers,
+not a rule that every name or device ID is PHI.
 Apply the [HHS definition](https://www.hhs.gov/hipaa/for-professionals/privacy/laws-regulations/index.html):
 individually identifiable health information held or transmitted by a covered
 entity or business associate, subject to the rule's exclusions.
 
-- Names, dates, email addresses
-- Medical records and history
-- Insurance information
-- Biometric identifiers
-- Device identifiers
+### Safeguards
 
-### Technical Safeguards
-
-| Control | Description |
-|---------|-------------|
-| **Access Control** | Unique ID, emergency access, auto-logoff |
-| **Audit Controls** | Record and examine access |
-| **Integrity** | Prevent improper alteration |
-| **Transmission Security** | Encrypt PHI in transit |
-
-### Administrative Safeguards
-
-- Risk analysis and management
-- Workforce training
-- Security incident procedures
-- Contingency plan
-
-### Physical Safeguards
+The technical and administrative safeguards stand in `../instructions.md`. Access
+control also covers automatic logoff. The physical safeguards are:
 
 - Facility access controls
 - Workstation use and security
 - Device and media controls
+
+### Retention evidence
+
+[45 CFR 164.316](https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164/subpart-C/section-164.316)
+specifies retention for required Security Rule documentation. Identify the actual
+record class and applicable policy before applying that period to logs or medical
+records. Retention and erasure decisions need a documented applicability owner.
 
 ## PCI DSS 4.0.1
 
 Use the adopted requirements in the [PCI SSC document library](https://www.pcisecuritystandards.org/document_library/).
 The summary below groups requirements; it is not a complete control checklist.
 
-### Requirements
-
 | Requirement | Description |
 |-------------|-------------|
-| **Build secure networks** | Firewalls, secure configs |
-| **Protect cardholder data** | Encryption, access control |
-| **Maintain vulnerability mgmt** | Anti-virus, secure development |
-| **Implement strong access** | Unique IDs, physical access |
+| **Build secure networks** | Network security controls, secure configurations |
+| **Protect account data** | Minimize storage, strong cryptography in storage and transit |
+| **Maintain vulnerability management** | Anti-malware, secure software development, patching |
+| **Implement strong access** | Unique IDs, physical access control |
 | **Monitor networks** | Track, monitor, audit |
 | **Maintain policy** | Information security policy |
 
-### Cardholder Data Environment
+The cardholder data environment covers card numbers (PAN), cardholder names,
+expiration dates and service codes.
 
-- Card numbers (PAN)
-- Cardholder names
-- Expiration dates
-- Service codes
+## SOC 2 Trust Services Criteria
 
-## SOC 2 Trust Criteria
-
-| Criteria | Focus | Controls |
-|----------|-------|----------|
-| **Security** | Unauthorized access | Access controls, monitoring |
-| **Availability** | System operational | Redundancy, DR |
-| **Processing Integrity** | Complete processing | Validation, reconciliation |
-| **Confidentiality** | Protected info | Encryption, access control |
-| **Privacy** | Personal info handling | Consent, minimization |
-
-## Audit Trail Best Practices
-
-### What to Log
-
-| Event Type | Examples |
-|------------|----------|
-| **Authentication** | Login, logout, failed attempts |
-| **Authorization** | Permission changes, access denials |
-| **Data Access** | Read, write, delete operations |
-| **Configuration** | System changes, setting updates |
-| **Business Events** | Orders, payments, refunds |
-
-### Log Format (JSON)
-
-```json
-{
-  "timestamp": "2024-01-15T10:30:00Z",
-  "event": "user.login",
-  "userId": "123",
-  "ip": "192.168.1.1",
-  "result": "success",
-  "details": {"method": "password"}
-}
-```
-
-### Log Retention
-
-| Regulation | Minimum |
-|------------|---------|
-| GDPR | Purpose-dependent |
-| HIPAA | Identify the required documentation class; six-year documentation rules are not a blanket audit-log/medical-record retention rule |
-| PCI DSS | Verify the adopted edition and applicable audit-log requirement, including immediate availability |
-| SOX | Identify applicable financial/audit record obligations with the responsible authority; no blanket application-log duration |
+| Criteria | Typical controls |
+|----------|------------------|
+| **Security** | Access controls, monitoring |
+| **Availability** | Redundancy, disaster recovery |
+| **Processing integrity** | Validation, reconciliation |
+| **Confidentiality** | Encryption, access control |
+| **Privacy** | Consent, data minimization |

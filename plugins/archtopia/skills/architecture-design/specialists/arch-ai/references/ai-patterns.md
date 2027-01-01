@@ -1,6 +1,6 @@
 # AI Architecture Patterns — Reference
 
-Detailed guidance for the patterns summarized in SKILL.md.
+Detailed guidance for the patterns summarized in `../instructions.md`.
 
 ## RAG Pipeline Design
 
@@ -59,9 +59,9 @@ while not done and steps < max_steps and cost < budget:
 
 ### Protocol boundaries
 
-- **MCP (tools/resources):** pin the negotiated specification revision. Revision
-  2026-07-28 is stateless, so authenticate and authorize each request; never rely
-  on a connection or session to imply user, tenant or consent.
+- **MCP (tools/resources):** pin the negotiated specification revision. Authenticate
+  and authorize each request; never rely on a connection or session to imply user,
+  tenant or consent.
 - **A2A (agent delegation):** treat a remote agent as an untrusted service. Verify
   its identity and signed metadata where available, scope delegated credentials,
   bound task lifetime and reconcile task state after timeouts.
@@ -126,4 +126,4 @@ Multi-agent systems multiply token cost and failure modes. Justify them only whe
 | **Cascading failures** | One agent's error propagates through a chain | Step/time budgets, validation between hops, circuit breakers, human checkpoints |
 
 Map these controls to the [OWASP Top 10 for Agentic Applications](https://genai.owasp.org/)
-(2026) and record residual risk per agent and tool.
+in the edition that `../instructions.md` names, and record residual risk per agent and tool.
