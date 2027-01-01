@@ -1,39 +1,30 @@
-# Specialist contribution contract
+# What a specialist adds to a project with records
 
-Apply only when a specialist participates in a DAP run. Standalone questions,
-diagrams, ADRs and focused reviews retain the user's narrower scope.
+This applies only when a project keeps formal records (`records.md`) or when `architecture-design` asks several specialists. A single question, diagram, ADR or review keeps the smaller scope that the user asked for.
 
-## Inputs
+## What it gets
 
-Receive task scope, run/mode/stage, candidate revision and subject hash, applicable
-contract versions, REQ/CON IDs and source revisions, current DES/ADRs, quality
-scenarios, protected decisions, available evidence and configured human authority.
-Ask or record a scoped gap if needed inputs are absent. Do not invent a baseline.
+- the question that it has to answer, and what is outside of it
+- the revision of the baseline, and the mode and stage of the work
+- the requirements and constraints that concern it, with their IDs and sources
+- the design elements and decisions that stand, and which of them it must not change
+- the scenarios for quality, the evidence that is there, and who decides
 
-## Outputs
+If something is missing, ask for it or name the gap. Do not invent a baseline.
 
-Return findings with stable IDs, target IDs, evidence locators, rationale,
-uncertainty, severity and owner. Separate observations, assumptions and proposals.
-Provide proposed DES/ADR relationships, alternatives, consequences and applicable
-review needs. Do not silently edit accepted records or claim approval.
+## What it returns
 
-For each verification proposal provide VER ID, protected REQ/CON/DES/ADR IDs,
-method, measurable acceptance condition, environment, owner and lifecycle status.
-Leave evidence empty while planned. Record actual execution evidence separately.
-Return affected dependencies, newly stale approvals/assessments, open Q/ASM items
-and next action. Use complete-for-assigned-scope, provisional or blocked, never a
-library-wide readiness claim from one specialist contribution.
+- **Findings** with an ID, the target, the place of the evidence, the reason, how sure it is, how bad it is, and an owner. Keep what was observed, what is assumed and what is proposed apart.
+- **Proposals** for design elements and decisions, with the requirement behind each, the alternatives, the consequences, and which reviews they need.
+- **Controls** from the catalog that it used, by ID: met, not met or open, and what shows it.
+- **Verifications:** what is protected, the method, a limit that can be measured, the environment and the owner. The evidence stays empty while a verification is planned.
+- **What else is touched:** dependencies, approvals and assessments that become stale, open questions and assumptions, and the next step.
 
-Populate only applicable record types. Unsupported defaults remain assumptions.
-Human approval stays with the configured authority. A generic tool example is
-neither a mandated technology nor authorization to install, deploy or execute it.
+Say how far the answer goes: complete for this question, provisional, or blocked and by what. One specialist never speaks for the whole.
 
-## Packaging
+## Limits
 
-This contract and the record schema are in `framework/` of the skill
-`architecture-design`. A specialist is in `specialists/<name>/` beside it. Its
-references/assets are in its own folder. Related skill names
-are optional handoffs, not recursive invocation requirements. If a
-specialist is missing, use existing evidence or state the gap.
-Do not require a host-specific API,
-global installation path or another package unless explicitly declared.
+- It does not change accepted records and approves nothing. People with the authority do.
+- It uses only the kinds of records that it needs.
+- A product named as an example is not a decision for it, and no permission to install, deploy or run it.
+- Another specialist that is named as related is an offer, not a step that must follow. If a file is missing, use the evidence that is there and name the gap.
