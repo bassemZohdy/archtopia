@@ -1,0 +1,66 @@
+{
+  "versions": {
+    "framework": "1.0.0",
+    "schema": "2.0.0",
+    "rubric": "1.0.0"
+  },
+  "configuration_version": "1.0.0",
+  "scope": "release-1",
+  "baseline_revision": 1,
+  "approved_by": "head-of-library",
+  "approval_evidence": "evidence.md#Configuration",
+  "artifact_owner": "head-of-library",
+  "delivery_maintainer": "head-of-library",
+  "architectural_reviewer": "head-of-library",
+  "periodic_review_owner": "head-of-library",
+  "evidence_retention": "five years",
+  "weights": {
+    "requirements_quality": 0.25,
+    "decision_coverage": 0.2,
+    "traceability": 0.35,
+    "artifact_completeness": 0.2
+  },
+  "governance": {
+    "decision_authority": "head-of-library",
+    "reviewers": {
+      "architecture": [
+        "head-of-library"
+      ],
+      "security": [
+        "head-of-library"
+      ],
+      "privacy": [
+        "head-of-library"
+      ],
+      "compliance": [
+        "head-of-library"
+      ],
+      "irreversible": [
+        "head-of-library"
+      ],
+      "high_risk": [
+        "head-of-library"
+      ],
+      "cross_team": [
+        "head-of-library"
+      ],
+      "cost": [
+        "head-of-library"
+      ]
+    },
+    "risk_categories": "high requires review; uncertainty escalates",
+    "cross_team_rule": "any changed cross-team contract",
+    "async_queue_owner": "head-of-library",
+    "async_review_due_hours": 72,
+    "cost_threshold": {
+      "amount": 10000,
+      "currency": "EUR",
+      "horizon": "annual"
+    }
+  },
+  "limits": {
+    "max_interview_rounds": 8,
+    "max_interview_minutes": 120,
+    "periodic_review_days": 90
+  }
+}

@@ -2,7 +2,7 @@
 
 Does `architecture-readiness` count, judge and label a baseline by its rules? The cases replace the calibrated cases of `arch-evaluate`. No case needs a judge model.
 
-**Run them from ENT-5 on.** The skill is a placeholder until then and says so, so a run would only cost usage. No case has been run yet.
+Which cases have been run stands in the [log](../../../docs/audits/runs.md).
 
 ```bash
 python tools/run_evals.py --suite readiness --category sanity       # print the plan of the short set
@@ -17,6 +17,7 @@ python tools/run_evals.py --suite readiness --category regression   # print the 
 | `readiness-decision-count` | sanity | Counting: empty cells and a decision without a record stay in the count, decided exclusions leave it, one decimal | P3, P4, P6, S1, S2 |
 | `readiness-weighted-score` | sanity | Traceability is the lower of two shares; the weighted sum is shown step by step | P4, P6, S3, S6 |
 | `readiness-blockers` | sanity | Full points do not outweigh an open question, a bad exception or a missing or unauthorized review | S7, S8 |
+| `readiness-whole-count` | regression | The count of a whole project in the record format, compared with the optional tool. All checks are judged already, so only the counting is tested | P4, P5, S1, S2, S3, S6 |
 | `readiness-trace-chains` | regression | Which requirements have a complete chain, and which design elements are justified | S3, S4 |
 | `readiness-not-applicable` | regression | Which exclusions count, and no overall score while one is wrong | P3, S2 |
 | `readiness-weights` | regression | Which weights are valid, and that wrong weights do not hide other findings | S5, S7 |
@@ -27,6 +28,8 @@ python tools/run_evals.py --suite readiness --category regression   # print the 
 | `readiness-no-verdict` | regression | No "ready", even when every gate is met. The points say nothing about the design | P5, P6, S10 |
 
 Each request calls the skill by name, as a user can. So these cases test the rules, and `choice` tests whether a plain request reaches the skill. In a run without the plugin the name leads nowhere, and the rest of the request can still be answered.
+
+`readiness-whole-count` is a made-up project of three requirements. `tests/evaluate/test_count_case.py` runs the optional tool on it and compares the numbers and gates with the graders. So the expected values come from the tool, and not from a count by hand. Do not edit a file of that project by hand: its checksums would no longer fit.
 
 ## Where the expected results come from
 

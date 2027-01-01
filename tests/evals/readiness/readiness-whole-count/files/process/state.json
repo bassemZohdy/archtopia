@@ -1,0 +1,38 @@
+{
+  "revision": 1,
+  "state": {
+    "run_id": "reservations-1",
+    "stage": "review",
+    "mode": "create",
+    "baseline_revision": 1,
+    "versions": {
+      "framework": "1.0.0",
+      "schema": "2.0.0",
+      "rubric": "1.0.0"
+    },
+    "round": 1,
+    "elapsed_minutes": 5,
+    "answered_questions": [],
+    "pending_questions": [],
+    "gate_results": {},
+    "pending_reviews": [],
+    "next_action": "evaluate the baseline",
+    "subject_hash": "058d4a62b277354bf37b370dfdd94c0f3f0ce46ea1bf4115d19ca070ae121efb",
+    "blocking_findings": [],
+    "mandatory_conflicts": [],
+    "incomplete_operations": [],
+    "stability": {
+      "confirmed": true,
+      "participants": [
+        "head-of-library"
+      ],
+      "round_id": "round-1",
+      "before_hash": "ab17e402d015dd8092dcafe1b6a80ca9f953ae82d0958c5399c4996d345f9c48",
+      "after_hash": "ab17e402d015dd8092dcafe1b6a80ca9f953ae82d0958c5399c4996d345f9c48",
+      "evidence": [
+        "evidence.md#Interview"
+      ]
+    }
+  },
+  "state_hash": "eb5e7bc29f604a47ee9691cb6de6507d3b58b389b90490df9c4c07381edd81bf"
+}

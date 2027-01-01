@@ -1,0 +1,81 @@
+[
+  {
+    "owner": "head-of-library",
+    "source": "SRC-001",
+    "source_revision": "1",
+    "revision": 1,
+    "baseline_revision": 1,
+    "id": "DES-001",
+    "name": "Reservation module",
+    "status": "active",
+    "scope": "release-1",
+    "significance": "significant",
+    "requires_decision": true,
+    "decision_ids": [
+      "ADR-001"
+    ],
+    "implications": {
+      "security": false,
+      "privacy": false,
+      "compliance": false,
+      "irreversible": false,
+      "high_risk": false,
+      "cross_team": false,
+      "cost": 100,
+      "currency": "EUR",
+      "horizon": "annual"
+    }
+  },
+  {
+    "owner": "head-of-library",
+    "source": "SRC-001",
+    "source_revision": "1",
+    "revision": 1,
+    "baseline_revision": 1,
+    "id": "DES-002",
+    "name": "Message sender",
+    "status": "active",
+    "scope": "release-1",
+    "significance": "significant",
+    "requires_decision": true,
+    "decision_ids": [
+      "ADR-002"
+    ],
+    "implications": {
+      "security": false,
+      "privacy": false,
+      "compliance": false,
+      "irreversible": false,
+      "high_risk": false,
+      "cross_team": false,
+      "cost": 100,
+      "currency": "EUR",
+      "horizon": "annual"
+    }
+  },
+  {
+    "owner": "head-of-library",
+    "source": "SRC-001",
+    "source_revision": "1",
+    "revision": 1,
+    "baseline_revision": 1,
+    "id": "DES-003",
+    "name": "Nightly clean-up",
+    "status": "active",
+    "scope": "release-1",
+    "significance": "significant",
+    "requires_decision": true,
+    "decision_ids": [],
+    "implications": {
+      "security": false,
+      "privacy": false,
+      "compliance": false,
+      "irreversible": false,
+      "high_risk": false,
+      "cross_team": false,
+      "cost": 100,
+      "currency": "EUR",
+      "horizon": "annual"
+    }
+  }
+]

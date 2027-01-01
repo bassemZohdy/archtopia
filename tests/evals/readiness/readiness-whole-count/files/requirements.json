@@ -1,0 +1,62 @@
+[
+  {
+    "owner": "head-of-library",
+    "source": "SRC-001",
+    "source_revision": "1",
+    "revision": 1,
+    "baseline_revision": 1,
+    "id": "REQ-001",
+    "statement": "A reader reserves a book that is lent out.",
+    "status": "active",
+    "type": "functional",
+    "priority": "must",
+    "scope": "release-1",
+    "acceptance_criteria": [
+      "A reservation shows up in the list of the branch"
+    ],
+    "verification_ids": [
+      "VER-001"
+    ],
+    "dependencies": []
+  },
+  {
+    "owner": "head-of-library",
+    "source": "SRC-001",
+    "source_revision": "1",
+    "revision": 1,
+    "baseline_revision": 1,
+    "id": "REQ-002",
+    "statement": "The reader gets a message within one hour after the book is back.",
+    "status": "active",
+    "type": "functional",
+    "priority": "must",
+    "scope": "release-1",
+    "acceptance_criteria": [
+      "95 of 100 messages arrive within one hour"
+    ],
+    "verification_ids": [
+      "VER-002"
+    ],
+    "dependencies": []
+  },
+  {
+    "owner": "head-of-library",
+    "source": "SRC-001",
+    "source_revision": "1",
+    "revision": 1,
+    "baseline_revision": 1,
+    "id": "REQ-003",
+    "statement": "A reservation ends after seven days.",
+    "status": "active",
+    "type": "functional",
+    "priority": "must",
+    "scope": "release-1",
+    "acceptance_criteria": [
+      "The book is free again on day eight"
+    ],
+    "verification_ids": [
+      "VER-003"
+    ],
+    "dependencies": []
+  }
+]

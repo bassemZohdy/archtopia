@@ -1,0 +1,14 @@
+[
+  {
+    "owner": "head-of-library",
+    "source": "evidence.md",
+    "source_revision": "1",
+    "revision": 1,
+    "baseline_revision": 1,
+    "id": "SRC-001",
+    "status": "confirmed",
+    "evidence": [
+      "evidence.md#Interview"
+    ]
+  }
+]

@@ -1,0 +1,119 @@
+[
+  {
+    "from": "SRC-001",
+    "to": "REQ-001",
+    "type": "source_to_requirement",
+    "rationale": "Agreed in the design meeting.",
+    "evidence": [
+      "evidence.md#Links"
+    ]
+  },
+  {
+    "from": "SRC-001",
+    "to": "REQ-002",
+    "type": "source_to_requirement",
+    "rationale": "Agreed in the design meeting.",
+    "evidence": [
+      "evidence.md#Links"
+    ]
+  },
+  {
+    "from": "SRC-001",
+    "to": "REQ-003",
+    "type": "source_to_requirement",
+    "rationale": "Agreed in the design meeting.",
+    "evidence": [
+      "evidence.md#Links"
+    ]
+  },
+  {
+    "from": "REQ-001",
+    "to": "DES-001",
+    "type": "requirement_to_design",
+    "rationale": "Agreed in the design meeting.",
+    "evidence": [
+      "evidence.md#Links"
+    ]
+  },
+  {
+    "from": "REQ-002",
+    "to": "DES-002",
+    "type": "requirement_to_design",
+    "rationale": "Agreed in the design meeting.",
+    "evidence": [
+      "evidence.md#Links"
+    ]
+  },
+  {
+    "from": "REQ-003",
+    "to": "DES-003",
+    "type": "requirement_to_design",
+    "rationale": "Agreed in the design meeting.",
+    "evidence": [
+      "evidence.md#Links"
+    ]
+  },
+  {
+    "from": "REQ-001",
+    "to": "ADR-001",
+    "type": "requirement_to_decision",
+    "rationale": "Agreed in the design meeting.",
+    "evidence": [
+      "evidence.md#Links"
+    ]
+  },
+  {
+    "from": "REQ-002",
+    "to": "ADR-002",
+    "type": "requirement_to_decision",
+    "rationale": "Agreed in the design meeting.",
+    "evidence": [
+      "evidence.md#Links"
+    ]
+  },
+  {
+    "from": "ADR-001",
+    "to": "DES-001",
+    "type": "decision_to_design",
+    "rationale": "Agreed in the design meeting.",
+    "evidence": [
+      "evidence.md#Links"
+    ]
+  },
+  {
+    "from": "ADR-002",
+    "to": "DES-002",
+    "type": "decision_to_design",
+    "rationale": "Agreed in the design meeting.",
+    "evidence": [
+      "evidence.md#Links"
+    ]
+  },
+  {
+    "from": "DES-001",
+    "to": "VER-001",
+    "type": "design_to_verification",
+    "rationale": "Agreed in the design meeting.",
+    "evidence": [
+      "evidence.md#Links"
+    ]
+  },
+  {
+    "from": "DES-002",
+    "to": "VER-002",
+    "type": "design_to_verification",
+    "rationale": "Agreed in the design meeting.",
+    "evidence": [
+      "evidence.md#Links"
+    ]
+  },
+  {
+    "from": "DES-003",
+    "to": "VER-003",
+    "type": "design_to_verification",
+    "rationale": "Agreed in the design meeting.",
+    "evidence": [
+      "evidence.md#Links"
+    ]
+  }
+]
