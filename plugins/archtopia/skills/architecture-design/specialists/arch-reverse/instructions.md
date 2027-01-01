@@ -15,7 +15,7 @@ For a DAP invocation, read `../../framework/contribution-contract.md`. Return th
 
 ## Two marks
 
-Give each part and each link both marks. They answer different questions, so do not merge them.
+Give each part and each link both marks, also in finished code where most rows carry the same ones. They answer different questions, so do not merge them.
 
 **How do we know?**
 
@@ -59,7 +59,7 @@ What the user or a colleague tells you is a statement with a source: write who s
    - signs of unfinished work: "to do" notes, stubs, fixed values, imports of files that are not there
 3. **Find the stage, part by part.** One project can hold finished and unfinished parts, so no single label fits all. Read the stage from the code. Do not assume it, and do not ask for it unless the answer changes the result.
 4. **Recover parts and links.** These always count: everything that starts a process, crosses the network, stores data or is loaded at run time. Stop at components, not at classes. Note who writes which data, and where two parts share a store.
-5. **Compare the sources.** When a document, a comment, a setting or a deployment file says something else than the code, report both places. The code shows what happens today. It does not show what was wanted.
+5. **Compare the sources.** When a document, a comment, a setting or a deployment file says something else than the code, report both places. The code shows what happens today. It does not show what was wanted. So do not call the document or the code wrong or out of date: put "which of the two is meant?" under the open questions.
 6. **Draw the views** that the question needs, from the tables and not from memory.
 7. **Check the result.** Go through the list of step 2 once more. Everything on it is in a table, or you say why not. Open each cited place again: it has to show what the row says.
 
@@ -83,7 +83,7 @@ Return one document with these headings, in this order. Leave out a heading that
 4. **Links:** one table row for each link.
 5. **Outside systems:** what the project needs from others, and who seems to own it.
 6. **Stored data:** each store, what lies in it, who writes and who reads.
-7. **How it runs:** processes, deployment files, settings by name, schedules, and what happens when a link fails, if the code shows it.
+7. **How it runs:** processes, deployment files, settings by name, schedules, what a setting can switch to, such as a second format or adapter that is loaded by name, and what happens when a link fails, if the code shows it.
 8. **Where the sources disagree:** both places, and what the code does today.
 9. **Open questions:** the most important first, each with what depends on the answer.
 
