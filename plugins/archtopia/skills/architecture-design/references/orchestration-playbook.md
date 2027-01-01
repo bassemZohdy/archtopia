@@ -1,26 +1,26 @@
-# Orchestration Playbook
+# Working with several specialists
 
-Detailed contracts and policies for the orchestration workflow. Load when executing
-Steps 7-10 of the skill.
+Read this when a design needs more than one specialist. A specialist is a file in `specialists/`, read by whoever does the work. "Give it" below means: have this at hand before you answer in its place, or pass it on if the host lets another agent do the work.
 
-## Skill Invocation Contract
+## What goes in and what comes out
 
-### Inputs the orchestrator MUST provide to every selected skill
+### What each specialist needs
 
 | Input | Description |
 |-------|-------------|
 | Problem summary | 2-4 sentence architecture problem statement |
-| Relevant requirements | Only the requirements in this skill's scope |
+| Relevant requirements | Only the requirements in this specialist's scope |
 | Relevant constraints | Technical, organizational, regulatory constraints that bind it |
 | Existing decisions | Approved decisions it must respect |
-| Specific questions | The exact questions this invocation must answer |
+| Specific questions | The exact questions that it must answer |
+| Controls and patterns | The IDs chosen from the catalog for this topic, see `catalog/by-skill.md` |
 | Expected output | The return structure below |
-| Allowed decisions | Decisions this skill may make |
+| Allowed proposals | Decisions that it may propose |
 | Protected decisions | Decisions it must NOT override |
-| Dependencies | Which prior skill outputs it consumes |
+| Dependencies | Which earlier answers it builds on |
 | Evidence required | Rationale or sources expected for its recommendations |
 
-### Required return structure from every skill
+### What each specialist returns
 
 | Field | Description |
 |-------|-------------|
@@ -30,18 +30,18 @@ Steps 7-10 of the skill.
 | Trade-offs | Cost/benefit of the recommendation |
 | Assumptions | Everything it assumed beyond the shared context |
 | Risks | What could make the recommendation fail |
-| Dependencies | What it needs from other skills |
+| Dependencies | What it needs from other specialists |
+| Controls | Each chosen control by ID: met, not met or open, and what shows it |
 | Proposed decisions | ADR proposals for the configured human authority; not agent approvals |
-| Baseline and trace | Run/revision/hash, relevant REQ/CON/DES/ADR IDs and impacted dependencies |
-| Verification | VER plans with method, acceptance threshold, owner and planned/executed evidence |
-| Evidence | Source locators, revisions, uncertainty and Q/ASM gaps |
+| Baseline and links | Revision, relevant requirements, design elements and decisions, and what else is touched |
+| Verification | How it will be checked: method, limit for passing, owner, and whether it is planned or done |
+| Evidence | Places in the sources, their revisions, what is uncertain, and open questions |
 | Review needs | Required human dispositions, authority, exceptions and next action |
 | Conflicts | Where it disagrees with existing decisions |
 | Open questions | What remains unresolved |
 | Confidence | High / Medium / Low, with reason |
 
-Reject and re-request outputs that are generic (not tied to the shared context),
-contradictory, unsupported, or off-scope. A re-request must name the specific defect.
+Do not use an answer that is generic (not tied to the shared context), contradictory, unsupported or off-scope. Name what is wrong with it and work on that point again.
 
 ## Conflict-Resolution Policy
 
@@ -64,8 +64,8 @@ For every conflict, record:
 
 ```
 ### Conflict: [short title]
-- Position A: [skill] recommends [X] because [rationale]
-- Position B: [skill] recommends [Y] because [rationale]
+- Position A: [specialist] recommends [X] because [rationale]
+- Position B: [specialist] recommends [Y] because [rationale]
 - Root cause: [why they conflict]
 - Resolution: [decision] per priority [N from list above]
 - Rejected: [alternative] — consequences: [what we give up]
@@ -91,9 +91,9 @@ gateway, broker, workflow engine, service mesh, database, or agent, verify:
 Reject components with no measurable architectural value. No future-proofing
 abstractions without a realistic, named change scenario.
 
-## Validation Gates
+## Checks before the end
 
-All must pass before final synthesis:
+Go through all of them before you write the final document. A point that is still open is named in the document, not ticked.
 
 - [ ] Every functional requirement is addressed by at least one component
 - [ ] Every critical quality attribute is addressed and measurable
@@ -102,6 +102,7 @@ All must pass before final synthesis:
 - [ ] Data ownership is explicit per store
 - [ ] Integration patterns are consistent (no random sync/async mixing)
 - [ ] Security controls cover all major trust boundaries
+- [ ] Every chosen control of the catalog is met, or stands in the open points with its ID
 - [ ] Failure scenarios and recovery behavior are defined
 - [ ] Deployment and operational responsibilities are assigned
 - [ ] Observability covers all critical flows
@@ -112,9 +113,7 @@ All must pass before final synthesis:
 - [ ] The architecture can be delivered incrementally
 - [ ] Open questions and assumptions are visible in the output
 
-On failure: identify the failing gate, re-invoke the responsible specialist with a
-targeted correction request naming the gate. Revalidate affected evidence, then
-evaluate the complete new baseline before readiness. Never reuse stale approvals.
+If a check fails, go back to the specialist whose topic it is and correct that point. Then look again at everything that depends on it. Never reuse an approval that was given for an older revision.
 
 ## Final Synthesis Rules
 
@@ -127,18 +126,17 @@ evaluate the complete new baseline before readiness. Never reuse stale approvals
 
 ## Failure and Fallback Behavior
 
-**Required skill unavailable:**
+**A specialist's file is missing:**
 
 1. State which capability is missing.
-2. Check the catalog for a skill with sufficient overlap.
-3. Use the overlapping skill only with its limitations documented in the output.
-4. Otherwise perform a basic orchestrator-level analysis.
+2. Look in `references/skill-catalog.md` for one that covers part of it.
+3. Use that one, and name in the result what it does not cover.
+4. Otherwise do a basic analysis yourself, and call it that.
 5. Mark the affected area "requires specialist review" in the final document.
 
-**Runtime cannot invoke skills dynamically:**
+**There is no time or room to read all of them:**
 
-1. Generate the recommended skill execution plan (selection table + order).
-2. Name each skill that should be applied and the input it requires.
-3. Do NOT claim the skills were executed.
-4. Continue with the best architecture analysis possible from available context,
-   marking which sections are provisional pending specialist execution.
+1. Read the ones for the highest risks first.
+2. List the others that should be read, with the question for each.
+3. Do not claim that they took part.
+4. Go on with what is known, and mark the sections that are provisional until their specialist was read.

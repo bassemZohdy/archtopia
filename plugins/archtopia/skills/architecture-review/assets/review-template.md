@@ -1,5 +1,7 @@
 # Architecture Review Report
 
+Use only the headings that have content. Leave the others out.
+
 ## Executive Summary
 
 **System:** [System Name]
@@ -16,7 +18,8 @@
 [Recommend acceptance / Recommend changes / Blocking concern]
 
 ### Evidence boundary
-- Assessed scope, baseline revision and manifest hash:
+- Assessed scope and revision (a commit, or a version and date):
+- Files that were not read, and groups of controls that were not opened:
 - REQ/CON/DES/ADR targets and source revisions:
 - Human decision authority and disposition (pending unless evidenced):
 - Process-completeness assessment (separate report):
@@ -108,8 +111,20 @@
 
 ## Findings Summary
 
-| ID | Target IDs | Finding and impact | Severity / uncertainty | Evidence locator | Owner / authority | Verification action |
-| --- | --- | --- | --- | --- | --- | --- |
+| ID | Control or rule | Target IDs | Finding and impact | Severity / uncertainty | Place in the files | Action | Owner / authority | How to see that it is solved |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+
+## Answers
+
+Every question of the review, also those without a finding. `pass`, `fail`, `unknown` or `does not apply`.
+
+| Control or rule | Answer | Place in the files, or what is missing |
+| --- | --- | --- |
+
+## Open points
+
+| What is missing | Where it was expected | What follows if it stays open |
+| --- | --- | --- |
 
 ---
 
