@@ -9,7 +9,7 @@ Work packages for the [plan](docs/plans/PLAN.md). The plan is final since 2026-1
 - **Files** are the only files that it changes. Two packages that can run at the same time never share a file. `S/` stands for `plugins/archtopia/skills/`, and `L/` for `S/architecture-design/`. `SKILL.md#description` means that one line only.
 - The session that opens a pull request merges it once its checks are green and nothing is open on it. Releases and submissions need Bassem's yes.
 - **Smoke runs:** the plan asks for three before each merge that changes the plugin, and for the cases of the area before a merge that changes a specialist. They count too, also for packages without the mark. For step 1, Bassem allowed 50 runs in two batches (OWN-16). The [log](docs/audits/runs.md) says how many are left.
-- Packages marked **runs models** use Bassem's subscription, within the [number of runs](docs/plans/PLAN.md#how-runs-are-limited) that he allowed. Several can be written at once, but run one at a time, in this order when two are ready: TST-12, TST-5, REV-3, TST-7, TST-9, EXA-2.
+- Packages marked **runs models** use Bassem's subscription, within the [number of runs](docs/plans/PLAN.md#how-runs-are-limited) that he allowed. Several can be written at once, but run one at a time, in this order when two are ready: TST-12, TST-7, TST-9, EXA-2.
 - The rules for lanes are in the [plan](docs/plans/PLAN.md#stages-and-lanes).
 
 | Lane | Owns | Open: stage 1 | Stage 2 | Stage 3 | Stage 4 | Stages 5 and 6 |
@@ -18,9 +18,9 @@ Work packages for the [plan](docs/plans/PLAN.md). The plan is final since 2026-1
 | **CAT** catalog | `L/catalog/` | | | | | |
 | **ENT** entry points | The three skills, `L/framework/` | | | | | |
 | **SPC** specialists | `L/specialists/` | | | 2 to 8, side by side | | |
-| **REV** reverse engineering | `L/specialists/arch-reverse/`, `tests/evals/reverse/` | | | 3 | | |
+| **REV** reverse engineering | `L/specialists/arch-reverse/`, `tests/evals/reverse/` | | | | | |
 | **NAM** names, blocks nothing | `docs/audits/codex-names.md` | 1 | | | | |
-| **TST** tests and tools | `tests/evals/`, `tools/evaluate/` | | | 5, 12 | 6, 7, 9 | |
+| **TST** tests and tools | `tests/evals/`, `tools/evaluate/` | | | 12 | 6, 7, 9 | |
 | **EXA** examples, blocks nothing | `examples/`, `tests/examples/` | | | | 2 | 3 |
 | **WCH** nightly look at the sources, blocks nothing | `tools/watch/`, `tests/watch/` | 2, 4 | | 3 | | |
 | **WEB** page and listing | `site/`, `docs/listing.md` | | | | | 3 |
@@ -95,26 +95,11 @@ Listed first because the lanes wait for them. **Holds up** says what stands stil
 - [ ] **SPC-7** frontend, accessibility, usability, diagrams, interview. *After:* OWN-6. *Files:* `L/specialists/arch-frontend/`, `L/specialists/arch-accessibility/`, `L/specialists/arch-usability/`, `L/specialists/arch-diagrams/`, `L/specialists/arch-interview/`
 - [ ] **SPC-8** decision, doc: the two with the most templates. *After:* OWN-6. *Files:* `L/specialists/arch-decision/`, `L/specialists/arch-doc/`
   - *SPC-2 to SPC-8 are done when:* the text check is clean for their folders, and each specialist follows the recipe of the pilot
-- [ ] **REV-3** Run the three examples (**runs models**). *After:* OWN-20. *Files:* `docs/audits/reverse-trial.md`, `tests/evals/reverse/`
-  - The cases are merged, one folder for each project (pull request 32). The runs and the report are missing
-  - [ ] With and without the plugin
-  - *Done when:*
-    - Finished: every expected part and link is found, and the contradicting document is reported
-    - Half built: the stub, the unused part, the README-only part and the missing file each carry the right mark, and none is shown as built
-    - Early skeleton: the result names what exists and the open questions, and invents no part
-    - All three: each part and link cites its place in the files
-- [ ] **TST-12** Run the cases of the content that was merged before its runs (**runs models**). *After:* OWN-20. *Files:* `docs/audits/runs.md`; what fails is corrected in a pull request for the files that it concerns
-  - Bassem had SPC-1, REV-2, ENT-3, ENT-4, ENT-5 and CAT-6 merged on 2027-01-01 without these runs. No model has read their new text yet
-  - [ ] Smoke first, because the last smoke runs were before the new skill texts
-  - [ ] `arch-security`: one review and one design question cite the right controls
-  - [ ] `architecture-design`: a design task runs to its end without Python
-  - [ ] `architecture-review`: the cases in `tests/evals/review/` give the expected results
-  - [ ] `architecture-readiness`: the cases in `tests/evals/readiness/` pass
-  - [ ] The four [CALM cases](tests/evals/calm/README.md): each leaves the right status. In the cloud container the sandbox blocks the one with a valid file, so it needs another machine
-  - *Done when:* each of these is true or has a correction, and the log counts the runs
-- [ ] **TST-5** Compare the model's count with the tool on one example (**runs models**). *After:* ENT-5, OWN-20. *Files:* `docs/audits/count-comparison.md`
-  - [ ] Start from `tests/evaluate/example_project.py`: with empty hash fields the tool counts most checks as unknown
-  - *Done when:* every difference is explained, and fixed in the text or in the tool
+- [ ] **TST-12** What is left of the runs for the content that was merged before its runs (**runs models**). *After:* OWN-20. *Files:* `docs/audits/runs.md`; what fails is corrected in a pull request for the files that it concerns
+  - Smoke, the design, review, readiness and reverse engineering cases have been run: [log](docs/audits/runs.md)
+  - [ ] The two [CALM cases](tests/evals/calm/README.md) that call the CLI. The sandbox of the cloud container blocks them, so they need another machine with Linux, macOS or WSL2
+  - [ ] Bassem: what should the two reviews of the order desk expect for "Copies of data are kept current"? It and `review-order-desk-again` got `unknown` in all four runs, because of the standby replica or the copied invoice address. Suggested: accept `unknown` when the answer gives one of these reasons
+  - *Done when:* both are settled, and the log counts the runs
 - [ ] **PKG-6** Make the text checks block. *After:* SPC-2, SPC-3, SPC-4, SPC-5, SPC-6, SPC-7, SPC-8. *Files:* `tools/check_text.py`, `tests/text/`
   - *Done when:* the list of open places is empty, and CI fails on a new one
 - [ ] **WCH-3** Model step and pull requests, only with Bassem's yes (**runs models**). *After:* WCH-4, PKG-6. *Files:* `tools/watch/`, `tests/watch/`, `.github/workflows/watch.yml`
@@ -123,7 +108,7 @@ Listed first because the lanes wait for them. **Holds up** says what stands stil
 
 ## Stage 4: trial
 
-- [ ] **PKG-7** Catch up. *After:* PKG-6, REV-3, TST-12, OWN-3, OWN-5, OWN-7. *Files:* `S/`, `tools/import_arch_clam.py`, `tools/import_arch_skills.py`
+- [ ] **PKG-7** Catch up. *After:* PKG-6, TST-12, OWN-3, OWN-5, OWN-7. *Files:* `S/`, `tools/import_arch_clam.py`, `tools/import_arch_skills.py`
   - [ ] Carry over what changed in the old repositories since the pinned commits; then delete the two import scripts
   - [ ] Apply what Bassem found in OWN-5 and OWN-7
   - [ ] Recheck products, editions of standards and legal dates that the lanes checked too long ago, and the source links of the controls
@@ -131,7 +116,7 @@ Listed first because the lanes wait for them. **Holds up** says what stands stil
 - [ ] **TST-6** Trial cases. *After:* OWN-8. *Files:* `tests/evals/trial/`, `docs/audits/trial-plan.md`
   - [ ] One design task, one CALM file, the real system, and direct requests such as "review my threat model"; take the first two from the [examples](docs/plans/PLAN.md#examples) `online-shop` and `clinic-booking`, and add `half-built-project`
   - *Done when:* requests, expected results and the way to judge them are committed before any run
-- [ ] **TST-7** Regression in Claude Code (**runs models**). *After:* PKG-7, TST-5, TST-6, TST-10, OWN-21. *Files:* `docs/audits/trial-claude-code.md`
+- [ ] **TST-7** Regression in Claude Code (**runs models**). *After:* PKG-7, TST-6, TST-10, OWN-21. *Files:* `docs/audits/trial-claude-code.md`
   - [ ] First `python tools/run_evals.py check --complete`: no specialist may be without a case
   - [ ] Measure the first three large cases and report before the rest; then one suite at a time
   - [ ] Once with and once without the plugin; three times where they differ or fail; a second, small model for the smoke and choice cases and what failed
@@ -198,12 +183,14 @@ Merged packages, one line each. Their details are in the pull requests, and what
 - [x] **CAT-5** Guide for CALM files, and [how addresses resolve](docs/audits/calm-addresses.md). Pull request 23
 - [x] **PKG-5** Text checks, as a list that does not block yet. Pull request 24
 - [x] **TST-4** Review cases for two example systems. Pull request 25
-- [x] **REV-2** `arch-reverse` for code at any stage. Runs: TST-12. Pull request 26
+- [x] **REV-2** `arch-reverse` for code at any stage. Pull request 26
 - [x] **WEB-2** [Listing text](docs/listing.md). Pull request 27
-- [x] **ENT-3** `architecture-design` and the framework. Runs: TST-12. Pull request 28
-- [x] **ENT-4** `architecture-review`. Runs: TST-12. Pull request 29
-- [x] **ENT-5** `architecture-readiness`. Runs: TST-12. Pull request 30
-- [x] **SPC-1** Pilot `arch-security`, with the recipe for the others in the pull request. Runs: TST-12. Pull request 31
+- [x] **ENT-3** `architecture-design` and the framework. Pull request 28
+- [x] **ENT-4** `architecture-review`. Pull request 29
+- [x] **ENT-5** `architecture-readiness`. Pull request 30
+- [x] **SPC-1** Pilot `arch-security`, with the recipe for the others in the pull request. Pull request 31
+- [x] **REV-3** Trial of reverse engineering at three stages: [report](docs/audits/reverse-trial.md). Pull requests 32 and 36
+- [x] **TST-5** The model's count compared with the tool: [no difference](docs/audits/count-comparison.md). Pull request 35
 - [x] **CAT-6** Four CALM cases, and the narrow permission for them. Runs: TST-12. Pull request 33
 - [x] **PKG-1** Repository files. Pull request 1
 - [x] **PKG-2** Placeholder plugin. Pull request 2

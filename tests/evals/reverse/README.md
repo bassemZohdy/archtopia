@@ -5,7 +5,7 @@ Example code to test whether `arch-reverse` recovers the architecture of a proje
 - `alder/`, `juniper/`, `rowan/`: one case for each project. `files/` is the project as a user would have it. The system is made up, and the code was written for this repository.
 - `expected/`: for each project one JSON file with what a good answer contains. It is written by hand from the code. Only these files say what state a project is in, so do not name a case after it.
 
-No case here has been run.
+The [report](../../../docs/audits/reverse-trial.md) says how the first runs went.
 
 ## Run them
 

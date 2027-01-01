@@ -2,7 +2,7 @@
 
 Does `architecture-review` judge a design by the material, and not by what designs usually have? The cases use the two example systems of arch-skills. No case needs a judge model.
 
-**Run them from ENT-4 on.** The skill is a placeholder until then and says so, so a run would only cost usage. No case has been run yet.
+Which cases have been run stands in the [log](../../../docs/audits/runs.md).
 
 ```bash
 python tools/run_evals.py --suite review --category sanity       # print the plan of the short set

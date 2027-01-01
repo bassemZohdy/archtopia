@@ -6,7 +6,7 @@ Bassem allows model runs step by step ([plan](../plans/PLAN.md#how-runs-are-limi
 | --- | --- | --- | --- |
 | 10 and 6, on 2026-12-30 | [Usage trial](usage-trial.md) | 16 | 0 |
 | 50, on 2026-12-31 | Step 1: descriptions and move. Sonnet only, two batches of 25, a pause between them for the limit of the Pro plan, a report after each | 47 | 3 |
-| 130, on 2027-01-01 | Step 2: content. Sonnet only | 0 | 130 |
+| 130, on 2027-01-01 | Step 2: content. Sonnet only | 41 | 89 |
 
 ## Step 1, batch 1: 25 runs on 2026-12-31
 
@@ -48,3 +48,34 @@ Same model and version. The three smoke cases, each once, before each merge of t
 - **Not covered:** the pull requests 26 to 33 came after these runs. Their new texts for the three skills, `arch-security` and `arch-reverse` were merged without a run, on Bassem's word. TST-12 in the [TODO](../../TODO.md) catches up.
 
 **Three runs are left** in reserve for repeats.
+
+## Step 2, first part: 41 runs on 2027-01-01
+
+Same model and version, with the plugin only, except for three runs without it. They test what was merged without runs (TST-12, TST-5 and REV-3).
+
+| Cases | Runs | Result |
+| --- | --- | --- |
+| Smoke, on `main` and again on the branch of pull request 36 | 6 | All passed |
+| `arch-security`: `clinic-invoices`, and `support-assistant` together with `arch-ai` | 2 | Both passed |
+| A whole design: `repair-requests` | 1 | Passed |
+| `architecture-review`, three cases | 3 | One passed, two missed one line each |
+| Two of these again | 2 | The same line missed in both, and another one in one of them |
+| `architecture-readiness`, twelve cases | 12 | 11 passed, one missed one line |
+| The missed one again, before and after a correction | 3 | All passed |
+| CALM without the CLI: new file, and change after validation | 2 | Both passed |
+| Reverse engineering, with and without the plugin | 6 | With the plugin: two passed, one missed one line ([report](reverse-trial.md)) |
+| The same with the corrected text, with the plugin | 3 | All passed |
+| Count compared with the tool | 1 | Passed ([report](count-comparison.md)) |
+
+The answers were also read by hand, except for smoke and the audit run before the correction, which only its graders and the missed line were checked for.
+
+- **Design:** the answer names the planted conflict first, keeps to one application and one database, and marks all decisions as proposed. All ten controls that it cites exist in the catalog. It says that it did not open the outside sources, and that no check has been run. It needed no Python.
+- **Reviews:** the planted problems were found in both systems, with the place in the files.
+- **The line that the reviews miss:** "Copies of data are kept current" in the order desk. Expected is "does not apply", and `pass` in the second review. All four answers say `unknown`. In the first review the reason is the standby replica of the database: the files do not say how it is kept current. In the second one it is above all the copied invoice address, which can go out of date when two operations run at once. Both are fair readings of an unclear question. The expected results stay as they are until Bassem decides.
+- **The other line,** "Views agree with each other": `pass` once and `fail` once for the same files. The second answer saw a contradiction between the replica and the words "no materialized copy".
+- **`clinic-invoices`** finds both flaws but cites no control. The request asked only for the file and the problem.
+- **Readiness:** the audit counted 14 passed decision checks in its first run and 15 in the two runs after the correction. It judges the single checks itself there, and that is not quite stable. No grader looks at this number.
+- **CALM:** both files carry the mark `unvalidated` with a reason. Checked afterwards by hand with `calm validate --strict`: both are valid.
+- **Corrected in pull request 36:** three places in `arch-reverse` and `architecture-readiness`.
+- **Not run:** the two CALM cases that call the CLI, because the sandbox of this container blocks them.
+- **Usage:** 2,888,378 tokens in, of these 2,083,030 from the cache; 170,689 out; 19 minutes; about 5.13 USD at list price. That is about 70,000 tokens in per run. No limit was reached. The share of the plan's limits is unknown: only Bassem sees the usage page.
