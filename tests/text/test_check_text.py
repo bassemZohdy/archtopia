@@ -131,25 +131,25 @@ class TextTest(RepositoryTest):
         self.write("docs/plan.md", "Run tools/check.py after npm ci. The hash of arch-clam.\n")
         self.assertEqual(self.places(), [])
 
-    def test_report_sorts_by_folder_and_does_not_block(self):
+    def test_report_sorts_by_folder_and_blocks(self):
+        self.assertEqual(self.run_main()[0], 0)
         self.write(SKILL, "arch-clam\n")
         self.write(f"{API}/references/style.md", "SHA-256\n\n[a](none.md)\n")
         self.write(f"{tool.CATALOG}index.md", "LAYOUT-TEST\n")
         code, output = self.run_main()
-        self.assertEqual(code, 0)
+        self.assertEqual(code, 1)
         for line in (f"{DESIGN}: 1", f"{API}: 2", f"{DESIGN}/catalog: 1", "4 places in 3 folders"):
             self.assertIn(line, output.split("\n"))
         code, output = self.run_main(str(self.root / API))
-        self.assertEqual((code, output.split("\n")[0], output.split("\n")[-2]), (0, f"{API}: 2", "2 places in 1 folders"))
+        self.assertEqual((code, output.split("\n")[0], output.split("\n")[-2]), (1, f"{API}: 2", "2 places in 1 folders"))
+        self.assertEqual(self.run_main(str(self.root / DESIGN / "framework"))[0], 0)
         self.assertEqual(self.run_main(str(self.root / "none"))[0], 2)
         self.assertEqual(self.run_main("--blok")[0], 2)
 
-    def test_the_repository_itself_can_be_read(self):
+    def test_the_repository_itself_has_no_open_place(self):
         texts = tool.Texts(tool.Repo.load(ROOT))
         self.assertGreater(len(texts.addresses()), 20)
-        # Until the packages of the content stage have worked off their lists, places may be left.
-        for path, line, rule, _ in texts.report():
-            self.assertTrue(line > 0 and rule, path)
+        self.assertEqual([f"{path}:{line} [{rule}] {message}" for path, line, rule, message in texts.report()], [])
 
 
 class Answers(BaseHTTPRequestHandler):

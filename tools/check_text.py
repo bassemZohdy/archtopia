@@ -1,11 +1,11 @@
-"""List the places in the texts that still need work, one line each, sorted by folder.
+"""Find faults in the texts: one line for each place, sorted by folder.
 
     python tools/check_text.py [folder or file ...]   links, anchors, paths, diagrams, comments and words that must go
     python tools/check_text.py --web                  ask the web whether the outside links still answer
 
-The first form reports and does not block: its exit code is 0, whatever it finds. The second ends with 1 when a page
-is gone (404 or 410). Every other answer that is not a clear yes counts as unknown, because many sites refuse
-programs. Needs Python 3.10 or later and Git, nothing else. No model.
+The first form ends with 1 when it finds a place. A test runs it on this repository, so CI fails too. The second ends
+with 1 when a page is gone (404 or 410). Every other answer that is not a clear yes counts as unknown, because many
+sites refuse programs. Needs Python 3.10 or later and Git, nothing else. No model.
 
 The words are looked for in the plugin only: its texts must not name install commands, scripts, old skill names,
 files that did not move, or hashes that nobody can compute. The README of the plugin may show install commands.
@@ -307,9 +307,10 @@ def main(arguments, root=ROOT):
         if path != "." and not texts.exists(path):
             print(f"There is no {path}")
             return 2
-    print_report([place for place in texts.report()
-                  if not wanted or any(path == "." or (place[0] + "/").startswith(path + "/") for path in wanted)])
-    return 0
+    places = [place for place in texts.report()
+              if not wanted or any(path == "." or (place[0] + "/").startswith(path + "/") for path in wanted)]
+    print_report(places)
+    return 1 if places else 0
 
 
 if __name__ == "__main__":
