@@ -14,6 +14,16 @@
 | Rule | Status | Violations |
 |------|--------|------------|
 
+### Controls checked
+
+One row for each control that was looked up in the catalog. Without evidence the answer is `unknown`.
+
+| Control ID | Requirement in short | Quality scenario or part | Answer: pass / fail / unknown / does not apply | Evidence or what is missing |
+| --- | --- | --- | --- | --- |
+
+Groups that would fit but were not opened:
+Patterns considered, by ID, and why each was taken or left:
+
 ### Recommendations
 1. [Improvement]
 
