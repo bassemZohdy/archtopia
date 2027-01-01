@@ -13,6 +13,24 @@ For a DAP invocation, read `../../framework/contribution-contract.md`. Keep stan
 within their requested scope. Use `assets/api-template.md` and record contract version, producer/consumer owners, auth boundaries, compatibility policy, idempotency and negative/contract verification.
 Return evidence-linked proposals and VER plans, not invented approvals or delivery proof.
 
+## Controls from the catalog
+
+The catalog holds controls with an ID, a requirement, checks and a source.
+Use them for a design and for a review, so that the advice can be checked.
+
+1. Read `../../catalog/by-skill.md`, the row `arch-api`. It names the groups and says how many to load.
+2. Pick the groups from the consumers, the operations and the data of this task, not from habit.
+3. Open the index of each group. Name the ID, the requirement and what the evidence shows.
+4. In a design, tie each control to an operation or a consumer. In a review, give one of the
+   four answers `pass`, `fail`, `unknown` or `does not apply`. No evidence means `unknown`, not `fail`.
+5. Where the index says "own rule", say that the control is a rule of this library and not an outside standard.
+6. When no control fits, write the finding without an ID. Never make up an ID.
+
+The same row names patterns. A pattern is a choice, not a duty. The consumers and the release of the services decide.
+When one fits, name its ID, its cost and what has to be verified beyond the diagram.
+
+If the catalog is missing, go on with this file and say that no control was looked up.
+
 ## Workflow
 
 For each operation, specify resource/field authorization, stable pagination,
@@ -156,7 +174,7 @@ message User {
 
 ### gRPC Best Practices
 
-- Use proto3 syntax
+- Use proto3 or an [Edition](https://protobuf.dev/editions/overview/) that the compiler and the runtimes of all sides support
 - Define meaningful error codes
 - Implement health checks
 - Use streaming for large data
@@ -223,9 +241,21 @@ return stack traces, internal identifiers or secrets in `detail`.
 
 ## Further Reading
 
-- `references/api-deep-dive.md` — API Design Deep Dive
-- `references/api-documentation.md` — API Documentation Best Practices
-- `references/rest-patterns.md` — REST Patterns Reference
+- `references/api-deep-dive.md` — Maturity model, HTTP evidence, OpenAPI structure, GraphQL
+- `references/api-documentation.md` — API documentation: practices, tools and checklist
+
+### Editions and dates
+
+These were looked up on 2027-01-01. Standards change, so check the source again
+before a date or an edition decides something.
+
+| Source | Edition seen |
+|--------|--------------|
+| OpenAPI | 3.2.1, September 2026; 3.2.0 of September 2025 brought the new features |
+| Problem details for HTTP APIs | RFC 9457 |
+| HTTP semantics | RFC 9110 |
+| GraphQL | September 2025 |
+| Protobuf Editions | 2026 in the version table of protobuf.dev; its overview page still names 2024 |
 
 ## Cross-skill handoff
 

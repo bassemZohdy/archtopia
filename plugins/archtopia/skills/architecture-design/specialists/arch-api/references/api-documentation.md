@@ -1,61 +1,37 @@
 # API Documentation Best Practices
 
-## OpenAPI/Swagger Specification
+The structure of an OpenAPI file stands in `api-deep-dive.md`.
 
-### OpenAPI 3.1 Structure
-
-```yaml
-openapi: 3.1.0
-info:
-  title: API Title
-  version: 1.0.0
-paths:
-  /resource:
-    get:
-      summary: Get resource
-      responses:
-        '200':
-          description: Success
-components:
-  schemas:
-    Resource:
-      type: object
-      properties:
-        id:
-          type: string
-```
-
-### Documentation Best Practices
+## Practices
 
 | Practice | Description |
 |----------|-------------|
-| **Version API** | Use URI or header versioning |
-| **Document Errors** | Include all error responses |
-| **Provide Examples** | Request/response examples |
-| **Use Descriptive Names** | Clear endpoint naming |
-| **Document Auth** | Security requirements |
-| **Rate Limiting** | Document limits |
+| **Document the version** | Say which strategy is used and which version is current |
+| **Document errors** | Include all error responses |
+| **Provide examples** | Request and response examples |
+| **Use descriptive names** | Clear endpoint naming |
+| **Document auth** | Security requirements |
+| **Rate limiting** | Document limits |
 
 ## Documentation as Code
 
 ### Tools
 
+Check that a tool is still maintained and supports the OpenAPI version in use.
+
 | Tool | Description |
 |------|-------------|
 | **OpenAPI Generator** | Generate client SDKs |
-| **Redocly** | Beautiful API docs |
+| **Redocly** | API documentation pages and linting |
 | **Swagger UI** | Interactive API explorer |
 | **Stoplight** | API design platform |
+| **Postman** | API development |
 
 ### Automation
 
-```yaml
-# GitHub Actions workflow
-- name: Generate API docs
-  run: |
-    npx @redocly/cli build-docs openapi.yaml
-    npx @openapitools/openapi-generator-cli generate -i openapi.yaml -g html
-```
+Build the pages from the contract in the CI pipeline of the project, with the tool that
+the project already uses. Fail the build when the contract does not pass the linter, and
+publish the pages together with the release that they describe.
 
 ## Documentation Quality Checklist
 

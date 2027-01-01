@@ -13,6 +13,24 @@ For a DAP invocation, read `../../framework/contribution-contract.md`. Keep stan
 within their requested scope. Use `assets/review-template.md` and record system/contract revisions, producer/consumer ownership, data authority, failure/ordering semantics and cross-team review.
 Return evidence-linked proposals and VER plans, not invented approvals or delivery proof.
 
+## Controls from the catalog
+
+The catalog holds controls with an ID, a requirement, checks and a source.
+Use them for a design and for a review, so that the advice can be checked.
+
+1. Read `../../catalog/by-skill.md`, the row `arch-integration`. It names the groups and says how many to load.
+2. Pick the groups from the partners, the trust boundaries and the failures of this task, not from habit.
+3. Open the index of each group. Name the ID, the requirement and what the evidence shows.
+4. In a design, tie each control to a connection between two systems. In a review, give one of the
+   four answers `pass`, `fail`, `unknown` or `does not apply`. No evidence means `unknown`, not `fail`.
+5. Where the index says "own rule", say that the control is a rule of this library and not an outside standard.
+6. When no control fits, write the finding without an ID. Never make up an ID.
+
+The same row names patterns. A pattern is a choice, not a duty. The owner of the other side, its contract and its failures decide.
+When one fits, name its ID, its cost and what has to be verified beyond the diagram.
+
+If the catalog is missing, go on with this file and say that no control was looked up.
+
 ## Workflow
 
 ```
@@ -99,7 +117,8 @@ Return evidence-linked proposals and VER plans, not invented approvals or delive
 | **Istio** | Full-featured service mesh |
 | **Linkerd** | Lightweight service mesh |
 | **Consul service mesh** | HashiCorp service mesh (formerly Consul Connect) |
-| **AWS App Mesh** | Discontinued September 30, 2026; do not select. Treat remaining references as migration context only |
+| **Cilium** | eBPF-based networking |
+| **AWS App Mesh** | Discontinued; do not select. See `references/integration-patterns.md` |
 
 ## Step 4: Integration Contracts
 
@@ -158,7 +177,18 @@ partner's schema into the domain model.
 
 ## Further Reading
 
-- `references/integration-patterns.md` — Integration Patterns Reference
+- `references/integration-patterns.md` — More messaging patterns, anti-patterns and the lifecycle of products
+
+### Editions and dates
+
+These were looked up on 2027-01-01. Standards change, so check the source again
+before a date or an edition decides something.
+
+| Source | Edition seen |
+|--------|--------------|
+| AWS App Mesh | Support ended on 2026-09-30 |
+| OpenAPI | 3.2.1, September 2026 |
+| AsyncAPI | 3.1.0, January 2026 |
 
 ## Cross-skill handoff
 
