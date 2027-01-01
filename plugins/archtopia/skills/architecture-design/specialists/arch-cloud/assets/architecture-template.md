@@ -14,6 +14,15 @@
 - Monthly spend: [Amount]
 - Optimization opportunities: [List]
 
+### Controls checked
+
+One row for each control that was looked up in the catalog. Without evidence the answer is `unknown`.
+
+| Control ID | Requirement in short | Risk or target ID | Answer: pass / fail / unknown / does not apply | Evidence or what is missing |
+| --- | --- | --- | --- | --- |
+
+Groups that would fit but were not opened:
+
 ### Recommendations
 1. [High priority]
 2. [Medium priority]

@@ -1,61 +1,24 @@
 # Cloud Architecture Deep Dive
 
-**Source:** AWS Well-Architected, Azure Well-Architected, GCP Architecture Center
+This file adds to `../instructions.md`. The pillars of AWS and Azure, the patterns for
+compute, data and integration, and the ways to save cost stand there.
 
-## Well-Architected Framework Pillars
+**Source:** AWS Well-Architected, Azure Well-Architected, Google Cloud Architecture Center
 
-### AWS Pillars
+## Questions for a Well-Architected Review
 
-| Pillar | Focus | Key Questions |
-|--------|-------|---------------|
-| **Operational Excellence** | Run and monitor systems | How do you run and monitor systems? |
-| **Security** | Protect data and systems | How do you protect data and systems? |
-| **Reliability** | Recover from failures | How do you recover from failures? |
-| **Performance Efficiency** | Use resources efficiently | How do you use resources efficiently? |
-| **Cost Optimization** | Avoid unnecessary costs | How do you avoid unnecessary costs? |
-| **Sustainability** | Minimize environmental impact | How do you minimize environmental impact? |
+| Pillar | Key Questions |
+|--------|---------------|
+| **Operational Excellence** | How do you run and monitor systems? |
+| **Security** | How do you protect data and systems? |
+| **Reliability** | How do you recover from failures? |
+| **Performance Efficiency** | How do you use resources efficiently? |
+| **Cost Optimization** | How do you avoid unnecessary costs? |
+| **Sustainability** (AWS, Google Cloud) | How do you minimize environmental impact? |
 
-### Azure Pillars
-
-| Pillar | Focus |
-|--------|-------|
-| **Reliability** | Resilience and recovery |
-| **Security** | Defense in depth |
-| **Cost Optimization** | Maximize value |
-| **Operational Excellence** | Simplify operations |
-| **Performance Efficiency** | Scale effectively |
-
-## Cloud Design Patterns
-
-### Compute Patterns
-
-| Pattern | Use Case | Services |
-|---------|----------|----------|
-| **Containers** | Microservices | ECS, EKS, AKS, GKE |
-| **Serverless** | Event-driven | Lambda, Functions |
-| **VMs** | Legacy, specific OS | EC2, VMs |
-
-### Data Patterns
-
-| Pattern | Use Case | Services |
-|---------|----------|----------|
-| **Managed DB** | Traditional workloads | RDS, Cloud SQL |
-| **NoSQL** | Flexible schema | DynamoDB, Cosmos DB |
-| **Data Warehouse** | Analytics | Redshift, BigQuery |
-| **Cache** | Performance | ElastiCache, Memorystore |
-
-### Integration Patterns
-
-| Pattern | Use Case | Services |
-|---------|----------|----------|
-| **Message Queue** | Async communication | SQS, Service Bus |
-| **Event Streaming** | Replayable partitioned log | Kafka, Kinesis Data Streams |
-| **Event Bus** | Rule-based event routing | EventBridge |
-| **API Gateway** | External APIs | API Gateway, APIM |
+Use the set of pillars of the provider. They are not the same everywhere.
 
 ## Cloud Migration Strategies
-
-### Seven migration strategies
 
 Use the [AWS seven-strategy taxonomy](https://docs.aws.amazon.com/prescriptive-guidance/latest/large-migration-guide/migration-strategies.html)
 as a planning aid; estimate effort for the actual workload.
@@ -70,27 +33,11 @@ as a planning aid; estimate effort for the actual workload.
 | **Retire** | Turn off | Low |
 | **Retain** | Keep as-is | None |
 
-## Cloud Cost Optimization
-
-### Strategies
-
-The percentage ranges below are illustrative, not savings promises. Compare
-current regional prices, commitment utilization, interruption tolerance, idle
-capacity and migration/operating costs against a measured baseline.
-
-| Strategy | Savings | Effort |
-|----------|---------|--------|
-| Reserved Instances | 30-60% | Low |
-| Spot Instances | 60-90% | Medium |
-| Right-sizing | 20-40% | Low |
-| Auto-scaling | 10-30% | Medium |
-| Storage tiering | 30-50% | Low |
-
 ## Cloud Security
 
 | Concern | Solution |
 |---------|----------|
-| **Identity** | IAM, SSO, MFA |
-| **Network** | VPC, security groups |
-| **Data** | Encryption at rest/transit |
-| **Compliance** | CloudTrail, Config |
+| **Identity** | Workload identity, SSO, MFA, least privilege |
+| **Network** | Private networks, security groups |
+| **Data** | Encryption at rest and in transit |
+| **Evidence** | Audit log of the provider, record of configuration changes |

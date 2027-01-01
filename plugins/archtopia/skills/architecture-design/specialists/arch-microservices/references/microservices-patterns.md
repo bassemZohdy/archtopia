@@ -1,25 +1,20 @@
 # Microservices Patterns Reference
 
+This file adds to `../instructions.md`. The strategies for splitting, the patterns for data
+and the anti-patterns stand there and are not repeated here.
+
 **Source:** microservices.io by Chris Richardson
 
 ## Decomposition Patterns
 
 | Pattern | Description | Use Case |
 |---------|-------------|----------|
-| **Decompose by Business Capability** | Services aligned with business functions | Standard approach |
-| **Decompose by Subdomain** | Services aligned with DDD subdomains | Complex domains |
-| **Self-contained Service** | Handle sync requests without waiting | Performance critical |
-| **Service per Team** | Conway's Law alignment | Large organizations |
+| **Self-contained Service** | Answers a synchronous request without waiting for other services | Availability and latency matter |
 
 ## Data Management Patterns
 
 | Pattern | Description | Trade-off |
 |---------|-------------|-----------|
-| **Database per Service** | Each service owns its data | Strong isolation, eventual consistency |
-| **Shared Database** | Multiple services share DB | Simple, tight coupling |
-| **Saga** | Sequence of local transactions | Distributed consistency |
-| **CQRS** | Separate read/write models | Performance, complexity |
-| **Event Sourcing** | Persist aggregates as events | Audit trail, complexity |
 | **API Composition** | Invoke services, join in memory | Simple queries |
 | **Command-side Replica** | Queryable replica for commands | Performance |
 
@@ -71,13 +66,3 @@
 | **Service per Container** | Container isolation |
 | **Serverless Deployment** | Platform-managed |
 | **Service Deployment Platform** | Automated platform |
-
-## Anti-Patterns to Avoid
-
-| Anti-Pattern | Problem | Solution |
-|--------------|---------|----------|
-| **Distributed Monolith** | Services tightly coupled | Loosen coupling |
-| **Nano Services** | Too many tiny services | Merge related services |
-| **Data Duplication** | Same data in multiple services | Accept eventual consistency |
-| **Shared Database** | Multiple services share DB | Separate databases |
-| **Synchronous Everything** | All calls synchronous | Use async where possible |
