@@ -27,6 +27,24 @@ For a DAP invocation, read `../../framework/contribution-contract.md`. Keep stan
 within their requested scope. Use `assets/review-template.md` and record policy provenance and version, review type and authority, baseline-bound disposition, delegation limits, exception expiry and handoff/cadence owners.
 Return evidence-linked proposals and VER plans, not invented approvals or delivery proof.
 
+## Controls from the catalog
+
+The catalog holds controls with an ID, a requirement, checks and a source.
+Use them for a design and for a review, so that the advice can be checked.
+
+1. Read `../../catalog/by-skill.md`, the row `arch-governance`. It names the groups and says how many to load.
+2. Pick the groups from the obligations, decisions and exceptions of this task, not from habit.
+3. Open the index of each group. Name the ID, the requirement and what the evidence shows.
+4. In a design, tie each control to a decision right or to a standard. In a review, give one of the
+   four answers `pass`, `fail`, `unknown` or `does not apply`. No evidence means `unknown`, not `fail`.
+5. Where the index says "own rule", say that the control is a rule of this library and not an outside standard.
+6. When no control fits, write the finding without an ID. Never make up an ID.
+
+If the catalog is missing, go on with this file and say that no control was looked up.
+
+A control of the catalog is a proposal until the organization adopts it. The owner of the
+standard decides that, and the record of the decision names the edition.
+
 ## Governance artifact, rule and gate catalog
 
 For organization-wide or profile-specific architecture evaluation configuration,
@@ -221,8 +239,17 @@ window, owner and action for every metric.
 
 ## Further Reading
 
-- `references/governance-deep-dive.md` — Governance Deep Dive
-- `references/governance-reference.md` — Architecture Governance Reference
+- `references/governance-reference.md` — Components of governance, additions for larger organizations, and rules for ADRs
+
+### Editions and dates
+
+These were looked up on 2027-01-01. Standards change, so check the source again
+before a date or an edition decides something.
+
+| Source | Edition seen |
+|--------|--------------|
+| TOGAF Standard | 10th Edition, 2025 Update |
+| ISO/IEC/IEEE 42010 | 2022 |
 
 ## Cross-skill handoff
 

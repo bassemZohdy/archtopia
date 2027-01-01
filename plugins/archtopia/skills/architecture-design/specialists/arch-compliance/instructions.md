@@ -13,6 +13,21 @@ For a DAP invocation, read `../../framework/contribution-contract.md`. Keep stan
 within their requested scope. Use `assets/review-template.md` and record obligation source/version, jurisdiction and applicability authority, data scope, control mappings, retention basis and exception expiry.
 Return evidence-linked proposals and VER plans, not invented approvals or delivery proof.
 
+## Controls from the catalog
+
+The catalog holds controls with an ID, a requirement, checks and a source.
+Use them for a design and for a review, so that the advice can be checked.
+
+1. Read `../../catalog/by-skill.md`, the row `arch-compliance`. It names the groups and says how many to load.
+2. Pick the groups from the obligations and the data classes of this task, not from habit.
+3. Open the index of each group. Name the ID, the requirement and what the evidence shows.
+4. In a design, tie each control to an obligation and to a part of the system. In a review, give one of the
+   four answers `pass`, `fail`, `unknown` or `does not apply`. No evidence means `unknown`, not `fail`.
+5. Where the index says "own rule", say that the control is a rule of this library and not an outside standard.
+6. When no control fits, write the finding without an ID. Never make up an ID.
+
+If the catalog is missing, go on with this file and say that no control was looked up.
+
 ## Workflow
 
 Distinguish legal obligations, contractual controls, certification standards and
@@ -38,9 +53,9 @@ an auditor's opinion, and evidence absence is not proof a control never operated
 | **PCI DSS** | Payment card data | Cardholder data protection |
 | **SOC 2** | Service organizations | Trust service criteria |
 | **ISO 27001** | Information security | ISMS implementation |
-| **CCPA/CPRA** | California consumers | Privacy rights |
+| **CCPA/CPRA** | California consumers | Privacy rights; risk assessments since 1 January 2026; rules for automated decision technology in significant decisions since 1 January 2027 |
 | **SOX** | Financial reporting | Internal controls |
-| **EU AI Act** | AI systems placed on or used in the EU market | Prohibited practices and general-purpose AI obligations apply; transparency duties phase in; the Digital Omnibus (Regulation (EU) 2026/1744) postponed most high-risk obligations to December 2027 (Annex III) and August 2028 (Annex I) |
+| **EU AI Act** | AI systems placed on or used in the EU market | Prohibited practices, general-purpose AI obligations and transparency duties apply; the Digital Omnibus on AI (Regulation (EU) 2026/1744) postponed the high-risk obligations to 2 December 2027 (Annex III) and 2 August 2028 (Annex I) |
 | **NIS2** | Essential and important entities in the EU | Cybersecurity risk management and incident reporting |
 | **EU DORA** | EU financial entities and critical ICT third-party providers | ICT risk management, incident reporting, resilience testing, third-party risk |
 | **Cyber Resilience Act** | Products with digital elements on the EU market | Since 11 September 2026, report actively exploited vulnerabilities and severe incidents through ENISA's Single Reporting Platform (24-hour early warning, 72-hour notification, final report); main requirements apply from 11 December 2027 |
@@ -48,8 +63,8 @@ an auditor's opinion, and evidence absence is not proof a control never operated
 
 EU instruments apply in phases, and some obligations and implementing acts are
 still being adopted or amended. Check the current official text and application
-dates rather than relying on this table. Confirm the jurisdiction, effective date, scope, contractual obligations and
-authoritative version before treating a regulation or framework as applicable.
+dates rather than relying on this table. Confirm the jurisdiction, effective date, scope,
+contractual obligations and authoritative version before treating a regulation or framework as applicable.
 Translate obligations into control objectives, owners, evidence sources,
 frequency, retention and exception handling; do not treat a checklist as legal
 advice or as proof of compliance.
@@ -183,8 +198,25 @@ need for each record class, then document the conflict-resolution authority.
 
 ## Further Reading
 
-- `references/compliance-deep-dive.md` — Compliance Deep Dive
-- `references/regulatory-compliance.md` — Regulatory Compliance Reference
+- `references/compliance-deep-dive.md` — GDPR deadlines and breach notice, HIPAA definitions, PCI DSS and SOC 2 in more detail
+
+### Editions and dates
+
+These were looked up on 2027-01-01. Standards change, so check the source again
+before a date or an edition decides something.
+
+| Source | Edition seen |
+|--------|--------------|
+| EU AI Act | Regulation (EU) 2024/1689, changed by Regulation (EU) 2026/1744, in force since 27 July 2026 |
+| GDPR | Regulation (EU) 2016/679; the changes of the "Digital Omnibus" were not found as adopted |
+| EU Cyber Resilience Act | Reporting since 11 September 2026; main requirements from 11 December 2027 |
+| EN 301 549 | V4.1.1, September 2026; no citation in the Official Journal was found |
+| CCPA regulations | In effect since 1 January 2026, in steps until 2030 |
+| HIPAA Security Rule | Current rule in force; the final text of the proposed changes was last planned for July 2027 |
+| PCI DSS | 4.0.1 |
+| SOC 2 | 2017 Trust Services Criteria with the points of focus of 2022; a revision was open for comment |
+| ISO/IEC 27001 | 2022, with Amendment 1 of 2024 |
+| NIS2, EU DORA, SOX | Not looked up again |
 
 ## Cross-skill handoff
 
