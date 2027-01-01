@@ -1,5 +1,41 @@
 {
- "news": [],
+ "news": [
+  {
+   "date": "2026-12-31",
+   "found": "2027-01-01",
+   "link": "https://github.com/finos/architecture-as-code/releases/tag/vscode-v0.9.16",
+   "source": "finos-calm",
+   "title": "VS Code Extension v0.9.16"
+  },
+  {
+   "date": "2026-12-31",
+   "found": "2027-01-01",
+   "link": "https://github.com/finos/architecture-as-code/releases/tag/calm-hub-v0.13.9",
+   "source": "finos-calm",
+   "title": "CALM Hub v0.13.9"
+  },
+  {
+   "date": "2027-01-01",
+   "found": "2027-01-01",
+   "link": "https://github.com/OWASP/CheatSheetSeries/commit/eb2c125e972b211f8eb5e2a4af18e6b0a0f068ab",
+   "source": "owasp-cheat-sheets",
+   "title": "docs(http-headers): clarify Expect-CT deprecation and reporting (#343…"
+  },
+  {
+   "date": "2027-01-01",
+   "found": "2027-01-01",
+   "link": "https://github.com/OWASP/CheatSheetSeries/commit/16797ce90d9f411158d99e77c1312173a9b3ba54",
+   "source": "owasp-cheat-sheets",
+   "title": "docs(docker): use BusyBox addgroup/adduser in Alpine example (#3434) …"
+  },
+  {
+   "date": "2026-12-31",
+   "found": "2027-01-01",
+   "link": "https://github.com/OWASP/CheatSheetSeries/commit/0be0d90458d2123686a0087c728c71474ba30a7e",
+   "source": "owasp-cheat-sheets",
+   "title": "Forgot Password: clarify when a URL token counts as used"
+  }
+ ],
  "sources": {
   "asyncapi": {
    "seen": [
@@ -254,6 +290,10 @@
   },
   "finos-calm": {
    "seen": [
+    "tag:github.com,2008:Repository/724579355/vscode-v0.9.14",
+    "tag:github.com,2008:Repository/724579355/vscode-v0.9.13",
+    "tag:github.com,2008:Repository/724579355/vscode-v0.9.16",
+    "tag:github.com,2008:Repository/724579355/calm-hub-v0.13.9",
     "tag:github.com,2008:Repository/724579355/vscode-v0.9.15",
     "tag:github.com,2008:Repository/724579355/cli-v1.78.2",
     "tag:github.com,2008:Repository/724579355/calm-hub-v0.13.8",
@@ -261,9 +301,7 @@
     "tag:github.com,2008:Repository/724579355/calm-hub-v0.13.7",
     "tag:github.com,2008:Repository/724579355/calm-hub-v0.13.6",
     "tag:github.com,2008:Repository/724579355/calm-hub-v0.13.5",
-    "tag:github.com,2008:Repository/724579355/calm-hub-v0.13.4",
-    "tag:github.com,2008:Repository/724579355/vscode-v0.9.14",
-    "tag:github.com,2008:Repository/724579355/vscode-v0.9.13"
+    "tag:github.com,2008:Repository/724579355/calm-hub-v0.13.4"
    ],
    "since": "2026-12-31"
   },
@@ -431,6 +469,12 @@
   },
   "owasp-cheat-sheets": {
    "seen": [
+    "tag:github.com,2008:Grit::Commit/7acd74027f23c2e4bf1cd6cfb580158e4396e7b3",
+    "tag:github.com,2008:Grit::Commit/3e708e442163f95d3fc99dc6d208b7fd3619f2fc",
+    "tag:github.com,2008:Grit::Commit/427a9fa9eb7ba15cde2b7324d9586d6c1398d203",
+    "tag:github.com,2008:Grit::Commit/eb2c125e972b211f8eb5e2a4af18e6b0a0f068ab",
+    "tag:github.com,2008:Grit::Commit/16797ce90d9f411158d99e77c1312173a9b3ba54",
+    "tag:github.com,2008:Grit::Commit/0be0d90458d2123686a0087c728c71474ba30a7e",
     "tag:github.com,2008:Grit::Commit/eba0e19020c2f584d4f2d1bb42698add98d0d30d",
     "tag:github.com,2008:Grit::Commit/27e79bb6be48b60fe8a5f43965fcffc842ed7089",
     "tag:github.com,2008:Grit::Commit/cea629cddf05256b3c29b3b2de4dad95e81a28d6",
@@ -447,10 +491,7 @@
     "tag:github.com,2008:Grit::Commit/43d8373458a9370b888301029b8b2d9574db9976",
     "tag:github.com,2008:Grit::Commit/9221afaa33570343a1e8d2c3530096f0de02c3bc",
     "tag:github.com,2008:Grit::Commit/ee8b4a2ec9f491a758082931727b21406f92de25",
-    "tag:github.com,2008:Grit::Commit/b70b890f61eaba15fb0e32c5caaa4a0acca89a71",
-    "tag:github.com,2008:Grit::Commit/7acd74027f23c2e4bf1cd6cfb580158e4396e7b3",
-    "tag:github.com,2008:Grit::Commit/3e708e442163f95d3fc99dc6d208b7fd3619f2fc",
-    "tag:github.com,2008:Grit::Commit/427a9fa9eb7ba15cde2b7324d9586d6c1398d203"
+    "tag:github.com,2008:Grit::Commit/b70b890f61eaba15fb0e32c5caaa4a0acca89a71"
    ],
    "since": "2026-12-31"
   },
