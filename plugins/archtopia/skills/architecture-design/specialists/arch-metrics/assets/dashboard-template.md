@@ -14,6 +14,15 @@
 | Category | Score | Trend |
 |----------|-------|-------|
 
+### Controls checked
+
+One row for each control that was looked up in the catalog. Without evidence the answer is `unknown`.
+
+| Control ID | Requirement in short | Measure | Answer: pass / fail / unknown / does not apply | Evidence or what is missing |
+| --- | --- | --- | --- | --- |
+
+Groups that would fit but were not opened:
+
 ### Recommendations
 1. [Highest priority]
 2. [Next improvement]

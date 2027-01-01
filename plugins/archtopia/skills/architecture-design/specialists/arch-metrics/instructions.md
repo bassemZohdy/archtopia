@@ -13,6 +13,21 @@ For a DAP invocation, read `../../framework/contribution-contract.md`. Keep stan
 within their requested scope. Use `assets/dashboard-template.md` and record measurement definition and units, source revision, sampling window, baseline, uncertainty and explicitly adopted thresholds.
 Return evidence-linked proposals and VER plans, not invented approvals or delivery proof.
 
+## Controls from the catalog
+
+The catalog holds controls with an ID, a requirement, checks and a source.
+Use them for a design and for a review, so that the advice can be checked.
+
+1. Read `../../catalog/by-skill.md`, the row `arch-metrics`. It names the groups and says how many to load.
+2. Pick the groups from the measures and the operation of this task, not from habit.
+3. Open the index of each group. Name the ID, the requirement and what the evidence shows.
+4. In a design, tie each control to a measure and to a part of the system. In a review, give one of the
+   four answers `pass`, `fail`, `unknown` or `does not apply`. No evidence means `unknown`, not `fail`.
+5. Where the index says "own rule", say that the control is a rule of this library and not an outside standard.
+6. When no control fits, write the finding without an ID. Never make up an ID.
+
+If the catalog is missing, go on with this file and say that no control was looked up.
+
 ## Workflow
 
 ```
@@ -31,6 +46,7 @@ Return evidence-linked proposals and VER plans, not invented approvals or delive
 | Metric | Description | Target |
 |--------|-------------|--------|
 | **Cyclomatic Complexity** | Decision points per function | < 10 |
+| **Cognitive Complexity** | Nesting and control flow | < 15 |
 | **Lines of Code** | Function/class size | < 50 lines/function |
 | **Nesting Depth** | Maximum nesting level | < 4 |
 | **Coupling** | Dependencies between modules | Low |
@@ -45,7 +61,7 @@ hotspots to choose interventions.
 | Metric | Formula | Interpretation |
 |--------|---------|----------------|
 | **Afferent Coupling (Ca)** | Incoming dependencies | How depended upon |
-| **Efferent Coupling (Ce)** | Outgoing dependencies | What depends on |
+| **Efferent Coupling (Ce)** | Outgoing dependencies | What it depends on |
 | **Instability** | Ce / (Ca + Ce) | 0=stable, 1=unstable |
 | **Abstractness** | Abstract classes / Total | 0=concrete, 1=abstract |
 
@@ -173,7 +189,7 @@ health score unless the weighting and loss of information are explicit.
 | Tool | Purpose | Language |
 |------|---------|----------|
 | **SonarQube** | Code quality | Multi |
-| **Structure101** | Architecture analysis | Multi |
+| **Structure101** | Architecture analysis; bought by Sonar in 2024, so check what is still offered | Multi |
 | **ArchUnit / jQAssistant** | Architecture rules and dependency analysis | Java |
 | **NDepend** | Metrics and dependency analysis | .NET |
 | **Dependency-Cruiser** | JS/TS dependency analysis | JS/TS |
@@ -195,8 +211,7 @@ Verify each tool's maintenance status and license before adopting it.
 
 ## Further Reading
 
-- `references/complexity-metrics.md` — Complexity Metrics Reference
-- `references/metrics-deep-dive.md` — Metrics Deep Dive
+- [Metric definitions](https://www.ndepend.com/docs/code-metrics) — formulas for coupling, instability and abstractness
 
 ## Cross-skill handoff
 

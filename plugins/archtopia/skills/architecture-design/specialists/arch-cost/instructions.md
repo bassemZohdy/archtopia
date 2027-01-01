@@ -13,6 +13,19 @@ For a DAP invocation, read `../../framework/contribution-contract.md`. Keep stan
 within their requested scope. Use `assets/review-template.md` and record currency and time horizon, dated rate sources, demand/commitment assumptions, unit economics, forecast uncertainty and approval threshold.
 Return evidence-linked proposals and VER plans, not invented approvals or delivery proof.
 
+## Controls from the catalog
+
+The catalog holds one control about cost, with an ID, a requirement, checks and a source.
+
+1. Read `../../catalog/by-skill.md`, the row `arch-cost`. It names the control and its group.
+2. Open the index of that group and read only this control.
+3. In a design, tie it to the cost driver that it concerns. In a review, give one of the
+   four answers `pass`, `fail`, `unknown` or `does not apply`. No evidence means `unknown`, not `fail`.
+4. Where the index says "own rule", say that the control is a rule of this library and not an outside standard.
+5. Write every other finding without an ID. Never make up an ID.
+
+If the catalog is missing, go on with this file and say that no control was looked up.
+
 ## Workflow
 
 Compare alternatives over the same workload, service level, currency and horizon.
@@ -33,11 +46,14 @@ percentages or mistake a budget alert for an enforced spending cap.
 ### FinOps Principles
 
 1. **Teams need to collaborate** - Engineering, finance, business work together
-2. **Everyone takes ownership** - Cost awareness at all levels
-3. **A centralized team drives FinOps** - Coordinated approach
-4. **Reports should be accessible** - Real-time cost data
-5. **Decisions are data-driven** - Cost/quality trade-offs
-6. **Use the cloud's variable-cost model deliberately** - Automate visibility and optimization where it is safe
+2. **Business value drives technology decisions** - Cost/quality trade-offs
+3. **Everyone takes ownership** - Cost awareness at all levels
+4. **FinOps data should be accessible, timely, and accurate** - Visibility when it is needed
+5. **FinOps should be enabled centrally** - Coordinated approach
+6. **Use the variable-cost model deliberately** - Match commitments, licensing, consumption and elasticity to actual demand
+
+The short names follow the framework in our words. Quote the exact wording from the
+[principles page](https://www.finops.org/framework/principles/).
 
 ### FinOps Domains
 
@@ -65,7 +81,7 @@ the adopted [FinOps Framework](https://www.finops.org/framework/) revision.
 
 Normalize billing data from multiple providers with the
 [FOCUS specification](https://focus.finops.org/) (FinOps Open Cost and Usage
-Specification; 1.4 was ratified in June 2026). Pin the adopted version and verify
+Specification; 1.5 was ratified in December 2026). Pin the adopted version and verify
 each provider's export conformance before comparing costs across sources.
 
 ### Cost Allocation Methods
@@ -80,33 +96,33 @@ each provider's export conformance before comparing costs across sources.
 
 ### Compute Optimization
 
-| Strategy | Savings | Effort |
-|----------|---------|--------|
-| **Right-sizing** | 20-40% | Low |
-| **Reserved Instances** | 30-60% | Low |
-| **Spot Instances** | 60-90% | Medium |
-| **Auto-scaling** | 10-30% | Medium |
-| **Serverless** | Variable | High |
+| Strategy | Fits when | Effort |
+|----------|-----------|--------|
+| **Right-sizing** | Measured use stays far below the size that is paid for | Low |
+| **Reserved Instances** | The base load is stable and already right-sized | Low |
+| **Spot Instances** | The work survives an interruption | Medium |
+| **Auto-scaling** | The load varies and the start is fast enough | Medium |
+| **Serverless** | The load is uneven or often zero | High |
 
 ### Storage Optimization
 
-| Strategy | Savings | Effort |
-|----------|---------|--------|
-| **Tiering** | 30-50% | Low |
-| **Compression** | 20-40% | Medium |
-| **Deduplication** | 10-30% | Medium |
-| **Lifecycle Policies** | 20-40% | Low |
+| Strategy | Fits when | Effort |
+|----------|-----------|--------|
+| **Tiering** | Old data is read rarely | Low |
+| **Compression** | The data compresses well and the extra work is small | Medium |
+| **Deduplication** | The same content is stored many times | Medium |
+| **Lifecycle Policies** | Data has an agreed end | Low |
 
 ### Database Optimization
 
-| Strategy | Savings | Effort |
-|----------|---------|--------|
-| **Reserved Capacity** | 30-60% | Low |
-| **Right-sizing** | 20-40% | Low |
-| **Read Replicas** | Performance | Medium |
-| **Caching** | 30-50% | Medium |
+| Strategy | Fits when | Effort |
+|----------|-----------|--------|
+| **Reserved Capacity** | The base load is stable | Low |
+| **Right-sizing** | Measured use stays far below the size that is paid for | Low |
+| **Read Replicas** | Reads limit the performance; this adds cost | Medium |
+| **Caching** | The same reads repeat and may be a little old | Medium |
 
-Treat savings percentages as illustrative, not promises. Measure before/after cost
+Do not quote a general percentage for savings. Calculate it, and measure before/after cost
 and service impact using provider-specific rates, workload shape, utilization,
 commitment risk and egress. Prefer cost per business outcome (for example,
 transaction, tenant or inference request) over spend alone.
@@ -179,11 +195,21 @@ anomalies. Make ownership and remediation time explicit for every alert.
 
 ## Further Reading
 
-- `references/finops-reference.md` — FinOps Reference
+- `references/finops-reference.md` — Phases, capabilities, personas and maturity
 
 The [FinOps Framework](https://www.finops.org/framework/) is a living reference;
 pin the version used by the organization and record the business-value metric
 that justifies each optimization.
+
+### Editions and dates
+
+These were looked up on 2027-01-01. Standards change, so check the source again
+before a date or an edition decides something.
+
+| Source | Edition seen |
+|--------|--------------|
+| FinOps Framework | Update of March 2026 |
+| FOCUS | 1.5, ratified in December 2026 |
 
 ## Cross-skill handoff
 
