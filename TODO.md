@@ -25,7 +25,7 @@ Work packages for the [plan](docs/plans/PLAN.md). The plan is final since 2026-1
 | **WCH** nightly look at the sources, blocks nothing | `tools/watch/`, `tests/watch/` | 2, 4 | | 3 | | |
 | **WEB** page and listing | `site/`, `docs/listing.md` | | | | | 3 |
 | **RET** old repositories | arch-skills, arch-calm | | | | | 1, 2, 3, 4 |
-| **OWN** Bassem | Decisions, accounts, reading | 3, 15, 18 | 5 | 7 | 8, 9, 10, 21 | 11 to 14, 19 |
+| **OWN** Bassem | Decisions, accounts, reading | 3, 15, 18 | 5 | | 8, 9, 10, 21 | 11 to 14, 19 |
 
 **The longest chain** decides when the plugin can be submitted, so keep it moving before anything else. What is left of it:
 OWN-8 → TST-6 → TST-7 and TST-9 → PKG-8 → OWN-9 and OWN-10 → WEB-3 → PKG-9 → OWN-11. Two of the last steps, OWN-8 and OWN-9, are on it because they wait for the skills and for the release.
@@ -46,7 +46,6 @@ Listed first because the lanes wait for them. **Holds up** says what stands stil
   - In the [portal](https://claude.ai/directory/manage): **Submit new**, **Plugin bundle**, repository `bassemZohdy/archtopia`, path `plugins/archtopia`, then **Validate**. Stop there
   - Use the account that should own the listing for good: a repository folder belongs to the first organization that submits it. Submitting needs a paid plan and GitHub connected in that account
   - Checked without Bassem on 2027-01-01 with Claude Code 2.1.358: `claude plugin validate --strict --profile directory plugins/archtopia` finds nothing on `main` after the merges. It is a part of the portal's checks and does not check if the name is taken. A search of the directory on 2026-12-31 found no Archtopia. The nearest name was AITOPIA, a plugin for images and video
-- [ ] **OWN-7** Read the wording of the 17 method rules, RULE-018 first. *After:* ENT-4. *Holds up:* PKG-7, which freezes the content
 - [ ] **OWN-8** Name a real system for the trial, and somebody who can judge the answers. Postponed by Bassem until the skills are written, and they are now. *Holds up:* TST-6
 - [ ] **OWN-9** Point archtopia.dev at the page, and choose a support address: the issues page, or one of your own. Postponed by Bassem until the release. *After:* PKG-8. *Holds up:* WEB-3
   - Seen on 2026-12-31: the domain has no address in DNS yet
@@ -99,9 +98,9 @@ Listed first because the lanes wait for them. **Holds up** says what stands stil
 
 ## Stage 4: trial
 
-- [ ] **PKG-7** Catch up. *After:* PKG-6, TST-12, OWN-3, OWN-5, OWN-7. *Files:* `S/`, `tools/import_arch_clam.py`, `tools/import_arch_skills.py`
+- [ ] **PKG-7** Catch up. *After:* PKG-6, TST-12, OWN-3, OWN-5. *Files:* `S/`, `tools/import_arch_clam.py`, `tools/import_arch_skills.py`
   - [ ] Carry over what changed in the old repositories since the pinned commits; then delete the two import scripts. Looked up on 2027-01-01: neither has a new commit on `main`
-  - [ ] Apply what Bassem found in OWN-5 and OWN-7
+  - [ ] Apply what Bassem found in OWN-5
   - [ ] Recheck products, editions of standards and legal dates that the lanes checked too long ago, and the source links of the controls
   - *Done when:* each dated fact has a check date, and the content is frozen for the trial
 - [ ] **TST-6** Trial cases. *After:* OWN-8. *Files:* `tests/evals/trial/`, `docs/audits/trial-plan.md`
@@ -182,6 +181,7 @@ Merged packages, one line each. Their details are in the pull requests, and what
 - [x] **ENT-4** `architecture-review`. Pull request 29
 - [x] **ENT-5** `architecture-readiness`. Pull request 30
 - [x] **OWN-6** One review of all specialists at the end. Bassem had the pull requests 37 to 45 merged on 2027-01-01
+- [x] **OWN-7** The wording of the 17 method rules is read. 16 stay, and RULE-020 gets new wording (2027-01-01). Pull request 48
 - [x] **SPC-2** compliance, governance, ai. Pull request 37
 - [x] **SPC-3** data, ddd, api, integration, event. Pull request 38
 - [x] **SPC-4** microservices, resilience, observability, perf, cloud. Pull request 39
