@@ -26,6 +26,24 @@ only when its applicability is established; present deviations with evidence,
 risk and trade-offs rather than automatically claiming design inferiority.
 Hard governance constraints remain eligibility gates, never weighted preferences.
 
+## Controls from the catalog
+
+The catalog holds controls with an ID, a requirement, checks and a source.
+Use them for a design and for a review, so that the advice can be checked.
+
+1. Read `../../catalog/by-skill.md`, the row `arch-decision`. It names the groups and says how many to load.
+2. Pick the groups from the subject of this decision, not from habit.
+3. Open the index of each group. Name the ID, the requirement and what the evidence shows.
+4. In a design, tie each control to a gate or a criterion, and to the alternatives that it touches. In a review, give one of the
+   four answers `pass`, `fail`, `unknown` or `does not apply`. No evidence means `unknown`, not `fail`.
+5. Where the index says "own rule", say that the control is a rule of this library and not an outside standard.
+6. When no control fits, write the finding without an ID. Never make up an ID.
+
+The same row names patterns. A pattern is a choice, not a duty. It can be an alternative in the comparison.
+When one fits, name its ID, its cost and what has to be verified beyond the diagram.
+
+If the catalog is missing, go on with this file and say that no control was looked up.
+
 ## Workflow
 
 ```
@@ -122,7 +140,7 @@ each score, and separate measured facts from assumptions and vendor claims.
 ## Stage 6: Sensitivity Check
 
 1. Identify two highest-weight criteria (W1, W2)
-2. Transfer a stated number of percentage points between criteria, bounded by available weight and preserving a total of 100. If using fractions internally, convert consistently; the bundled validator expects percentage points.
+2. Transfer a stated number of percentage points between criteria, bounded by available weight and preserving a total of 100. If using fractions internally, convert consistently.
 3. Recompute totals using the same eligible alternatives and check ranking stability
 4. Report ranking reversals and the decision-specific meaningful score gap; adopt its threshold with the decision owner rather than assuming a universal 0.5 cutoff.
 
@@ -137,7 +155,7 @@ each score, and separate measured facts from assumptions and vendor claims.
 ## Stage 8: Document
 
 Generate complete DAR/ADR document using templates:
-- For DAP work, use `assets/dap-adr-template.md` and `../../framework/contribution-contract.md`. Record baseline/hash, REQ/CON/DES/VER links, evidence, human authority and supersession. An option ranking is not approval.
+- For DAP work, use `assets/dap-adr-template.md` and `../../framework/contribution-contract.md`. Record the baseline revision, REQ/CON/DES/VER links, evidence, human authority and supersession. An option ranking is not approval.
 - `assets/dar-document.md` - Formal mode template
 - `assets/dar-expedited.md` - Expedited mode template
 - `assets/adr-template.md` - MADR ADR template
@@ -152,11 +170,15 @@ Generate complete DAR/ADR document using templates:
 - [ ] Sensitivity check completed
 - [ ] No overlapping criteria
 
-Run the skill-local `scripts/validate_math.py` on a completed Markdown DAR with
-its JSON summary. It checks matrix completeness, finite numeric values, exact
-pre-rounding totals, rankings and supplied sensitivity scenarios; it does not
-verify the evidence or approve a choice. Resolve this helper from this specialist's
-resource root, including when bundled.
+Check the arithmetic step by step and show the working:
+
+1. Add the weights. They must give exactly 100.
+2. Check that each scored alternative has one score from 0 to 5 for each criterion.
+3. For each alternative, multiply each weight by its score, add the results and divide by 100.
+4. Rank by the totals before rounding. Round only what is displayed, half up to two decimals.
+5. For each sensitivity scenario, write the new weights, check that they give 100, and repeat steps 3 and 4.
+
+Right arithmetic does not verify the evidence and does not approve a choice.
 
 ## Criteria Library
 
@@ -192,6 +214,15 @@ See `references/criteria-library.md` for reusable evaluation bundles:
 
 For uncertainty, use `references/decision-deep-dive.md`.
 
+
+### Editions and dates
+
+These were looked up on 2027-01-01. Standards change, so check the source again
+before a date or an edition decides something.
+
+| Source | Edition seen |
+|--------|--------------|
+| MADR | 4.0.0, September 2024 |
 
 ## Cross-skill handoff
 

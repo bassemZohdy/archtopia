@@ -2,6 +2,9 @@
 
 Based on the [MADR](https://adr.github.io/madr/) (Markdown Any Decision Records) format. Use for recording any significant architectural decision and its context.
 
+The consequences, the pros and cons, the controls, the validation and the links are optional.
+Leave out a part that has no content, and leave out this introduction.
+
 ---
 
 # [short title of solved problem and solution]
@@ -32,15 +35,15 @@ Based on the [MADR](https://adr.github.io/madr/) (Markdown Any Decision Records)
 
 **Chosen option:** "[option 1]", because [justification. e.g., only option which meets strong decision driver | which resolves force | …].
 
-**Positive Consequences:** <!-- optional -->
+**Positive Consequences:**
 
 - [e.g., improvement of quality attribute satisfaction, follow-up decisions required, …]
 
-**Negative Consequences:** <!-- optional -->
+**Negative Consequences:**
 
 - [e.g., compromising quality attribute, follow-up decisions required, …]
 
-## Pros and Cons of the Options <!-- optional -->
+## Pros and Cons of the Options
 
 ### [option 1]
 
@@ -56,11 +59,21 @@ Based on the [MADR](https://adr.github.io/madr/) (Markdown Any Decision Records)
 - Bad, because [argument c]
 - …
 
-## Validation <!-- optional -->
+## Controls checked
+
+One row for each control that was looked up in the catalog. Without evidence the answer is `unknown`.
+
+| Control ID | Requirement in short | Alternative | Answer: pass / fail / unknown / does not apply | Evidence or what is missing |
+| --- | --- | --- | --- | --- |
+
+Groups that would fit but were not opened:
+Patterns considered, by ID, and why each was taken or left:
+
+## Validation
 
 [Describe how the decision is validated, e.g., a fitness function, CI check, or review cadence.]
 
-## Links <!-- optional -->
+## Links
 
-- [Link type] [Link to ADR] <!-- example: Refined by [ADR-0005] -->
+- [Link type] [Link to ADR], for example: Refined by [ADR-0005]
 - [Related issue or PR]

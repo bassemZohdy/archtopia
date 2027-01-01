@@ -16,6 +16,20 @@ provenance-tagged source observations and `arch-interview` for stakeholder
 testimony. Record observed, inferred and unknown details distinctly, especially
 for runtime deployment and historical ADR rationale.
 
+## Patterns and CALM from the catalog
+
+The catalog names common structures with an ID, and says what a diagram cannot show about them.
+
+1. Read `../../catalog/by-skill.md`, the row `arch-doc`. It says what to load.
+2. When a structure looks like a known pattern, name its ID and the elements that show it.
+   When only a part fits, say "similar to" and name what is missing.
+3. A drawn pattern does not prove that the running system has it. Say what has to be verified beyond the diagram.
+4. Show a control only when the user or another specialist gave it. Keep the ID that it came with.
+5. Follow `../../catalog/calm.md` only when the user wants CALM.
+6. Never make up an ID.
+
+If the catalog is missing, go on with this file and say that nothing was looked up.
+
 ## Workflow
 
 For DAP create/update work, read `references/dap-arc42-mapping.md` and
@@ -163,31 +177,7 @@ inventing its historical rationale or acceptance; mark these unknown.
 - {tradeoff 1}
 ```
 
-**Elaborate MADR Template (with options comparison):**
-```markdown
-# {short title}
-
-## Status
-{Proposed | Accepted | Deprecated}
-
-## Context
-{Problem statement and context.}
-
-## Decision Drivers
-{Factors that influenced the decision.}
-
-## Considered Options
-{List of options evaluated.}
-
-## Decision Outcome
-{Chosen option and justification.}
-
-## Pros and Cons of Options
-
-### {Option 1}
-- Good: {advantage}
-- Bad: {disadvantage}
-```
+The reference has a longer template with a comparison of the options.
 
 **File naming:** `{number}-{verb-phrase}.md` (e.g., `001-choose-database.md`)
 
@@ -203,6 +193,7 @@ Checklist:
 - [ ] External dependencies identified
 - [ ] Constraints and assumptions documented
 - [ ] Source locators, freshness and unresolved questions recorded
+- [ ] Named patterns have an ID from the catalog, and what a view cannot show is listed
 - [ ] Views are consistent with the same named baseline and audience
 
 ## Output Formats
@@ -232,12 +223,25 @@ While framework-agnostic, adjust recommendations based on detected stack:
 ## Common Gotchas
 
 - Keep each view focused; do not cram context, container, and component detail into one diagram.
-- Use references for long explanations and examples instead of expanding `SKILL.md` indefinitely.
+- Put long explanations into an appendix or a linked page instead of growing one document without end.
 - Match the framework to the audience; do not force TOGAF or ISO 42010 when a simpler C4 set is enough.
 
 ## Further Reading
 
 - `references/documentation-automation.md` — Documentation Automation Reference
+
+### Editions and dates
+
+These were looked up on 2027-01-01. Standards change, so check the source again
+before a date or an edition decides something.
+
+| Source | Edition seen |
+|--------|--------------|
+| ISO/IEC/IEEE 42010 | Edition 2, November 2022 |
+| TOGAF Standard | 10th Edition, 2025 Update |
+| arc42 template | Unclear: the official site names version 8, another site names 9.0 of July 2025 |
+| MADR | 4.0.0, September 2024 |
+| Mermaid C4 syntax | Still marked experimental |
 
 ## Cross-skill handoff
 

@@ -32,6 +32,16 @@ Apply every gate to every alternative, including a status-quo baseline. Unknown
 is pending evidence, not a pass. Record non-applicability only with rationale and
 authority; do not grant automatic exemptions to mandatory requirements.
 
+### Controls checked
+
+One row for each control that was looked up in the catalog. Without evidence the answer is `unknown`.
+
+| Control ID | Requirement in short | Alternative | Answer: pass / fail / unknown / does not apply | Evidence or what is missing |
+| --- | --- | --- | --- | --- |
+
+Groups that would fit but were not opened:
+Patterns considered, by ID, and why each was taken or left:
+
 ---
 
 ## 3. Alternatives Considered
