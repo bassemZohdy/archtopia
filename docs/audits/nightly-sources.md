@@ -4,7 +4,7 @@ Work package: WCH-2. This is **the first part**, written on 2027-01-01. The coun
 
 ## What a model step would need
 
-**GitHub's own models are gone.** GitHub [retired GitHub Models](https://github.blog/changelog/2026-07-30-github-models-is-now-retired) on 2026-07-30, with its interface for programs. Read on 2027-01-01 as an excerpt in a search result, not as the whole page.
+**GitHub's own models are gone.** GitHub [retired GitHub Models](https://blog.github.com/changelog/2026-07-30-github-models-is-now-retired/) on 2026-07-30, with its interface for programs. Read on 2027-01-01 as an excerpt in a search result, not as the whole page.
 
 - So the way without a secret, which the [plan](../plans/PLAN.md#nightly-look-at-the-sources) left open, does not exist any more. The weekly job of arch-skills could not use these models either.
 - GitHub's action [`ai-inference`](https://github.com/actions/ai-inference) now works only with Copilot. Its example takes a personal token from a stored secret.
