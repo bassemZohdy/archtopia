@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "perf-004.requirement.json",
+  "title": "Elasticity and saturation",
+  "description": "Bound resource consumption as demand rises and falls.",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "https://calm.finos.org/release/1.4/meta/control-requirement.json"
+    }
+  ],
+  "properties": {
+    "control-id": {
+      "const": "PERF-004"
+    },
+    "name": {
+      "const": "Elasticity and saturation"
+    },
+    "description": {
+      "const": "Bound resource consumption as demand rises and falls."
+    },
+    "owner": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Role accountable for the control in this scope."
+    },
+    "implementation": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "How and where the requirement is enforced."
+    },
+    "evidence": {
+      "type": "object",
+      "description": "References to reviewable evidence, not raw data.",
+      "properties": {
+        "scale": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Measure capacity adjustment time and resource saturation during a demand surge."
+        },
+        "recovery": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Confirm backlog drains and resource use returns to the agreed range after demand subsides."
+        }
+      },
+      "required": [
+        "scale",
+        "recovery"
+      ],
+      "additionalProperties": false
+    },
+    "$schema": {
+      "type": "string",
+      "format": "uri-reference"
+    }
+  },
+  "required": [
+    "control-id",
+    "name",
+    "description",
+    "owner",
+    "implementation",
+    "evidence"
+  ],
+  "additionalProperties": false
+}

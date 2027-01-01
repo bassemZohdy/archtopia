@@ -1,4 +1,20 @@
 {
-  "title": "Placeholder for the layout test",
-  "description": "This is not a decorator. An example decorator will replace this file. LAYOUT-TEST: woolen-glacier"
+  "$schema": "../../standards/decorators/compliance/control-review.decorator.standard.json",
+  "unique-id": "example-control-review",
+  "type": "control-review",
+  "target-type": [
+    "architecture"
+  ],
+  "target": [
+    "../examples/cache-aside.architecture.json"
+  ],
+  "applies-to": [
+    "origin"
+  ],
+  "data": {
+    "control-id": "CMP-002",
+    "review-date": "2026-12-01",
+    "outcome": "pending",
+    "evidence-ref": "example:classification-review"
+  }
 }

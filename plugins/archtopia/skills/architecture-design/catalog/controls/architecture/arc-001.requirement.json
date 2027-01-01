@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "arc-001.requirement.json",
+  "title": "Quality scenarios",
+  "description": "Express critical stakeholder expectations as measurable architecture scenarios.",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "https://calm.finos.org/release/1.4/meta/control-requirement.json"
+    }
+  ],
+  "properties": {
+    "control-id": {
+      "const": "ARC-001"
+    },
+    "name": {
+      "const": "Quality scenarios"
+    },
+    "description": {
+      "const": "Express critical stakeholder expectations as measurable architecture scenarios."
+    },
+    "owner": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Role accountable for the control in this scope."
+    },
+    "implementation": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "How and where the requirement is enforced."
+    },
+    "evidence": {
+      "type": "object",
+      "description": "References to reviewable evidence, not raw data.",
+      "properties": {
+        "scenario": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Identify the stimulus, operating conditions, expected response and pass threshold for each critical journey."
+        },
+        "verification": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Link each scenario to a design decision and a repeatable measurement or review."
+        }
+      },
+      "required": [
+        "scenario",
+        "verification"
+      ],
+      "additionalProperties": false
+    },
+    "$schema": {
+      "type": "string",
+      "format": "uri-reference"
+    }
+  },
+  "required": [
+    "control-id",
+    "name",
+    "description",
+    "owner",
+    "implementation",
+    "evidence"
+  ],
+  "additionalProperties": false
+}

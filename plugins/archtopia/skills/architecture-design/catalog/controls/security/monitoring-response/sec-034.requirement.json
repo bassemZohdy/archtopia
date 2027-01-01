@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "sec-034.requirement.json",
+  "title": "Security monitoring",
+  "description": "Forward security-relevant activity to centralized monitoring and alert on abnormal behavior.",
+  "$comment": "NIST SI-4: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "https://calm.finos.org/release/1.4/meta/control-requirement.json"
+    }
+  ],
+  "properties": {
+    "control-id": {
+      "const": "SEC-034"
+    },
+    "name": {
+      "const": "Security monitoring"
+    },
+    "description": {
+      "const": "Forward security-relevant activity to centralized monitoring and alert on abnormal behavior."
+    },
+    "owner": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Role accountable for the control in this scope."
+    },
+    "implementation": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "How and where the requirement is enforced."
+    },
+    "evidence": {
+      "type": "object",
+      "description": "References to reviewable evidence, not raw data.",
+      "properties": {
+        "delivery": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Verify end-to-end ingestion and correlation of access decisions, operations and administrative events without raw sensitive payloads."
+        },
+        "alerts": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Verify alerts for excessive denials, abnormal call volume, repeated authorization failures, unusual writes, restricted attempts and anomalous administration."
+        }
+      },
+      "required": [
+        "delivery",
+        "alerts"
+      ],
+      "additionalProperties": false
+    },
+    "$schema": {
+      "type": "string",
+      "format": "uri-reference"
+    }
+  },
+  "required": [
+    "control-id",
+    "name",
+    "description",
+    "owner",
+    "implementation",
+    "evidence"
+  ],
+  "additionalProperties": false
+}

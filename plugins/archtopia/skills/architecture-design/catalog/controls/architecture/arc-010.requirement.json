@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "arc-010.requirement.json",
+  "title": "Dependency exit planning",
+  "description": "Define how critical external dependencies can be replaced or retired.",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "https://calm.finos.org/release/1.4/meta/control-requirement.json"
+    }
+  ],
+  "properties": {
+    "control-id": {
+      "const": "ARC-010"
+    },
+    "name": {
+      "const": "Dependency exit planning"
+    },
+    "description": {
+      "const": "Define how critical external dependencies can be replaced or retired."
+    },
+    "owner": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Role accountable for the control in this scope."
+    },
+    "implementation": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "How and where the requirement is enforced."
+    },
+    "evidence": {
+      "type": "object",
+      "description": "References to reviewable evidence, not raw data.",
+      "properties": {
+        "exit-plan": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Identify data formats, transfer constraints, replacement options and transition owners."
+        },
+        "portability": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Exercise representative export and import and reconcile record counts and integrity."
+        }
+      },
+      "required": [
+        "exit-plan",
+        "portability"
+      ],
+      "additionalProperties": false
+    },
+    "$schema": {
+      "type": "string",
+      "format": "uri-reference"
+    }
+  },
+  "required": [
+    "control-id",
+    "name",
+    "description",
+    "owner",
+    "implementation",
+    "evidence"
+  ],
+  "additionalProperties": false
+}

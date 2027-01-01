@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ops-014.requirement.json",
+  "title": "Incident learning",
+  "description": "Convert significant incidents into verified improvements to the operating system or service.",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "https://calm.finos.org/release/1.4/meta/control-requirement.json"
+    }
+  ],
+  "properties": {
+    "control-id": {
+      "const": "OPS-014"
+    },
+    "name": {
+      "const": "Incident learning"
+    },
+    "description": {
+      "const": "Convert significant incidents into verified improvements to the operating system or service."
+    },
+    "owner": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Role accountable for the control in this scope."
+    },
+    "implementation": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "How and where the requirement is enforced."
+    },
+    "evidence": {
+      "type": "object",
+      "description": "References to reviewable evidence, not raw data.",
+      "properties": {
+        "review": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Check review triggers, timeline, user impact and contributing conditions in a blameless incident record."
+        },
+        "closure": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Trace corrective actions to owners, due dates and evidence that recurrence risk or detection delay was reduced."
+        }
+      },
+      "required": [
+        "review",
+        "closure"
+      ],
+      "additionalProperties": false
+    },
+    "$schema": {
+      "type": "string",
+      "format": "uri-reference"
+    }
+  },
+  "required": [
+    "control-id",
+    "name",
+    "description",
+    "owner",
+    "implementation",
+    "evidence"
+  ],
+  "additionalProperties": false,
+  "$comment": "Google SRE: https://sre.google/sre-book/postmortem-culture/"
+}

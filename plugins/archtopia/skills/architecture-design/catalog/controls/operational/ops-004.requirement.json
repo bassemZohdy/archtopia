@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ops-004.requirement.json",
+  "title": "Safe deployment",
+  "description": "Limit release impact and recover safely when health checks fail.",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "https://calm.finos.org/release/1.4/meta/control-requirement.json"
+    }
+  ],
+  "properties": {
+    "control-id": {
+      "const": "OPS-004"
+    },
+    "name": {
+      "const": "Safe deployment"
+    },
+    "description": {
+      "const": "Limit release impact and recover safely when health checks fail."
+    },
+    "owner": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Role accountable for the control in this scope."
+    },
+    "implementation": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "How and where the requirement is enforced."
+    },
+    "evidence": {
+      "type": "object",
+      "description": "References to reviewable evidence, not raw data.",
+      "properties": {
+        "rollout": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Demonstrate staged exposure and automatic or operator-controlled stopping criteria."
+        },
+        "reversal": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Rehearse rollback or forward repair including persistent data compatibility."
+        }
+      },
+      "required": [
+        "rollout",
+        "reversal"
+      ],
+      "additionalProperties": false
+    },
+    "$schema": {
+      "type": "string",
+      "format": "uri-reference"
+    }
+  },
+  "required": [
+    "control-id",
+    "name",
+    "description",
+    "owner",
+    "implementation",
+    "evidence"
+  ],
+  "additionalProperties": false
+}

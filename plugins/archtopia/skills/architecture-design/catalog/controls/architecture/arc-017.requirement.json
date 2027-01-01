@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "arc-017.requirement.json",
+  "title": "Bounded work queues",
+  "description": "Limit outstanding work and define producer behavior when consumers cannot keep up.",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "https://calm.finos.org/release/1.4/meta/control-requirement.json"
+    }
+  ],
+  "properties": {
+    "control-id": {
+      "const": "ARC-017"
+    },
+    "name": {
+      "const": "Bounded work queues"
+    },
+    "description": {
+      "const": "Limit outstanding work and define producer behavior when consumers cannot keep up."
+    },
+    "owner": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Role accountable for the control in this scope."
+    },
+    "implementation": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "How and where the requirement is enforced."
+    },
+    "evidence": {
+      "type": "object",
+      "description": "References to reviewable evidence, not raw data.",
+      "properties": {
+        "bounds": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Set maximum queue size, acceptable message age and the admission policy at saturation."
+        },
+        "backpressure": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Pause consumers and verify that producers slow, defer or receive explicit rejection without silently losing accepted work."
+        }
+      },
+      "required": [
+        "bounds",
+        "backpressure"
+      ],
+      "additionalProperties": false
+    },
+    "$schema": {
+      "type": "string",
+      "format": "uri-reference"
+    }
+  },
+  "required": [
+    "control-id",
+    "name",
+    "description",
+    "owner",
+    "implementation",
+    "evidence"
+  ],
+  "additionalProperties": false,
+  "$comment": "Azure queue-based load leveling: https://learn.microsoft.com/en-us/azure/architecture/patterns/queue-based-load-leveling"
+}

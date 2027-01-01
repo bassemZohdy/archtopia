@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "arc-007.requirement.json",
+  "title": "Distributed transaction integrity",
+  "description": "Define how multi-service changes reach a consistent final state after partial completion.",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "https://calm.finos.org/release/1.4/meta/control-requirement.json"
+    }
+  ],
+  "properties": {
+    "control-id": {
+      "const": "ARC-007"
+    },
+    "name": {
+      "const": "Distributed transaction integrity"
+    },
+    "description": {
+      "const": "Define how multi-service changes reach a consistent final state after partial completion."
+    },
+    "owner": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Role accountable for the control in this scope."
+    },
+    "implementation": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "How and where the requirement is enforced."
+    },
+    "evidence": {
+      "type": "object",
+      "description": "References to reviewable evidence, not raw data.",
+      "properties": {
+        "invariants": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Document commit points, permitted intermediate states and compensation responsibilities."
+        },
+        "partial-failure": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Interrupt a representative sequence after each commit and verify compensation or tracked resolution."
+        }
+      },
+      "required": [
+        "invariants",
+        "partial-failure"
+      ],
+      "additionalProperties": false
+    },
+    "$schema": {
+      "type": "string",
+      "format": "uri-reference"
+    }
+  },
+  "required": [
+    "control-id",
+    "name",
+    "description",
+    "owner",
+    "implementation",
+    "evidence"
+  ],
+  "additionalProperties": false
+}

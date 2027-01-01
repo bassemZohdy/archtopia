@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "sec-048.requirement.json",
+  "title": "Threat modeling",
+  "description": "Identify and address credible threats to a design before building it and when its trust boundaries change.",
+  "$comment": "OWASP: https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html; NIST SA-11(2): https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "https://calm.finos.org/release/1.4/meta/control-requirement.json"
+    }
+  ],
+  "properties": {
+    "control-id": {
+      "const": "SEC-048"
+    },
+    "name": {
+      "const": "Threat modeling"
+    },
+    "description": {
+      "const": "Identify and address credible threats to a design before building it and when its trust boundaries change."
+    },
+    "owner": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Role accountable for the control in this scope."
+    },
+    "implementation": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "How and where the requirement is enforced."
+    },
+    "evidence": {
+      "type": "object",
+      "description": "References to reviewable evidence, not raw data.",
+      "properties": {
+        "model": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Review data flows, trust boundaries, assets and credible abuse cases against the current architecture."
+        },
+        "treatment": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Trace each significant threat to a mitigation and its verification, or to an accountable acceptance decision."
+        }
+      },
+      "required": [
+        "model",
+        "treatment"
+      ],
+      "additionalProperties": false
+    },
+    "$schema": {
+      "type": "string",
+      "format": "uri-reference"
+    }
+  },
+  "required": [
+    "control-id",
+    "name",
+    "description",
+    "owner",
+    "implementation",
+    "evidence"
+  ],
+  "additionalProperties": false
+}

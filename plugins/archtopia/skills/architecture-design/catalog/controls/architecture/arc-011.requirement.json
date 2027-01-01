@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "arc-011.requirement.json",
+  "title": "Lifecycle and retirement",
+  "description": "Retire components without leaving active consumers, credentials or unmanaged data.",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "https://calm.finos.org/release/1.4/meta/control-requirement.json"
+    }
+  ],
+  "properties": {
+    "control-id": {
+      "const": "ARC-011"
+    },
+    "name": {
+      "const": "Lifecycle and retirement"
+    },
+    "description": {
+      "const": "Retire components without leaving active consumers, credentials or unmanaged data."
+    },
+    "owner": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Role accountable for the control in this scope."
+    },
+    "implementation": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "How and where the requirement is enforced."
+    },
+    "evidence": {
+      "type": "object",
+      "description": "References to reviewable evidence, not raw data.",
+      "properties": {
+        "dependencies": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Confirm that callers, scheduled work and event subscriptions have migrated or stopped."
+        },
+        "closure": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Verify access removal, resource cleanup and disposition of retained records against applicable policy."
+        }
+      },
+      "required": [
+        "dependencies",
+        "closure"
+      ],
+      "additionalProperties": false
+    },
+    "$schema": {
+      "type": "string",
+      "format": "uri-reference"
+    }
+  },
+  "required": [
+    "control-id",
+    "name",
+    "description",
+    "owner",
+    "implementation",
+    "evidence"
+  ],
+  "additionalProperties": false
+}

@@ -40,9 +40,11 @@ Listed first because the lanes wait for them. **Holds up** says what stands stil
   - Claude: open [your plugins](https://claude.ai/customize/plugins/yours), choose **Add**, then **Add marketplace**, and enter the address of this repository
   - Codex is no longer part of this, because of OWN-17
   - In each, in a new chat: "Use the architecture-review skill and run its layout test." A good answer has a marker word for all 11 files
+  - Checked without Bassem on 2026-12-31: plugins that claude.ai synced to a cloud session keep their skill folders side by side, and paths such as `../other-skill/SKILL.md` resolve there. This says nothing yet about reading them in chat or Cowork
 - [ ] **OWN-4** Run **Validate** on the placeholder plugin in the Claude portal, without submitting: is the name accepted? *After:* PKG-2. *Holds up:* stage 2
   - In the [portal](https://claude.ai/directory/manage): **Submit new**, **Plugin bundle**, repository `bassemZohdy/archtopia`, path `plugins/archtopia`, then **Validate**. Stop there
   - Use the account that should own the listing for good: a repository folder belongs to the first organization that submits it. Submitting needs a paid plan and GitHub connected in that account
+  - Checked without Bassem on 2026-12-31 with Claude Code 2.1.358: `claude plugin validate --strict --profile directory plugins/archtopia` finds nothing, for the placeholder and for the drafts of stage 2. It is a part of the portal's checks and does not check if the name is taken. A search of the directory found no Archtopia. The nearest name was AITOPIA, a plugin for images and video
 - [ ] **OWN-5** Run **Validate** again at full size, without submitting. *After:* CAT-2, ENT-2. *Holds up:* PKG-7
 - [ ] **OWN-6** Read the pilot specialist `arch-security`. *After:* SPC-1. *Holds up:* SPC-2 to SPC-8
 - [ ] **OWN-7** Read the wording of the 17 method rules, RULE-018 first. *After:* ENT-4. *Holds up:* PKG-7, which freezes the content
@@ -90,23 +92,29 @@ Listed first because the lanes wait for them. **Holds up** says what stands stil
 CAT-1 and ENT-2 are the scripted moves. They change no wording that needs judgment.
 
 - [ ] **CAT-1** Import the catalog. *After:* PKG-3, OWN-3, OWN-4. *Files:* `tools/import_arch_clam.py`, `L/catalog/**/*.json`
+  - *Written, not merged:* draft pull request 18 waits for OWN-3 and OWN-4, then for three smoke runs
   - *Done when:* 104 controls, 26 patterns, 22 standards and the decorator examples are identical to the pinned commit, and the record of the source names the new address, arch-calm
 - [ ] **ENT-2** Import the skills. *After:* PKG-3, TST-2, OWN-3, OWN-4. *Files:* `tools/import_arch_skills.py`, `S/*/SKILL.md`, `S/*/references/`, `S/*/assets/`, `L/framework/`, `L/specialists/`, `tools/evaluate/data/project-schema.json`, `tests/evals/choice/smoke-design/`, `tests/evals/choice/smoke-readiness/`
+  - *Written, not merged:* draft pull request 19 waits for OWN-3 and OWN-4, then for three smoke runs
   - [ ] Copy `project-schema.json` byte for byte to `L/framework/`, then delete the copy in `tools/evaluate/data/`
   - [ ] Give the two smoke cases new words from the real files; a test fails until then
   - [ ] The steps listed in the [plan](docs/plans/PLAN.md#first-a-scripted-move-then-the-edits); keep the descriptions that are already here
   - *Done when:* a second run changes nothing, and a comparison with the script-free live edition shows only the planned differences
 - [ ] **CAT-2** Indexes. *After:* CAT-1. *Files:* `tools/build_indexes.py`, `tests/indexes/`, `L/catalog/**/index.md`, `L/catalog/patterns/guidance.json`, `tests/evals/choice/smoke-review/`
+  - *Written, not merged:* draft pull request 21 waits for CAT-1, then for three smoke runs
   - [ ] Give that smoke case new words from the real index; a test fails until then
   - [ ] Move the pattern guidance from the Markdown table into JSON
   - [ ] Generate the main and group indexes; mark the 42 controls without a source "own rule"
   - *Done when:* the main index is under 12 KB, and CI fails on a stale or oversized index
 - [ ] **CAT-3** Catalog checks. *After:* CAT-1. *Files:* `tools/check_catalog.py`, `tests/catalog/`
+  - *Written, not merged:* draft pull request 20 waits for CAT-1
   - [ ] Port the JavaScript tests to Python; keep the CALM CLI for CI only
   - *Done when:* everything that is checked in arch-clam today is checked here, with the same results
 - [ ] **CAT-4** `by-skill.md`. *After:* CAT-1. *Files:* `L/catalog/by-skill.md`
+  - *Written, not merged:* draft pull request 22 waits for CAT-1, then for three smoke runs
   - *Done when:* it covers all 36 skills, and every ID and group in it exists, and it repeats that one task loads at most three groups
 - [ ] **PKG-5** Text checks. *After:* ENT-2. *Files:* `tools/check_text.py`, `tests/text/`, `.github/workflows/links.yml`
+  - *Written, not merged:* draft pull request 24 waits for ENT-2
   - [ ] Check outside links on a schedule; a blocked address counts as unknown
   - [ ] Links and anchors, diagram sources, and a list of words that must go: install commands, script names, old skill names, `package-catalog.json`, dropped files, required hashes
   - [ ] HTML comments in the text of a skill, because hidden instructions are not allowed; examples in code blocks may keep theirs
@@ -114,7 +122,10 @@ CAT-1 and ENT-2 are the scripted moves. They change no wording that needs judgme
 
 ## Stage 3: content
 
+Draft pull requests 28 to 31 and 33 stand on the branch `claude/stage-2-together`, which holds the drafts of stage 2. They move to `main` once those are merged.
+
 - [ ] **SPC-1** Pilot: `arch-security` (**runs models**). *After:* PKG-5, OWN-20. *Files:* `L/specialists/arch-security/`
+  - *Written, not merged:* draft pull request 31 waits for stage 2 and the runs of OWN-20. Its text is ready to read for OWN-6
   - [ ] Point to `by-skill.md`, use the records without hashes, clear the list of the text check, check dated facts
   - *Done when:* the text check is clean, one review and one design question cite the right controls, and a short recipe for the others stands in the pull request
 - [ ] **SPC-2** compliance, governance, ai. *After:* OWN-6. *Files:* `L/specialists/arch-compliance/`, `L/specialists/arch-governance/`, `L/specialists/arch-ai/`
@@ -126,9 +137,11 @@ CAT-1 and ENT-2 are the scripted moves. They change no wording that needs judgme
 - [ ] **SPC-8** decision, doc: the two with the most templates. *After:* OWN-6. *Files:* `L/specialists/arch-decision/`, `L/specialists/arch-doc/`
   - *SPC-2 to SPC-8 are done when:* the text check is clean for their folders, and each specialist follows the recipe of the pilot
 - [ ] **REV-2** Rewrite `arch-reverse` for code at any stage. *After:* PKG-5, REV-1. *Files:* `L/specialists/arch-reverse/`
+  - *Written, not merged:* draft pull request 26 waits for PKG-5 and for the runs of OWN-20, because it changes a specialist. The pointer to `by-skill.md` is added once CAT-4 is merged
   - [ ] The two marks, the layout of the result and the rules in the [plan](docs/plans/PLAN.md#reverse-engineering-for-code-at-any-stage), and the ten proposals of the old trial
   - *Done when:* the text check is clean, each of the ten proposals is in or refused with a reason, and the text says what to deliver for finished code, half-built code and an early skeleton
 - [ ] **REV-3** Run the three examples (**runs models**). *After:* REV-2, ENT-3. *Files:* `docs/audits/reverse-trial.md`, `tests/evals/reverse/`
+  - *Written, not merged:* draft pull request 32 holds the cases, without the report. It waits for REV-2, ENT-3 and the runs of OWN-20
   - [ ] The tool reads only folders inside a case, so write case folders that hold a copy of each project. Tag them `arch-reverse`: it is the last specialist without a case
   - [ ] With and without the plugin, asking in a user's words and not naming the stage
   - *Done when:*
@@ -137,6 +150,7 @@ CAT-1 and ENT-2 are the scripted moves. They change no wording that needs judgme
     - Early skeleton: the result names what exists and the open questions, and invents no part
     - All three: each part and link cites its place in the files
 - [ ] **ENT-3** `architecture-design` and the framework (**runs models**). *After:* PKG-5, OWN-20. *Files:* `L/SKILL.md`, `L/references/`, `L/assets/`, `L/framework/`, `tests/evals/choice/smoke-design/`, `tests/evals/choice/smoke-readiness/`
+  - *Written, not merged:* draft pull request 28 waits for stage 2 and the runs of OWN-20
   - [ ] Leave `project-schema.json` as it is: each change makes earlier reports stale
   - [ ] List the 33 specialists with their paths near the top; go straight to one when the request is for one
   - [ ] Replace script steps and hashes in the workflow, the records and the checkpoint templates
@@ -144,29 +158,35 @@ CAT-1 and ENT-2 are the scripted moves. They change no wording that needs judgme
   - [ ] Existing code: start with `arch-reverse`, then go on to a design only when the user wants one; keep what the code shows apart from what is proposed
   - *Done when:* the text check is clean, and a design task runs to its end without Python
 - [ ] **ENT-4** `architecture-review`. *After:* PKG-5, TST-4, OWN-20. *Files:* `S/architecture-review/SKILL.md`, `S/architecture-review/references/`, `S/architecture-review/assets/`
+  - *Written, not merged:* draft pull request 29 waits for stage 2 and the runs of OWN-20
   - [ ] Write the review rules without scripts and the 17 method rules as a checklist
   - [ ] List the specialists; say what to do when `architecture-design` is not installed
   - *Done when:* the review examples of TST-4 give the expected results (**runs models**)
 - [ ] **ENT-5** `architecture-readiness`. *After:* PKG-5, TST-3, OWN-20. *Files:* `S/architecture-readiness/SKILL.md`, `S/architecture-readiness/references/`, `S/architecture-readiness/assets/`
+  - *Written, not merged:* draft pull request 30 waits for stage 2 and the runs of OWN-20
   - [ ] Write the seven steps, with the counting rules in `SKILL.md` and the criteria in a reference, taken from `tools/evaluate/data/criteria-catalog.json`
   - [ ] Carry over the counting rules that the plan names but does not spell out: [the list, rules S1 to S10](tests/evals/readiness/README.md#where-the-expected-results-come-from). Use the words "counted by the model", which the cases look for
   - [ ] Say what to do when `architecture-design` is not installed
   - *Done when:* the cases of TST-3 pass (**runs models**)
 - [ ] **CAT-5** `calm.md`. *After:* CAT-1. *Files:* `L/catalog/calm.md`, `docs/audits/calm-addresses.md`
+  - *Written, not merged:* draft pull request 23 waits for CAT-1. No case reads `calm.md` yet, so smoke runs would show nothing about it, and the 15 allowed runs do not name it
   - [ ] Try how control addresses resolve, with and without a pattern, and write down the folder to run from
   - [ ] Found on 2026-12-31 with `calm` 1.78.0 and 1.78.2: a relationship of the type `options` makes `calm validate` stop with an error when no pattern is given, and a requirement on a host that is not allowed fails. So for ArchTeller add a flow, not a choice, and keep the requirement files in the project
   - [ ] Steps to write, mark and validate a CALM file; one composite pattern for a design with several (decision 17); decorators on request (decision 16)
   - [ ] Handover to ArchTeller, with Mermaid as the fallback
   - *Done when:* a file written by these steps passes `calm validate --strict`
 - [ ] **CAT-6** The four CALM cases (**runs models**). *After:* CAT-5, ENT-3. *Files:* `tests/evals/calm/`, `tools/run_evals.py`, `tests/run_evals/`
+  - *Written, not merged:* draft pull request 33 waits for CAT-5, ENT-3 and the runs of OWN-20. In the cloud container the sandbox blocks the case with a valid file, so it needs another machine
   - [ ] These cases write files and call `calm`. The runner refuses such cases today, so add a narrow permission for them
   - *Done when:* no CLI, valid file, broken file, and file edited after validation each leave the right status
 - [ ] **TST-4** Review examples. *After:* CAT-1. *Files:* `tests/evals/review/`
+  - *Written, not merged:* draft pull request 25 waits for CAT-1
   - *Done when:* both example systems have expected results by control and method rule, written by hand from the rule texts
 - [ ] **TST-5** Compare the model's count with the tool on one example (**runs models**). *After:* ENT-5. *Files:* `docs/audits/count-comparison.md`
   - [ ] Start from `tests/evaluate/example_project.py`: with empty hash fields the tool counts most checks as unknown
   - *Done when:* every difference is explained, and fixed in the text or in the tool
 - [ ] **WEB-2** Listing text. *After:* ENT-1. *Files:* `docs/listing.md`, `plugins/archtopia/README.md`
+  - *Written, not merged:* draft pull request 27 waits for OWN-3, whose test the README explains, and for ENT-3, ENT-4 and ENT-5, because the text describes finished skills
   - [ ] Three example prompts, answers for the form, the two optional tools, and a note on the overlap with the old listing
   - [ ] The [fields for OpenAI](docs/plans/PLAN.md#codex): name and subtitle of at most 30 characters, long description, category, up to three prompts of at most 128 characters
   - [ ] Show how to call each skill by name, and the marketplace of this repository for updates

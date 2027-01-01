@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "sec-023.requirement.json",
+  "title": "Knowledge ingestion integrity",
+  "description": "Admit only authorized and traceable content to retrieval indexes.",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "https://calm.finos.org/release/1.4/meta/control-requirement.json"
+    }
+  ],
+  "properties": {
+    "control-id": {
+      "const": "SEC-023"
+    },
+    "name": {
+      "const": "Knowledge ingestion integrity"
+    },
+    "description": {
+      "const": "Admit only authorized and traceable content to retrieval indexes."
+    },
+    "owner": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Role accountable for the control in this scope."
+    },
+    "implementation": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "How and where the requirement is enforced."
+    },
+    "evidence": {
+      "type": "object",
+      "description": "References to reviewable evidence, not raw data.",
+      "properties": {
+        "lineage": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Trace indexed fragments to an approved source revision, submitting identity and ingestion decision."
+        },
+        "quarantine": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Verify that unexpected content changes are isolated pending review and that affected fragments can be removed or rebuilt from a trusted revision."
+        }
+      },
+      "required": [
+        "lineage",
+        "quarantine"
+      ],
+      "additionalProperties": false
+    },
+    "$schema": {
+      "type": "string",
+      "format": "uri-reference"
+    }
+  },
+  "required": [
+    "control-id",
+    "name",
+    "description",
+    "owner",
+    "implementation",
+    "evidence"
+  ],
+  "additionalProperties": false,
+  "$comment": "Retrieval: https://cheatsheetseries.owasp.org/cheatsheets/RAG_Security_Cheat_Sheet.html"
+}

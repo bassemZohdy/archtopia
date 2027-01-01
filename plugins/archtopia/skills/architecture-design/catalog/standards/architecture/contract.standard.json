@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "contract.standard.json",
+  "title": "STD-002 Contract",
+  "description": "Declare a versioned interaction contract and its compatibility policy.",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "https://calm.finos.org/release/1.4/meta/core.json#/defs/relationship"
+    }
+  ],
+  "properties": {
+    "contract": {
+      "type": "object",
+      "properties": {
+        "contract-ref": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "version": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "compatibility": {
+          "enum": [
+            "backward",
+            "forward",
+            "full",
+            "breaking"
+          ]
+        }
+      },
+      "required": [
+        "contract-ref",
+        "version",
+        "compatibility"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "contract"
+  ]
+}
