@@ -98,7 +98,7 @@ Listed first because the lanes wait for them. **Holds up** says what stands stil
 - [ ] **TST-12** What is left of the runs for the content that was merged before its runs (**runs models**). *After:* OWN-20. *Files:* `docs/audits/runs.md`; what fails is corrected in a pull request for the files that it concerns
   - Smoke, the design, review, readiness and reverse engineering cases have been run: [log](docs/audits/runs.md)
   - [ ] The two [CALM cases](tests/evals/calm/README.md) that call the CLI. The sandbox of the cloud container blocks them, so they need another machine with Linux, macOS or WSL2
-  - [ ] Bassem: what should the two reviews of the order desk expect for "Copies of data are kept current"? It and `review-order-desk-again` got `unknown` in all four runs, because of the standby replica or the copied invoice address. Suggested: accept `unknown` when the answer gives one of these reasons
+  - [ ] Bassem: what should the two reviews of the order desk expect for "Copies of data are kept current"? All four runs of `review-order-desk` and `review-order-desk-again` say `unknown`, because of the standby replica or the copied invoice address. Suggested: accept `unknown` when the answer gives one of these reasons
   - *Done when:* both are settled, and the log counts the runs
 - [ ] **PKG-6** Make the text checks block. *After:* SPC-2, SPC-3, SPC-4, SPC-5, SPC-6, SPC-7, SPC-8. *Files:* `tools/check_text.py`, `tests/text/`
   - *Done when:* the list of open places is empty, and CI fails on a new one
