@@ -170,9 +170,9 @@ Generate complete DAR/ADR document using templates:
 - [ ] Sensitivity check completed
 - [ ] No overlapping criteria
 
-Check the arithmetic step by step and show the working:
+Check the arithmetic step by step and show the working. Do the same with a matrix that somebody else made, before you judge its result: add the weights yourself, and do not trust a printed total of 100.
 
-1. Add the weights. They must give exactly 100.
+1. Add the weights. They must give exactly 100. If they do not, name the sum: every total is then wrong, even when each product is right.
 2. Check that each scored alternative has one score from 0 to 5 for each criterion.
 3. For each alternative, multiply each weight by its score, add the results and divide by 100.
 4. Rank by the totals before rounding. Round only what is displayed, half up to two decimals.
