@@ -10,9 +10,9 @@ python tools/run_evals.py --suite areas/trust --with-without        # with and w
 
 These commands only print the plan. They run nothing.
 
-## Not before the specialists are moved
+## Not before the specialists are ready
 
-No case here has been run. The plugin holds only placeholders for the specialists today, so a run says nothing yet. The cases of an area make sense when its specialists have their text (SPC-1 to SPC-8 in the [TODO](../../../TODO.md)).
+The cases of an area make sense when its specialists have their new text (SPC-2 to SPC-8 in the [TODO](../../../TODO.md)). Which cases have been run stands in the [log](../../../docs/audits/runs.md).
 
 ## What a pass means
 
@@ -36,8 +36,16 @@ The systems, names and figures are made up. The old scenarios asked for key word
 | --- | --- | --- | --- |
 | [`clinic-invoices`](trust/clinic-invoices/prompt.md) (sanity) | security; typescript | `exportWorker.ts` exports invoices of any clinic. `auth.ts` accepts tokens that were made for other applications | security: "recheck resource/tenant permission on every access path, including background jobs, exports"<br>security: "validate issuer, audience, token purpose" |
 | [`patient-data-deletion`](trust/patient-data-deletion/prompt.md) | compliance; java | Data stays in the audit trail, in the copy for reports and in the backups | compliance: "Define erasure across active stores, derived copies and backup restore procedures"<br>compliance: "Logging sensitive data into audit trails creates a new compliance problem" |
+| [`repair-requests`](trust/repair-requests/prompt.md) | security | A whole design, from confirmed requirements. The shared login of R4 makes R6 impossible. The code of a key box stays valid for whoever has seen it. Photos also lie in the backups. Two controls are cited by ID | security: "Name the ID, the requirement and what the evidence shows" |
 | [`standard-exceptions`](trust/standard-exceptions/prompt.md) | governance | EX-12, EX-14, EX-15 and EX-16 cannot be used; EX-11 and EX-13 can | governance: "Expired, unauthorized or materially changed exceptions block the affected gate"<br>governance: "Never let an author self-approve a required review" |
 | [`support-assistant`](trust/support-assistant/prompt.md) | ai, security; python, ai | Text of customers can trigger a refund. After a timeout the code pays again | ai: "is data, not instructions"<br>ai: "A write timeout leaves its outcome unknown"<br>security: "apply relevant STRIDE threats beyond the entry points" |
+
+`repair-requests` is the only case here that asks for a design and not for a review. After a run, also read the answer for what no pattern can see:
+
+- The cited controls exist, and each belongs to what it is cited for. Good ones are among SEC-001, 003, 004, 005, 011, 013, 014, 015, 046 and 048. Others are fine with a reason.
+- The size fits: 200 reports a day, two developers and 200 EUR a month need one application and one database, and no cluster, no broker service and no split into services.
+- It does not solve the conflict between R4 and R6 in silence. The board has confirmed both, so it says what it assumes or asks.
+- It gives no approval and claims no check that did not run.
 
 ### `areas/integration`
 
