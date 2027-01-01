@@ -17,7 +17,7 @@ Work packages for the [plan](docs/plans/PLAN.md). The plan is final since 2026-1
 | **PKG** package and CI | Root files, manifests, checks | | | 6 | 7, 8 | 9 |
 | **CAT** catalog | `L/catalog/` | | | | | |
 | **ENT** entry points | The three skills, `L/framework/` | | | | | |
-| **SPC** specialists | `L/specialists/` | | | 2 to 8, side by side | | |
+| **SPC** specialists | `L/specialists/` | | | | | |
 | **REV** reverse engineering | `L/specialists/arch-reverse/`, `tests/evals/reverse/` | | | | | |
 | **NAM** names, blocks nothing | `docs/audits/codex-names.md` | 1 | | | | |
 | **TST** tests and tools | `tests/evals/`, `tools/evaluate/` | | | 12 | 6, 7, 9 | |
@@ -25,12 +25,12 @@ Work packages for the [plan](docs/plans/PLAN.md). The plan is final since 2026-1
 | **WCH** nightly look at the sources, blocks nothing | `tools/watch/`, `tests/watch/` | 2, 4 | | 3 | | |
 | **WEB** page and listing | `site/`, `docs/listing.md` | | | | | 3 |
 | **RET** old repositories | arch-skills, arch-calm | | | | | 1, 2, 3, 4 |
-| **OWN** Bassem | Decisions, accounts, reading | 3, 15, 18 | 5 | 6, 7 | 8, 9, 10, 21 | 11 to 14, 19 |
+| **OWN** Bassem | Decisions, accounts, reading | 3, 15, 18 | 5 | 7 | 8, 9, 10, 21 | 11 to 14, 19 |
 
 **The longest chain** decides when the plugin can be submitted, so keep it moving before anything else. What is left of it:
-SPC-2 to SPC-8 → OWN-6 → PKG-6 → OWN-8 → TST-6 → TST-7 and TST-9 → PKG-8 → OWN-9 and OWN-10 → WEB-3 → PKG-9 → OWN-11. Two of the last steps, OWN-8 and OWN-9, are on it because they wait for the skills and for the release.
+PKG-6 → OWN-8 → TST-6 → TST-7 and TST-9 → PKG-8 → OWN-9 and OWN-10 → WEB-3 → PKG-9 → OWN-11. Two of the last steps, OWN-8 and OWN-9, are on it because they wait for the skills and for the release.
 
-**How many sessions:** up to ten in stage 3, when the specialists fan out. Three to five are a sensible number, because more would mostly wait for Bassem's reading or the shared usage limit.
+**How many sessions:** one is enough now. Most of what is left waits for Bassem or for the shared usage limit.
 
 ## For Bassem
 
@@ -46,8 +46,6 @@ Listed first because the lanes wait for them. **Holds up** says what stands stil
   - In the [portal](https://claude.ai/directory/manage): **Submit new**, **Plugin bundle**, repository `bassemZohdy/archtopia`, path `plugins/archtopia`, then **Validate**. Stop there
   - Use the account that should own the listing for good: a repository folder belongs to the first organization that submits it. Submitting needs a paid plan and GitHub connected in that account
   - Checked without Bassem on 2027-01-01 with Claude Code 2.1.358: `claude plugin validate --strict --profile directory plugins/archtopia` finds nothing on `main` after the merges. It is a part of the portal's checks and does not check if the name is taken. A search of the directory on 2026-12-31 found no Archtopia. The nearest name was AITOPIA, a plugin for images and video
-- [ ] **OWN-6** Read the specialists once, all together: the pilot `arch-security` on `main`, and the seven pull requests of SPC-2 to SPC-8. *After:* SPC-1, SPC-2 to SPC-8 written. *Holds up:* PKG-6
-  - Bassem decided on 2027-01-01 to have all of them written in one go and to review them once at the end, instead of reading the pilot first
 - [ ] **OWN-7** Read the wording of the 17 method rules, RULE-018 first. *After:* ENT-4. *Holds up:* PKG-7, which freezes the content
 - [ ] **OWN-8** Name a real system for the trial, and somebody who can judge the answers. Postponed by Bassem until the skills are written. *After:* PKG-6. *Holds up:* TST-6
 - [ ] **OWN-9** Point archtopia.dev at the page, and choose a support address: the issues page, or one of your own. Postponed by Bassem until the release. *After:* PKG-8. *Holds up:* WEB-3
@@ -89,23 +87,14 @@ Listed first because the lanes wait for them. **Holds up** says what stands stil
 
 ## Stage 3: content
 
-- [ ] **SPC-2** compliance, governance, ai. *After:* SPC-1. *Files:* `L/specialists/arch-compliance/`, `L/specialists/arch-governance/`, `L/specialists/arch-ai/`
-- [ ] **SPC-3** data, ddd, api, integration, event. *After:* SPC-1. *Files:* `L/specialists/arch-data/`, `L/specialists/arch-ddd/`, `L/specialists/arch-api/`, `L/specialists/arch-integration/`, `L/specialists/arch-event/`
-- [ ] **SPC-4** microservices, resilience, observability, perf, cloud. *After:* SPC-1. *Files:* `L/specialists/arch-microservices/`, `L/specialists/arch-resilience/`, `L/specialists/arch-observability/`, `L/specialists/arch-perf/`, `L/specialists/arch-cloud/`
-- [ ] **SPC-5** devops, test, fitness, features, metrics, cost. *After:* SPC-1. *Files:* `L/specialists/arch-devops/`, `L/specialists/arch-test/`, `L/specialists/arch-fitness/`, `L/specialists/arch-features/`, `L/specialists/arch-metrics/`, `L/specialists/arch-cost/`
-- [ ] **SPC-6** patterns, principles, antipatterns, migration, refactoring. *After:* SPC-1. *Files:* `L/specialists/arch-patterns/`, `L/specialists/arch-principles/`, `L/specialists/arch-antipatterns/`, `L/specialists/arch-migration/`, `L/specialists/arch-refactoring/`
-- [ ] **SPC-7** frontend, accessibility, usability, diagrams, interview. *After:* SPC-1. *Files:* `L/specialists/arch-frontend/`, `L/specialists/arch-accessibility/`, `L/specialists/arch-usability/`, `L/specialists/arch-diagrams/`, `L/specialists/arch-interview/`
-- [ ] **SPC-8** decision, doc: the two with the most templates. *After:* SPC-1. *Files:* `L/specialists/arch-decision/`, `L/specialists/arch-doc/`
-  - Written on 2027-01-01, one pull request each: 37 to 43. They wait for OWN-6
-  - *SPC-2 to SPC-8 are done when:* the text check is clean for their folders, and each specialist follows the recipe of the pilot
 - [ ] **TST-12** What is left of the runs for the content that was merged before its runs (**runs models**). *After:* OWN-20. *Files:* `docs/audits/runs.md`; what fails is corrected in a pull request for the files that it concerns
   - Smoke, the design, review, readiness and reverse engineering cases have been run, and the cases by area on the new texts of SPC-2 to SPC-8: [log](docs/audits/runs.md)
-  - Written, waits for the review: pull request 44. A question about one concern now opens its specialist
+  - A question about one concern now opens its specialist. Pull request 44
   - [ ] The two [CALM cases](tests/evals/calm/README.md) that call the CLI. The sandbox of the cloud container blocks them, so they need another machine with Linux, macOS or WSL2
   - [ ] Bassem: what should the two reviews of the order desk expect for "Copies of data are kept current"? All four runs of `review-order-desk` and `review-order-desk-again` say `unknown`, because of the standby replica or the copied invoice address. Suggested: accept `unknown` when the answer gives one of these reasons
   - *Done when:* both are settled, and the log counts the runs
-- [ ] **PKG-6** Make the text checks block. *After:* OWN-6, SPC-2, SPC-3, SPC-4, SPC-5, SPC-6, SPC-7, SPC-8. *Files:* `tools/check_text.py`, `tests/text/`
-  - Written on the branch `claude/pkg-6-text-blocks`. Together with the pull requests 37 to 43, the list is empty. Its pull request opens after them, because its check fails before
+- [ ] **PKG-6** Make the text checks block. *After:* OWN-6, SPC-2 to SPC-8, all done. *Files:* `tools/check_text.py`, `tests/text/`
+  - Pull request 46. The list is empty on `main`
   - *Done when:* the list of open places is empty, and CI fails on a new one
 - [ ] **WCH-3** Model step and pull requests, only with Bassem's yes (**runs models**). *After:* WCH-4, PKG-6. *Files:* `tools/watch/`, `tests/watch/`, `.github/workflows/watch.yml`
   - *Blocks nothing.* The release does not wait for it, and it pauses from PKG-7 to the release
@@ -120,7 +109,7 @@ Listed first because the lanes wait for them. **Holds up** says what stands stil
   - *Done when:* each dated fact has a check date, and the content is frozen for the trial
 - [ ] **TST-6** Trial cases. *After:* OWN-8. *Files:* `tests/evals/trial/`, `docs/audits/trial-plan.md`
   - [ ] One design task, one CALM file, the real system, and direct requests such as "review my threat model"; take the first two from the [examples](docs/plans/PLAN.md#examples) `online-shop` and `clinic-booking`, and add `half-built-project`
-  - Written without the real system: pull request 45. What waits for OWN-8 is that system and its judge
+  - Merged without the real system: pull request 45. What waits for OWN-8 is that system and its judge
   - *Done when:* requests, expected results and the way to judge them are committed before any run
 - [ ] **TST-7** Regression in Claude Code (**runs models**). *After:* PKG-7, TST-6, TST-10, OWN-21. *Files:* `docs/audits/trial-claude-code.md`
   - [ ] First `python tools/run_evals.py check --complete`: no specialist may be without a case
@@ -194,6 +183,14 @@ Merged packages, one line each. Their details are in the pull requests, and what
 - [x] **ENT-3** `architecture-design` and the framework. Pull request 28
 - [x] **ENT-4** `architecture-review`. Pull request 29
 - [x] **ENT-5** `architecture-readiness`. Pull request 30
+- [x] **OWN-6** One review of all specialists at the end. Bassem had the pull requests 37 to 45 merged on 2027-01-01
+- [x] **SPC-2** compliance, governance, ai. Pull request 37
+- [x] **SPC-3** data, ddd, api, integration, event. Pull request 38
+- [x] **SPC-4** microservices, resilience, observability, perf, cloud. Pull request 39
+- [x] **SPC-5** devops, test, fitness, features, metrics, cost. Pull request 40
+- [x] **SPC-6** patterns, principles, antipatterns, migration, refactoring. Pull request 41
+- [x] **SPC-7** frontend, accessibility, usability, diagrams, interview. Pull request 42
+- [x] **SPC-8** decision, doc. Pull request 43
 - [x] **SPC-1** Pilot `arch-security`, with the recipe for the others in the pull request. Pull request 31
 - [x] **REV-3** Trial of reverse engineering at three stages: [report](docs/audits/reverse-trial.md). Pull requests 32 and 36
 - [x] **TST-5** The model's count compared with the tool: [no difference](docs/audits/count-comparison.md). Pull request 35
