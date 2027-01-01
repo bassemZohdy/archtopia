@@ -76,8 +76,9 @@ Listed first because the lanes wait for them. **Holds up** says what stands stil
   - *Done when:* the skill that Codex picks is recorded for each request. What fails goes to Bassem
 - [ ] **WCH-2** Report after two weeks of nights, from 2027-01-14. *After:* WCH-1. *Files:* `docs/audits/nightly-sources.md`
   - *Done when:* it says how many nights had news, how many items could matter for the content, and which sources failed or only made noise
-  - [ ] What the model step would need: how many runs a month, and whether GitHub's own models are good enough, which need no secret
-  - [ ] A deep look for more sites that publish often about architecture and AI and can be trusted, InfoQ first. For each: who writes, how often, feed, terms, kind of source, and a reason
+  - The [first part](docs/audits/nightly-sources.md) is written: GitHub retired its own models on 2026-07-30, so a model step needs a stored secret
+  - [ ] How many runs a month the model step would need
+  - [ ] A deep look for more sites that publish often about architecture and AI and can be trusted, InfoQ first. For each: who writes, how often, feed, terms, kind of source, and a reason. Two are looked at. The others were out of reach on 2027-01-01, because the network of the cloud session refuses them
   - [ ] How often several sources had the same topic, and whether the limits still fit when news comes every day
 - [ ] **WCH-4** Kinds of sources, joined topics and folders, without a model. *After:* OWN-18. *Files:* `tools/watch/`, `tests/watch/`, `.github/workflows/watch.yml`
   - [ ] The sources that Bassem chose, each marked as official, news or community
