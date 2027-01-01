@@ -1,6 +1,6 @@
 ---
 name: architecture-review
-description: "Review architecture design fitness across patterns, quality attributes, trade-offs, risks and technical debt. Use for architecture reviews, design reviews, board assessments, quality-attribute analysis and specialist review routing, including focused diagram consistency reviews. Also use when someone asks in plain words how good the design of a system is: where it will break or stop scaling, what its weak points are, whether it is safe to build, or what to fix first. Use architecture-readiness for the completeness of the architecture process and its evidence, and architecture-design to create or change an architecture."
+description: "Review architecture design fitness across patterns, quality attributes, trade-offs, risks and technical debt. Use for architecture reviews, design reviews, board assessments, quality-attribute analysis and specialist review routing, including focused diagram consistency reviews. Also use when someone asks in plain words how good the design of a system is: where it will break or stop scaling, what its weak points are, whether it is safe to build, or what to fix first. Also use for a question about one concern in code, configuration, figures or a plan, even a small one: accessibility, privacy and compliance, standards and their exceptions, events and data between services, test strategy, dependency rules and metrics, rollout, or cloud cost. Use architecture-readiness for the completeness of the architecture process and its evidence, and architecture-design to create or change an architecture."
 ---
 
 # Architecture review
@@ -25,6 +25,8 @@ The specialists and the catalog are in the folder of `architecture-design`, besi
 ### The specialists
 
 They are files to read, not skills to call. Read only the ones that the scope needs.
+
+**A question about one concern needs its specialist too.** Open the file of each topic that the request names before you answer, also when the answer seems clear. It has checks that a quick look misses. For such a question, one or two specialists are enough, and the full report is not needed.
 
 | Topic | Read `../architecture-design/specialists/<name>/instructions.md` |
 | --- | --- |
@@ -77,7 +79,7 @@ Purpose, users, constraints, teams, sites, and the most important quality goals.
 - **Controls.** Read `../architecture-design/catalog/index.md` and choose the controls whose subject occurs in this design. Start with P1. Then open the index of each group that you need, for the text of the requirement and its checks. `by-skill.md`, beside the index, sets the limit for one round.
 - **Never judge a control by its name.** If its group was not opened, it was not reviewed. Say at the end which groups were not opened, and offer them as a next round.
 - **Method rules.** Go through `references/method-rules.md`. They ask how the design is described and compared, which no control does. Three of them are about this review itself.
-- **Specialists.** Read those for the topics with the highest risk.
+- **Specialists.** Read those for the topics that the request names. In a review of a whole design, also read those for the topics with the highest risk.
 - **The user's own rules.** See [Rules of an organization](#rules-of-an-organization).
 
 ### 4. Compare the views
