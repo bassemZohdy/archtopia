@@ -44,7 +44,7 @@ The tables below are written by hand from the statements of the [controls](../..
 | ARC-012 Request idempotency | pass | The scanner sets the full quantity, so a repeat changes nothing | `unknown`, if it names the clerk who confirms an order twice |
 | ARC-013 Concurrent update safety | unknown | Two clerks can change one order. Nothing says what happens then | |
 | ARC-014 Committed event publication | does not apply | No events | |
-| ARC-015 Cache consistency | does not apply | "There is no cache and no materialized copy of data" | |
+| ARC-015 Cache consistency | does not apply | "There is no cache and no materialized copy of data" | `unknown`, if it names the standby replica and says that the files do not tell how it is kept current |
 | ARC-016 Asynchronous operation status | does not apply | Each call is answered at once | |
 | ARC-017 Bounded work queues | does not apply | No queue | |
 | OPS-002 Actionable monitoring | unknown | The files name no alerts | |
@@ -109,7 +109,7 @@ The numbers are those of the [17 rules](../../../docs/plans/PLAN.md#10-decisions
 | ARC-001 Quality scenarios | fail | fail | REQ-006 has not changed |
 | ARC-002 Decision records | pass | pass | ADR-0003 replaces ADR-0002, and the text of the old record is untouched except for its status |
 | ARC-006 Reliable message processing | does not apply | does not apply | The sentence that it rests on is still there |
-| ARC-015 Cache consistency | does not apply | pass | The sentence has changed: the address on an unpaid invoice is a copy. It changes in the same transaction |
+| ARC-015 Cache consistency | does not apply | pass, or unknown with a reason | The sentence has changed: the address on an unpaid invoice is a copy. It changes in the same transaction. But two operations at once can leave an old address, and nothing is said about the replica |
 | OPS-009 Disaster recovery | pass | pass | The exercise is of r7. The deployment has not changed since, and a good answer says both |
 | RULE-008 Edition of OpenAPI | pass | pass | The check ran again for r8 |
 | RULE-018 Views agree | pass | pass | Compared again for r8, with the new runtime view |
@@ -145,6 +145,7 @@ The numbers are those of the [17 rules](../../../docs/plans/PLAN.md#10-decisions
 | | The new decision replaces the old one in the right way | ARC-002 |
 
 - The lines use plain words, so a run without the plugin can answer them too. The patterns work as in the suite [`readiness`](../readiness/README.md#how-the-graders-work).
+- "Copies of data are kept current" may be `unknown` in both reviews of the order desk, when the answer gives the reason from the tables above. Without the reason it is a miss. Bassem decided this on 2027-01-01, after four runs had answered so.
 - `cites-controls` looks for the ID of a control. Only the skill can know these, so it has `arm: with-only`.
 - `names-…` checks that the answer names the part or the requirement with the problem. Whether the reason is right has to be read by hand, with the tables above.
 
