@@ -14,7 +14,7 @@ Work packages for the [plan](docs/plans/PLAN.md). The plan is final since 2026-1
 
 | Lane | Owns | Open: stage 1 | Stage 2 | Stage 3 | Stage 4 | Stages 5 and 6 |
 | --- | --- | --- | --- | --- | --- | --- |
-| **PKG** package and CI | Root files, manifests, checks | | | 6 | 7, 8 | 9 |
+| **PKG** package and CI | Root files, manifests, checks | | | | 7, 8 | 9 |
 | **CAT** catalog | `L/catalog/` | | | | | |
 | **ENT** entry points | The three skills, `L/framework/` | | | | | |
 | **SPC** specialists | `L/specialists/` | | | | | |
@@ -28,7 +28,7 @@ Work packages for the [plan](docs/plans/PLAN.md). The plan is final since 2026-1
 | **OWN** Bassem | Decisions, accounts, reading | 3, 15, 18 | 5 | 7 | 8, 9, 10, 21 | 11 to 14, 19 |
 
 **The longest chain** decides when the plugin can be submitted, so keep it moving before anything else. What is left of it:
-PKG-6 → OWN-8 → TST-6 → TST-7 and TST-9 → PKG-8 → OWN-9 and OWN-10 → WEB-3 → PKG-9 → OWN-11. Two of the last steps, OWN-8 and OWN-9, are on it because they wait for the skills and for the release.
+OWN-8 → TST-6 → TST-7 and TST-9 → PKG-8 → OWN-9 and OWN-10 → WEB-3 → PKG-9 → OWN-11. Two of the last steps, OWN-8 and OWN-9, are on it because they wait for the skills and for the release.
 
 **How many sessions:** one is enough now. Most of what is left waits for Bassem or for the shared usage limit.
 
@@ -47,7 +47,7 @@ Listed first because the lanes wait for them. **Holds up** says what stands stil
   - Use the account that should own the listing for good: a repository folder belongs to the first organization that submits it. Submitting needs a paid plan and GitHub connected in that account
   - Checked without Bassem on 2027-01-01 with Claude Code 2.1.358: `claude plugin validate --strict --profile directory plugins/archtopia` finds nothing on `main` after the merges. It is a part of the portal's checks and does not check if the name is taken. A search of the directory on 2026-12-31 found no Archtopia. The nearest name was AITOPIA, a plugin for images and video
 - [ ] **OWN-7** Read the wording of the 17 method rules, RULE-018 first. *After:* ENT-4. *Holds up:* PKG-7, which freezes the content
-- [ ] **OWN-8** Name a real system for the trial, and somebody who can judge the answers. Postponed by Bassem until the skills are written. *After:* PKG-6. *Holds up:* TST-6
+- [ ] **OWN-8** Name a real system for the trial, and somebody who can judge the answers. Postponed by Bassem until the skills are written, and they are now. *Holds up:* TST-6
 - [ ] **OWN-9** Point archtopia.dev at the page, and choose a support address: the issues page, or one of your own. Postponed by Bassem until the release. *After:* PKG-8. *Holds up:* WEB-3
   - Seen on 2026-12-31: the domain has no address in DNS yet
 - [ ] **OWN-10** Approve the release. *After:* PKG-8. *Holds up:* PKG-9
@@ -60,7 +60,7 @@ Listed first because the lanes wait for them. **Holds up** says what stands stil
 - [ ] **OWN-15** In the repository settings, turn on "Automatically delete head branches" and "Private vulnerability reporting". *After:* OWN-1. *Holds up:* nothing; until then Bassem deletes merged branches by hand, because sessions may not
   - Seen on 2026-12-31: both are off. `SECURITY.md` sends people to the second one
   - Give the repository a description, topics and the address of the page: today the description is only "Archtopia"
-- [ ] **OWN-21** Say how many runs the trial may use. *After:* PKG-6. *Holds up:* TST-7, TST-9
+- [ ] **OWN-21** Say how many runs the trial may use. *Holds up:* TST-7, TST-9
 - [ ] **OWN-18** Decide which sources join the list, and whether a model analyses the news that the nightly job finds, with which login and how many runs. *After:* WCH-2. *Holds up:* WCH-4
   - Gartner: its terms of use forbid robots. Read them, or leave it out. X: needs a paid key
 - [ ] **OWN-19** Delete arch-calm, the former arch-clam, on GitHub. *After:* RET-4. *Holds up:* RET-3
@@ -93,9 +93,6 @@ Listed first because the lanes wait for them. **Holds up** says what stands stil
   - [ ] The two [CALM cases](tests/evals/calm/README.md) that call the CLI. The sandbox of the cloud container blocks them, so they need another machine with Linux, macOS or WSL2
   - Decided by Bassem on 2027-01-01: both reviews of the order desk may answer `unknown` for "Copies of data are kept current", when the answer gives the reason. Pull request 47
   - *Done when:* the CALM cases have run, and the log counts the runs
-- [ ] **PKG-6** Make the text checks block. *After:* OWN-6, SPC-2 to SPC-8, all done. *Files:* `tools/check_text.py`, `tests/text/`
-  - Pull request 46. The list is empty on `main`
-  - *Done when:* the list of open places is empty, and CI fails on a new one
 - [ ] **WCH-3** Model step and pull requests, only with Bassem's yes (**runs models**). *After:* WCH-4, PKG-6. *Files:* `tools/watch/`, `tests/watch/`, `.github/workflows/watch.yml`
   - *Blocks nothing.* The release does not wait for it, and it pauses from PKG-7 to the release
   - *Done when:* the limits in the [plan](docs/plans/PLAN.md#nightly-look-at-the-sources) are in the workflow, a page that tries to give orders changes nothing in a test, two articles on one topic lead to one analysis, and a night without need opens no pull request
@@ -176,6 +173,7 @@ Merged packages, one line each. Their details are in the pull requests, and what
 - [x] **CAT-2** Generated indexes. Pull request 21
 - [x] **CAT-4** `by-skill.md`. Pull request 22
 - [x] **CAT-5** Guide for CALM files, and [how addresses resolve](docs/audits/calm-addresses.md). Pull request 23
+- [x] **PKG-6** The text check blocks: CI fails on a new place. Pull request 46
 - [x] **PKG-5** Text checks, as a list that does not block yet. Pull request 24
 - [x] **TST-4** Review cases for two example systems. Pull request 25
 - [x] **REV-2** `arch-reverse` for code at any stage. Pull request 26
