@@ -60,6 +60,21 @@ It does not create a second lifecycle orchestration engine.
 `arch-reverse` independently recovers technical observations from source code.
 Never present a stakeholder's claim as observed implementation behavior.
 
+## Topics from the catalog
+
+The catalog is a list of topics, not a list of questions.
+
+1. Read `../../catalog/by-skill.md`, the row `arch-interview`. It says what to load.
+2. Use it to find topics that the interviewee did not mention, such as recovery or secrets.
+   Ask only about those that matter for the scope.
+3. Ask in the words of the interviewee. Do not read a requirement out as a question, and do not ask for an ID.
+4. Note the ID next to the answer only when the answer clearly concerns that control.
+   An answer is a statement of the respondent. It is not evidence for `pass`.
+5. In governance mode, a control is a proposal for a rule. It becomes one only when the authority adopts it.
+6. Never make up an ID.
+
+If the catalog is missing, go on with this file and say that nothing was looked up.
+
 ## Examples
 
 - Interview a solution architect and produce a scoped architecture description.
