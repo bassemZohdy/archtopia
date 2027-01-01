@@ -279,7 +279,7 @@ Worked out on 2026-12-31 from the cases that exist and the rules above. These ar
 | Step | What runs | Runs |
 | --- | --- | --- |
 | 1. Descriptions and move. **Allowed on 2026-12-31:** 50 on Sonnet, two batches of 25 with a pause for the limit of the Pro plan, a report after each ([log](../audits/runs.md)) | ENT-1: the 32 cases of `choice` once. Smoke for the merges of ENT-1, CAT-1, ENT-2, CAT-2 and CAT-4: 15 | 47, so ask for 50 |
-| 2. Content | SPC-1 to SPC-8 with smoke and the cases of their areas: 63. The three entry points, reverse engineering, CALM and the count comparison: 41 | 104, so ask for 130 to have some for repeats |
+| 2. Content. **Allowed on 2027-01-01:** up to 130 on Sonnet ([log](../audits/runs.md)) | SPC-1 to SPC-8 with smoke and the cases of their areas: 63. The three entry points, reverse engineering, CALM and the count comparison: 41 | 104, so ask for 130 to have some for repeats |
 | 3. Trial | TST-7: about 88 cases with and without the plugin: 176. The small model on smoke and `choice`: 35. TST-9 and the smoke of PKG-7: 6. Repeats where the two differ or fail, if that is 20 cases: 80 | About 300 |
 | After fixes | PKG-8 runs the corrected cases again | Unknown before the trial |
 

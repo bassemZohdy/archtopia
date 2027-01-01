@@ -25,7 +25,7 @@ Work packages for the [plan](docs/plans/PLAN.md). The plan is final since 2026-1
 | **WCH** nightly look at the sources, blocks nothing | `tools/watch/`, `tests/watch/` | 2, 4 | | 3 | | |
 | **WEB** page and listing | `site/`, `docs/listing.md` | | | | | 3 |
 | **RET** old repositories | arch-skills, arch-calm | | | | | 1, 2, 3, 4 |
-| **OWN** Bassem | Decisions, accounts, reading | 3, 15, 18 | 5 | 6, 7, 20 | 8, 9, 10, 21 | 11 to 14, 19 |
+| **OWN** Bassem | Decisions, accounts, reading | 3, 15, 18 | 5 | 6, 7 | 8, 9, 10, 21 | 11 to 14, 19 |
 
 **The longest chain** decides when the plugin can be submitted, so keep it moving before anything else. What is left of it:
 OWN-6 → SPC-2 to SPC-8 → PKG-6 → OWN-8 → TST-6 → TST-7 and TST-9 → PKG-8 → OWN-9 and OWN-10 → WEB-3 → PKG-9 → OWN-11. Two of the last steps, OWN-8 and OWN-9, are on it because they wait for the skills and for the release.
@@ -61,8 +61,6 @@ Listed first because the lanes wait for them. **Holds up** says what stands stil
 - [ ] **OWN-15** In the repository settings, turn on "Automatically delete head branches" and "Private vulnerability reporting". *After:* OWN-1. *Holds up:* nothing; until then Bassem deletes merged branches by hand, because sessions may not
   - Seen on 2026-12-31: both are off. `SECURITY.md` sends people to the second one
   - Give the repository a description, topics and the address of the page: today the description is only "Archtopia"
-- [ ] **OWN-20** Say how many runs may follow for step 2, the content. *After:* CAT-2, CAT-4, ENT-2. *Holds up:* TST-12, TST-5, REV-3
-  - The [estimate](docs/plans/PLAN.md#runs-until-the-release) is about 130. The reports of step 1 correct it
 - [ ] **OWN-21** Say how many runs the trial may use. *After:* PKG-6. *Holds up:* TST-7, TST-9
 - [ ] **OWN-18** Decide which sources join the list, and whether a model analyses the news that the nightly job finds, with which login and how many runs. *After:* WCH-2. *Holds up:* WCH-4
   - Gartner: its terms of use forbid robots. Read them, or leave it out. X: needs a paid key
@@ -189,6 +187,7 @@ Merged packages, one line each. Their details are in the pull requests, and what
 - [x] **OWN-1** The plan is confirmed as final
 - [x] **OWN-2** The usage trial is allowed
 - [x] **OWN-16** 50 runs on Sonnet for step 1, the descriptions and the move, in two batches of 25 with a pause between them and a report after each (2026-12-31)
+- [x] **OWN-20** Up to 130 runs on Sonnet for step 2, the content (2027-01-01)
 - [x] **OWN-17** Release without a test in Codex, and say so in the release notes. TST-8 is dropped with it (2026-12-31)
 - [x] **ENT-1** Descriptions: existing code at every stage, and threat models. All 32 cases of `choice` passed on Sonnet ([log](docs/audits/runs.md)). Pull request 17
 - [x] **CAT-1** Catalog of arch-calm imported. Pull request 18
