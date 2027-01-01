@@ -13,6 +13,24 @@ For a DAP invocation, read `../../framework/contribution-contract.md`. Keep stan
 within their requested scope. Use `assets/review-template.md` and record domain-expert confirmation, context/invariant IDs, owning teams, cross-context dependencies and invariant verification.
 Return evidence-linked proposals and VER plans, not invented approvals or delivery proof.
 
+## Controls from the catalog
+
+The catalog holds controls with an ID, a requirement, checks and a source.
+Use them for a design and for a review, so that the advice can be checked.
+
+1. Read `../../catalog/by-skill.md`, the row `arch-ddd`. It names the groups and says how many to load.
+2. Pick the groups from the bounded contexts, the invariants and the owners of this task, not from habit.
+3. Open the index of each group. Name the ID, the requirement and what the evidence shows.
+4. In a design, tie each control to an invariant or to a context. In a review, give one of the
+   four answers `pass`, `fail`, `unknown` or `does not apply`. No evidence means `unknown`, not `fail`.
+5. Where the index says "own rule", say that the control is a rule of this library and not an outside standard.
+6. When no control fits, write the finding without an ID. Never make up an ID.
+
+The same row names patterns. A pattern is a choice, not a duty. A bounded context alone is no reason for a structure pattern.
+When one fits, name its ID, its cost and what has to be verified beyond the diagram.
+
+If the catalog is missing, go on with this file and say that no control was looked up.
+
 ## Workflow
 
 ```
@@ -26,7 +44,9 @@ Return evidence-linked proposals and VER plans, not invented approvals or delive
 
 ## Step 1: Ubiquitous Language
 
-Create shared language between developers and domain experts.
+Create shared language between developers and domain experts. Use the same terms in
+code, documents and conversations, avoid technical jargon for business concepts, and
+keep the terms in a glossary.
 
 | Term | Definition | Example |
 |------|------------|---------|
@@ -119,11 +139,11 @@ with arch-data; test the invariant under competing commands.
 ```python
 class OrderRepository:
     def find_by_id(self, order_id) -> Order:
-        # Load aggregate from store
+        # Load aggregate and its concurrency version from store
         raise NotImplementedError
     
     def save(self, order: Order):
-        # Persist aggregate changes
+        # Persist aggregate changes with concurrency control
         raise NotImplementedError
 ```
 
@@ -148,6 +168,8 @@ class PricingService:
 4. **Implementation** — Design aggregates and flows
 
 ### Event Storming Notation
+
+The colors differ between sources. Agree on a legend before the workshop starts.
 
 | Color | Meaning |
 |-------|---------|
@@ -181,9 +203,8 @@ class PricingService:
 
 ## Further Reading
 
-- `references/ddd-deep-dive.md` — Domain-Driven Design Deep Dive
-- `references/strategic-design.md` — Strategic Design Reference
-- `references/tactical-patterns.md` — Tactical Design Reference
+Eric Evans, *Domain-Driven Design*, and Vaughn Vernon, *Implementing Domain-Driven Design*,
+are the sources of these patterns.
 
 ## Cross-skill handoff
 
