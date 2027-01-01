@@ -17,6 +17,7 @@ Lightweight DAR for reversible, low-risk, or time-boxed decisions. Use Formal Mo
 | **Decision Owner** | [Name/Role] |
 | **Reversibility** | Easily reversible / Hard to reverse |
 | **Deadline** | [Date] |
+| **Controls touched** | [IDs from the catalog, or "none looked up"] |
 
 ---
 
