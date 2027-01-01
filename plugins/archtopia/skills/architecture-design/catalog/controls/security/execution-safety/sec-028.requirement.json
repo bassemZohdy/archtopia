@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "sec-028.requirement.json",
+  "title": "Bounded execution",
+  "description": "Bound call duration, total attempts and workflow calls; never automatically repeat a write with an uncertain outcome.",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "https://calm.finos.org/release/1.4/meta/control-requirement.json"
+    }
+  ],
+  "properties": {
+    "control-id": {
+      "const": "SEC-028"
+    },
+    "name": {
+      "const": "Bounded execution"
+    },
+    "description": {
+      "const": "Bound call duration, total attempts and workflow calls; never automatically repeat a write with an uncertain outcome."
+    },
+    "owner": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Role accountable for the control in this scope."
+    },
+    "implementation": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "How and where the requirement is enforced."
+    },
+    "evidence": {
+      "type": "object",
+      "description": "References to reviewable evidence, not raw data.",
+      "properties": {
+        "termination": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Verify enforced timeouts for each call, bounded retries with controlled backoff, a cumulative call budget and a clear failure on exhaustion."
+        },
+        "write-safety": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Verify that ambiguous writes stop pending reconciliation without automatic replay."
+        }
+      },
+      "required": [
+        "termination",
+        "write-safety"
+      ],
+      "additionalProperties": false
+    },
+    "timeout-ms": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Maximum duration of a single call in milliseconds."
+    },
+    "max-attempts": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Maximum attempts per call including the initial attempt."
+    },
+    "max-calls": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Total call budget per request or workflow, including retries."
+    },
+    "$schema": {
+      "type": "string",
+      "format": "uri-reference"
+    }
+  },
+  "required": [
+    "control-id",
+    "name",
+    "description",
+    "owner",
+    "implementation",
+    "evidence",
+    "timeout-ms",
+    "max-attempts",
+    "max-calls"
+  ],
+  "additionalProperties": false
+}

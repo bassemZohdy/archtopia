@@ -1,4 +1,102 @@
 {
-  "title": "Placeholder for the layout test",
-  "description": "This is not an architecture. An example architecture will replace this file. LAYOUT-TEST: lunar-basket"
+  "$schema": "https://calm.finos.org/release/1.4/meta/calm.json",
+  "nodes": [
+    {
+      "unique-id": "application",
+      "node-type": "service",
+      "name": "Application",
+      "description": "Reads the cache first, falls back to the origin and populates or invalidates entries.",
+      "ownership": {
+        "team": "example-platform",
+        "capability": "catalog-read"
+      },
+      "capacity-target": {
+        "workload": "catalog-read",
+        "completions-per-second": 250,
+        "concurrency": 40,
+        "duration-minutes": 30
+      },
+      "availability-objective": {
+        "indicator-ref": "example:successful-reads",
+        "target-percent": 99.9,
+        "window-days": 30
+      },
+      "workload-identity": {
+        "principal-ref": "example:reader",
+        "issuer-ref": "example:issuer",
+        "credential-policy": "example:short-lived"
+      }
+    },
+    {
+      "unique-id": "cache",
+      "node-type": "database",
+      "name": "Cache",
+      "description": "Holds disposable copies with bounded staleness."
+    },
+    {
+      "unique-id": "origin",
+      "node-type": "database",
+      "name": "Origin",
+      "description": "Is the authoritative store for the records.",
+      "classification": {
+        "classification": "internal",
+        "handling-policy": "example:internal-handling"
+      },
+      "recovery-objective": {
+        "rto-minutes": 60,
+        "rpo-minutes": 5
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "unique-id": "application-to-cache",
+      "description": "Look up values and populate or invalidate cache entries",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "application"
+          },
+          "destination": {
+            "node": "cache"
+          }
+        }
+      }
+    },
+    {
+      "unique-id": "application-to-origin",
+      "description": "Fetch on a miss and persist changes to the authoritative store",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "application"
+          },
+          "destination": {
+            "node": "origin"
+          }
+        }
+      },
+      "contract": {
+        "contract-ref": "example:catalog-read",
+        "version": "1.0",
+        "compatibility": "backward"
+      },
+      "processing-purpose": {
+        "purpose": "Retrieve catalog records",
+        "authority-ref": "example:processing-policy",
+        "data-categories": [
+          "catalog-record"
+        ]
+      },
+      "latency-budget": {
+        "percentile": 95,
+        "limit-ms": 80,
+        "window-minutes": 15
+      },
+      "channel-protection": {
+        "transport-policy": "example:secure-channel",
+        "peer-verification": "mutual"
+      }
+    }
+  ]
 }

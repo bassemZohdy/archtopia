@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "sec-009.requirement.json",
+  "title": "Transaction confirmation",
+  "description": "Require explicit user confirmation immediately before creating, changing, submitting, cancelling or deleting business data.",
+  "$comment": "OWASP LLM06: https://genai.owasp.org/llmrisk/llm062025-excessive-agency/",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "https://calm.finos.org/release/1.4/meta/control-requirement.json"
+    }
+  ],
+  "properties": {
+    "control-id": {
+      "const": "SEC-009"
+    },
+    "name": {
+      "const": "Transaction confirmation"
+    },
+    "description": {
+      "const": "Require explicit user confirmation immediately before creating, changing, submitting, cancelling or deleting business data."
+    },
+    "owner": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Role accountable for the control in this scope."
+    },
+    "implementation": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "How and where the requirement is enforced."
+    },
+    "evidence": {
+      "type": "object",
+      "description": "References to reviewable evidence, not raw data.",
+      "properties": {
+        "preview": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Verify that the user sees the target, action and material parameters before confirming."
+        },
+        "binding": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Confirm that execution requires a single-use confirmation bound to the user and exact operation; changed inputs require fresh confirmation."
+        }
+      },
+      "required": [
+        "preview",
+        "binding"
+      ],
+      "additionalProperties": false
+    },
+    "$schema": {
+      "type": "string",
+      "format": "uri-reference"
+    }
+  },
+  "required": [
+    "control-id",
+    "name",
+    "description",
+    "owner",
+    "implementation",
+    "evidence"
+  ],
+  "additionalProperties": false
+}

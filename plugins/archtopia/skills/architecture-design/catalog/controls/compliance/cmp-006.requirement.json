@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "cmp-006.requirement.json",
+  "title": "Preservation holds",
+  "description": "Suspend routine disposal for records subject to a valid preservation order.",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "https://calm.finos.org/release/1.4/meta/control-requirement.json"
+    }
+  ],
+  "properties": {
+    "control-id": {
+      "const": "CMP-006"
+    },
+    "name": {
+      "const": "Preservation holds"
+    },
+    "description": {
+      "const": "Suspend routine disposal for records subject to a valid preservation order."
+    },
+    "owner": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Role accountable for the control in this scope."
+    },
+    "implementation": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "How and where the requirement is enforced."
+    },
+    "evidence": {
+      "type": "object",
+      "description": "References to reviewable evidence, not raw data.",
+      "properties": {
+        "hold": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Demonstrate that in-scope records survive expiry while unrelated records follow normal disposal rules."
+        },
+        "release": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Verify authorized release, checks for other holds and recalculation of disposal dates."
+        }
+      },
+      "required": [
+        "hold",
+        "release"
+      ],
+      "additionalProperties": false
+    },
+    "$schema": {
+      "type": "string",
+      "format": "uri-reference"
+    }
+  },
+  "required": [
+    "control-id",
+    "name",
+    "description",
+    "owner",
+    "implementation",
+    "evidence"
+  ],
+  "additionalProperties": false
+}

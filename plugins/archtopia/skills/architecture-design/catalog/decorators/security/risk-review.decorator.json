@@ -1,0 +1,20 @@
+{
+  "$schema": "../../standards/decorators/security/risk-review.decorator.standard.json",
+  "unique-id": "example-risk-review",
+  "type": "risk-review",
+  "target-type": [
+    "architecture"
+  ],
+  "target": [
+    "../examples/cache-aside.architecture.json"
+  ],
+  "applies-to": [
+    "application-to-origin"
+  ],
+  "data": {
+    "scenario": "Unauthorized access to source records",
+    "mitigation-ref": "example:peer-check",
+    "disposition": "open",
+    "owner-role": "service-owner"
+  }
+}

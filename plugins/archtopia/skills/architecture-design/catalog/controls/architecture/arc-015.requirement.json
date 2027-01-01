@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "arc-015.requirement.json",
+  "title": "Cache consistency",
+  "description": "Limit stale reads according to the consistency needs of each cached data class.",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "https://calm.finos.org/release/1.4/meta/control-requirement.json"
+    }
+  ],
+  "properties": {
+    "control-id": {
+      "const": "ARC-015"
+    },
+    "name": {
+      "const": "Cache consistency"
+    },
+    "description": {
+      "const": "Limit stale reads according to the consistency needs of each cached data class."
+    },
+    "owner": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Role accountable for the control in this scope."
+    },
+    "implementation": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "How and where the requirement is enforced."
+    },
+    "evidence": {
+      "type": "object",
+      "description": "References to reviewable evidence, not raw data.",
+      "properties": {
+        "policy": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Identify the source of truth, maximum staleness, invalidation triggers and data that must bypass caching."
+        },
+        "invalidation": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Change and delete source records and measure stale visibility across cache replicas, including delayed invalidation."
+        }
+      },
+      "required": [
+        "policy",
+        "invalidation"
+      ],
+      "additionalProperties": false
+    },
+    "$schema": {
+      "type": "string",
+      "format": "uri-reference"
+    }
+  },
+  "required": [
+    "control-id",
+    "name",
+    "description",
+    "owner",
+    "implementation",
+    "evidence"
+  ],
+  "additionalProperties": false,
+  "$comment": "Azure Cache-Aside: https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside"
+}

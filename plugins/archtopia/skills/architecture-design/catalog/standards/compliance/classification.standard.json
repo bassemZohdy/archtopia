@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "classification.standard.json",
+  "title": "STD-003 Classification",
+  "description": "Classify the most sensitive data processed and name its handling policy.",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "https://calm.finos.org/release/1.4/meta/core.json#/defs/node"
+    }
+  ],
+  "properties": {
+    "classification": {
+      "type": "object",
+      "properties": {
+        "classification": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "handling-policy": {
+          "type": "string",
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "classification",
+        "handling-policy"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "classification"
+  ]
+}

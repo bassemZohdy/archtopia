@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "sec-011.requirement.json",
+  "title": "Workload secret management",
+  "description": "Obtain credentials dynamically from an approved secret manager without embedding reusable privileged credentials in workers.",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "https://calm.finos.org/release/1.4/meta/control-requirement.json"
+    }
+  ],
+  "properties": {
+    "control-id": {
+      "const": "SEC-011"
+    },
+    "name": {
+      "const": "Workload secret management"
+    },
+    "description": {
+      "const": "Obtain credentials dynamically from an approved secret manager without embedding reusable privileged credentials in workers."
+    },
+    "owner": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Role accountable for the control in this scope."
+    },
+    "implementation": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "How and where the requirement is enforced."
+    },
+    "evidence": {
+      "type": "object",
+      "description": "References to reviewable evidence, not raw data.",
+      "properties": {
+        "credential-lifecycle": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Verify workload-scoped retrieval, expiry or rotation, and revocation without shared privileged credentials."
+        },
+        "exclusions": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Verify that prompts, code, static configuration, general caches, traces and logs contain no credentials."
+        }
+      },
+      "required": [
+        "credential-lifecycle",
+        "exclusions"
+      ],
+      "additionalProperties": false
+    },
+    "$schema": {
+      "type": "string",
+      "format": "uri-reference"
+    }
+  },
+  "required": [
+    "control-id",
+    "name",
+    "description",
+    "owner",
+    "implementation",
+    "evidence"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "provenance-record.decorator.standard.json",
+  "title": "DEC-010 Provenance record",
+  "description": "Attach references to artifact provenance and verification results.",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "https://calm.finos.org/release/1.4/meta/decorators.json#/defs/decorator"
+    }
+  ],
+  "properties": {
+    "unique-id": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "type": {
+      "const": "provenance-record"
+    },
+    "target-type": {
+      "const": [
+        "architecture"
+      ]
+    },
+    "target": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "applies-to": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "data": {
+      "type": "object",
+      "properties": {
+        "artifact-ref": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "inventory-ref": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "attestation-ref": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "verification": {
+          "enum": [
+            "pending",
+            "verified",
+            "failed"
+          ]
+        }
+      },
+      "required": [
+        "artifact-ref",
+        "inventory-ref",
+        "attestation-ref",
+        "verification"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "unique-id",
+    "type",
+    "target-type",
+    "target",
+    "applies-to",
+    "data"
+  ]
+}

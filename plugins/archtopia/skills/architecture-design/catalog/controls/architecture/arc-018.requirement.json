@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "arc-018.requirement.json",
+  "title": "Persistent schema evolution",
+  "description": "Change stored data structures without breaking software versions that run at the same time.",
+  "$comment": "Parallel change: https://martinfowler.com/bliki/ParallelChange.html",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "https://calm.finos.org/release/1.4/meta/control-requirement.json"
+    }
+  ],
+  "properties": {
+    "control-id": {
+      "const": "ARC-018"
+    },
+    "name": {
+      "const": "Persistent schema evolution"
+    },
+    "description": {
+      "const": "Change stored data structures without breaking software versions that run at the same time."
+    },
+    "owner": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Role accountable for the control in this scope."
+    },
+    "implementation": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "How and where the requirement is enforced."
+    },
+    "evidence": {
+      "type": "object",
+      "description": "References to reviewable evidence, not raw data.",
+      "properties": {
+        "compatibility": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Verify that the previous and next releases can both read and write the store at every step of the change."
+        },
+        "migration": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Run the backfill on representative volumes, reconcile the results and confirm that no reader remains before removing the old structure."
+        }
+      },
+      "required": [
+        "compatibility",
+        "migration"
+      ],
+      "additionalProperties": false
+    },
+    "$schema": {
+      "type": "string",
+      "format": "uri-reference"
+    }
+  },
+  "required": [
+    "control-id",
+    "name",
+    "description",
+    "owner",
+    "implementation",
+    "evidence"
+  ],
+  "additionalProperties": false
+}

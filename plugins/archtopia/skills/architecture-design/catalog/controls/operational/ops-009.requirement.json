@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ops-009.requirement.json",
+  "title": "Disaster recovery",
+  "description": "Restore critical journeys within agreed recovery time and data loss limits.",
+  "$comment": "NIST CP-2: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "https://calm.finos.org/release/1.4/meta/control-requirement.json"
+    }
+  ],
+  "properties": {
+    "control-id": {
+      "const": "OPS-009"
+    },
+    "name": {
+      "const": "Disaster recovery"
+    },
+    "description": {
+      "const": "Restore critical journeys within agreed recovery time and data loss limits."
+    },
+    "owner": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Role accountable for the control in this scope."
+    },
+    "implementation": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "How and where the requirement is enforced."
+    },
+    "evidence": {
+      "type": "object",
+      "description": "References to reviewable evidence, not raw data.",
+      "properties": {
+        "objectives": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Map recovery time and recovery point targets to dependencies and restoration order."
+        },
+        "exercise": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Measure both targets during a disruption exercise covering failover, reconciliation and return to normal operation."
+        }
+      },
+      "required": [
+        "objectives",
+        "exercise"
+      ],
+      "additionalProperties": false
+    },
+    "$schema": {
+      "type": "string",
+      "format": "uri-reference"
+    }
+  },
+  "required": [
+    "control-id",
+    "name",
+    "description",
+    "owner",
+    "implementation",
+    "evidence"
+  ],
+  "additionalProperties": false
+}
