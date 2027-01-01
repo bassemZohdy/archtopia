@@ -92,7 +92,7 @@ Every gate stands for itself, whatever the score is. No score opens a gate.
 | Decisions | Every check of the decision coverage passes or is an accepted exclusion |
 | Documents | The same for the documents |
 | Reviews | Every required review is approved, and no question, exception or conflict blocks. See below |
-| Freshness | No assessed file has changed since the revision that was assessed |
+| Freshness | No assessed file has changed since the revision that was assessed. A record of changes in the baseline that says so is the evidence for it, unless something contradicts it. Without any such record it is unknown |
 | Countable | Each of the four dimensions has a score |
 
 - **Not met:** the baseline shows that a condition is missing, such as a failed check, a decision without a record or a review that is pending.
