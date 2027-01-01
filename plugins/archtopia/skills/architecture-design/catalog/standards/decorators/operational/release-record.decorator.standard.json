@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "release-record.decorator.standard.json",
+  "title": "DEC-008 Release record",
+  "description": "Identify the running release and its rollback record for a specific environment.",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "https://calm.finos.org/release/1.4/meta/decorators.json#/defs/decorator"
+    }
+  ],
+  "properties": {
+    "unique-id": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "type": {
+      "const": "release-record"
+    },
+    "target-type": {
+      "const": [
+        "architecture"
+      ]
+    },
+    "target": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "applies-to": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "data": {
+      "type": "object",
+      "properties": {
+        "environment": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "artifact-ref": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "change-ref": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "rollback-ref": {
+          "type": "string",
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "environment",
+        "artifact-ref",
+        "change-ref",
+        "rollback-ref"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "unique-id",
+    "type",
+    "target-type",
+    "target",
+    "applies-to",
+    "data"
+  ]
+}

@@ -1,0 +1,232 @@
+{
+  "$schema": "https://calm.finos.org/release/1.4/meta/calm.json",
+  "$id": "strangler-fig.pattern.json",
+  "title": "PAT-007 Strangler Fig",
+  "description": "Replace a legacy capability incrementally behind a stable entry point.",
+  "type": "object",
+  "properties": {
+    "nodes": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "prefixItems": [
+        {
+          "$ref": "https://calm.finos.org/release/1.4/meta/core.json#/defs/node",
+          "type": "object",
+          "properties": {
+            "unique-id": {
+              "const": "client"
+            },
+            "node-type": {
+              "const": "service"
+            },
+            "name": {
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Client"
+            },
+            "description": {
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Uses the stable entry point throughout the migration."
+            }
+          },
+          "required": [
+            "unique-id",
+            "node-type",
+            "name",
+            "description"
+          ]
+        },
+        {
+          "$ref": "https://calm.finos.org/release/1.4/meta/core.json#/defs/node",
+          "type": "object",
+          "properties": {
+            "unique-id": {
+              "const": "facade"
+            },
+            "node-type": {
+              "const": "service"
+            },
+            "name": {
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Facade"
+            },
+            "description": {
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Routes each capability to the implementation that currently owns it."
+            }
+          },
+          "required": [
+            "unique-id",
+            "node-type",
+            "name",
+            "description"
+          ]
+        },
+        {
+          "$ref": "https://calm.finos.org/release/1.4/meta/core.json#/defs/node",
+          "type": "object",
+          "properties": {
+            "unique-id": {
+              "const": "legacy"
+            },
+            "node-type": {
+              "const": "system"
+            },
+            "name": {
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Legacy"
+            },
+            "description": {
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Serves capabilities that have not migrated yet and shrinks to retirement."
+            }
+          },
+          "required": [
+            "unique-id",
+            "node-type",
+            "name",
+            "description"
+          ]
+        },
+        {
+          "$ref": "https://calm.finos.org/release/1.4/meta/core.json#/defs/node",
+          "type": "object",
+          "properties": {
+            "unique-id": {
+              "const": "replacement"
+            },
+            "node-type": {
+              "const": "system"
+            },
+            "name": {
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Replacement"
+            },
+            "description": {
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Serves migrated capabilities and owns their data."
+            }
+          },
+          "required": [
+            "unique-id",
+            "node-type",
+            "name",
+            "description"
+          ]
+        }
+      ]
+    },
+    "relationships": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "prefixItems": [
+        {
+          "$ref": "https://calm.finos.org/release/1.4/meta/core.json#/defs/relationship",
+          "type": "object",
+          "properties": {
+            "unique-id": {
+              "const": "client-to-facade"
+            },
+            "description": {
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Use the stable entry point"
+            },
+            "relationship-type": {
+              "const": {
+                "connects": {
+                  "source": {
+                    "node": "client"
+                  },
+                  "destination": {
+                    "node": "facade"
+                  }
+                }
+              }
+            }
+          },
+          "required": [
+            "unique-id",
+            "description",
+            "relationship-type"
+          ]
+        },
+        {
+          "$ref": "https://calm.finos.org/release/1.4/meta/core.json#/defs/relationship",
+          "type": "object",
+          "properties": {
+            "unique-id": {
+              "const": "facade-to-legacy"
+            },
+            "description": {
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Route remaining capabilities"
+            },
+            "relationship-type": {
+              "const": {
+                "connects": {
+                  "source": {
+                    "node": "facade"
+                  },
+                  "destination": {
+                    "node": "legacy"
+                  }
+                }
+              }
+            }
+          },
+          "required": [
+            "unique-id",
+            "description",
+            "relationship-type"
+          ]
+        },
+        {
+          "$ref": "https://calm.finos.org/release/1.4/meta/core.json#/defs/relationship",
+          "type": "object",
+          "properties": {
+            "unique-id": {
+              "const": "facade-to-replacement"
+            },
+            "description": {
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Route migrated capabilities"
+            },
+            "relationship-type": {
+              "const": {
+                "connects": {
+                  "source": {
+                    "node": "facade"
+                  },
+                  "destination": {
+                    "node": "replacement"
+                  }
+                }
+              }
+            }
+          },
+          "required": [
+            "unique-id",
+            "description",
+            "relationship-type"
+          ]
+        }
+      ]
+    }
+  },
+  "required": [
+    "nodes",
+    "relationships"
+  ]
+}

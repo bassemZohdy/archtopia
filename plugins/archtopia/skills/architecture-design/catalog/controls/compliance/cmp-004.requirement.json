@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "cmp-004.requirement.json",
+  "title": "Third-party assurance",
+  "description": "Review external processors and transfers before sharing regulated data.",
+  "$comment": "NIST SA-9: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "https://calm.finos.org/release/1.4/meta/control-requirement.json"
+    }
+  ],
+  "properties": {
+    "control-id": {
+      "const": "CMP-004"
+    },
+    "name": {
+      "const": "Third-party assurance"
+    },
+    "description": {
+      "const": "Review external processors and transfers before sharing regulated data."
+    },
+    "owner": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Role accountable for the control in this scope."
+    },
+    "implementation": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "How and where the requirement is enforced."
+    },
+    "evidence": {
+      "type": "object",
+      "description": "References to reviewable evidence, not raw data.",
+      "properties": {
+        "inventory": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Trace transfers to recipients, subprocessors, locations and data classes."
+        },
+        "approval": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Check agreements and required safeguards before activation and after material changes."
+        }
+      },
+      "required": [
+        "inventory",
+        "approval"
+      ],
+      "additionalProperties": false
+    },
+    "$schema": {
+      "type": "string",
+      "format": "uri-reference"
+    }
+  },
+  "required": [
+    "control-id",
+    "name",
+    "description",
+    "owner",
+    "implementation",
+    "evidence"
+  ],
+  "additionalProperties": false
+}

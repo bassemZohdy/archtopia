@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "sec-026.requirement.json",
+  "title": "Tool execution isolation",
+  "description": "Run tools with only their declared filesystem, network and process permissions.",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "https://calm.finos.org/release/1.4/meta/control-requirement.json"
+    }
+  ],
+  "properties": {
+    "control-id": {
+      "const": "SEC-026"
+    },
+    "name": {
+      "const": "Tool execution isolation"
+    },
+    "description": {
+      "const": "Run tools with only their declared filesystem, network and process permissions."
+    },
+    "owner": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Role accountable for the control in this scope."
+    },
+    "implementation": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "How and where the requirement is enforced."
+    },
+    "evidence": {
+      "type": "object",
+      "description": "References to reviewable evidence, not raw data.",
+      "properties": {
+        "boundary": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Compare effective runtime permissions with the approved resources and destinations for each tool."
+        },
+        "containment": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Verify that a tool cannot access another tool's private state, modify enforcement policy or reach undeclared destinations."
+        }
+      },
+      "required": [
+        "boundary",
+        "containment"
+      ],
+      "additionalProperties": false
+    },
+    "$schema": {
+      "type": "string",
+      "format": "uri-reference"
+    }
+  },
+  "required": [
+    "control-id",
+    "name",
+    "description",
+    "owner",
+    "implementation",
+    "evidence"
+  ],
+  "additionalProperties": false,
+  "$comment": "Agents: https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html; NIST AC-6, SC-7: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+}

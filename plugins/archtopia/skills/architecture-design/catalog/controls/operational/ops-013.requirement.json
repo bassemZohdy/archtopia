@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ops-013.requirement.json",
+  "title": "Scheduled work continuity",
+  "description": "Account for every expected scheduled execution during interruptions and scheduler transitions.",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "https://calm.finos.org/release/1.4/meta/control-requirement.json"
+    }
+  ],
+  "properties": {
+    "control-id": {
+      "const": "OPS-013"
+    },
+    "name": {
+      "const": "Scheduled work continuity"
+    },
+    "description": {
+      "const": "Account for every expected scheduled execution during interruptions and scheduler transitions."
+    },
+    "owner": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Role accountable for the control in this scope."
+    },
+    "implementation": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "How and where the requirement is enforced."
+    },
+    "evidence": {
+      "type": "object",
+      "description": "References to reviewable evidence, not raw data.",
+      "properties": {
+        "schedule": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Define the schedule, time basis, execution identity and policies for missed or overlapping runs."
+        },
+        "failover": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Interrupt the scheduler around a due time and verify that runs are completed, rescheduled or explicitly skipped without unintended duplicate effects."
+        }
+      },
+      "required": [
+        "schedule",
+        "failover"
+      ],
+      "additionalProperties": false
+    },
+    "$schema": {
+      "type": "string",
+      "format": "uri-reference"
+    }
+  },
+  "required": [
+    "control-id",
+    "name",
+    "description",
+    "owner",
+    "implementation",
+    "evidence"
+  ],
+  "additionalProperties": false,
+  "$comment": "Google SRE: https://sre.google/sre-book/distributed-periodic-scheduling/"
+}

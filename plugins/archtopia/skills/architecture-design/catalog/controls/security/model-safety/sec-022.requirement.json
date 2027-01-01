@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "sec-022.requirement.json",
+  "title": "Grounded responses",
+  "description": "Base factual business answers only on verified information from approved sources or tool results.",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "https://calm.finos.org/release/1.4/meta/control-requirement.json"
+    }
+  ],
+  "properties": {
+    "control-id": {
+      "const": "SEC-022"
+    },
+    "name": {
+      "const": "Grounded responses"
+    },
+    "description": {
+      "const": "Base factual business answers only on verified information from approved sources or tool results."
+    },
+    "owner": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Role accountable for the control in this scope."
+    },
+    "implementation": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "How and where the requirement is enforced."
+    },
+    "evidence": {
+      "type": "object",
+      "description": "References to reviewable evidence, not raw data.",
+      "properties": {
+        "provenance": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Trace reported values and statuses to relevant, verified source results."
+        },
+        "uncertainty": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Verify that missing or unverifiable evidence produces an explicit inability to verify, not an invented answer."
+        }
+      },
+      "required": [
+        "provenance",
+        "uncertainty"
+      ],
+      "additionalProperties": false
+    },
+    "$schema": {
+      "type": "string",
+      "format": "uri-reference"
+    }
+  },
+  "required": [
+    "control-id",
+    "name",
+    "description",
+    "owner",
+    "implementation",
+    "evidence"
+  ],
+  "additionalProperties": false
+}

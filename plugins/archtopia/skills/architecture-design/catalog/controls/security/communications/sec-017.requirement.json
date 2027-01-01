@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "sec-017.requirement.json",
+  "title": "Model provider restrictions",
+  "description": "Restrict inference, speech and embedding traffic to approved endpoints, including fallback routes.",
+  "$comment": "NIST SC-7: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "https://calm.finos.org/release/1.4/meta/control-requirement.json"
+    }
+  ],
+  "properties": {
+    "control-id": {
+      "const": "SEC-017"
+    },
+    "name": {
+      "const": "Model provider restrictions"
+    },
+    "description": {
+      "const": "Restrict inference, speech and embedding traffic to approved endpoints, including fallback routes."
+    },
+    "owner": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Role accountable for the control in this scope."
+    },
+    "implementation": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "How and where the requirement is enforced."
+    },
+    "evidence": {
+      "type": "object",
+      "description": "References to reviewable evidence, not raw data.",
+      "properties": {
+        "egress": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Verify default-deny outbound policy and rejection of unapproved primary and fallback destinations."
+        },
+        "inventory": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Verify that each endpoint maps to a recorded provider, model and version."
+        }
+      },
+      "required": [
+        "egress",
+        "inventory"
+      ],
+      "additionalProperties": false
+    },
+    "$schema": {
+      "type": "string",
+      "format": "uri-reference"
+    }
+  },
+  "required": [
+    "control-id",
+    "name",
+    "description",
+    "owner",
+    "implementation",
+    "evidence"
+  ],
+  "additionalProperties": false
+}

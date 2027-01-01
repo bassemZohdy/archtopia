@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "benchmark.decorator.standard.json",
+  "title": "DEC-005 Benchmark",
+  "description": "Record measured throughput and percentile latency for a flow.",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "https://calm.finos.org/release/1.4/meta/decorators.json#/defs/decorator"
+    }
+  ],
+  "properties": {
+    "unique-id": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "type": {
+      "const": "benchmark"
+    },
+    "target-type": {
+      "const": [
+        "flow"
+      ]
+    },
+    "target": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "applies-to": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "data": {
+      "type": "object",
+      "properties": {
+        "run-ref": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "percentile": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 100
+        },
+        "latency-ms": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "completions-per-second": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "duration-minutes": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "run-ref",
+        "percentile",
+        "latency-ms",
+        "completions-per-second",
+        "duration-minutes"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "unique-id",
+    "type",
+    "target-type",
+    "target",
+    "applies-to",
+    "data"
+  ]
+}

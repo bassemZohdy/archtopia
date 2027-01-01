@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "exception-request.decorator.standard.json",
+  "title": "DEC-004 Exception request",
+  "description": "Track a time-bounded request for deviation, not approval.",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "https://calm.finos.org/release/1.4/meta/decorators.json#/defs/decorator"
+    }
+  ],
+  "properties": {
+    "unique-id": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "type": {
+      "const": "exception-request"
+    },
+    "target-type": {
+      "const": [
+        "architecture"
+      ]
+    },
+    "target": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "applies-to": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "data": {
+      "type": "object",
+      "properties": {
+        "control-id": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "request-ref": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "owner-role": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "expires-on": {
+          "type": "string",
+          "format": "date"
+        },
+        "compensating-measure": {
+          "type": "string",
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "control-id",
+        "request-ref",
+        "owner-role",
+        "expires-on",
+        "compensating-measure"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "unique-id",
+    "type",
+    "target-type",
+    "target",
+    "applies-to",
+    "data"
+  ]
+}

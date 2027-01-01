@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "arc-009.requirement.json",
+  "title": "Architecture conformance",
+  "description": "Keep architecture records consistent with deployed topology and data flows.",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "https://calm.finos.org/release/1.4/meta/control-requirement.json"
+    }
+  ],
+  "properties": {
+    "control-id": {
+      "const": "ARC-009"
+    },
+    "name": {
+      "const": "Architecture conformance"
+    },
+    "description": {
+      "const": "Keep architecture records consistent with deployed topology and data flows."
+    },
+    "owner": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Role accountable for the control in this scope."
+    },
+    "implementation": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "How and where the requirement is enforced."
+    },
+    "evidence": {
+      "type": "object",
+      "description": "References to reviewable evidence, not raw data.",
+      "properties": {
+        "comparison": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Compare deployed components, connections and trust boundaries with a versioned architecture snapshot."
+        },
+        "drift": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Trace each material difference to remediation or an approved design change."
+        }
+      },
+      "required": [
+        "comparison",
+        "drift"
+      ],
+      "additionalProperties": false
+    },
+    "$schema": {
+      "type": "string",
+      "format": "uri-reference"
+    }
+  },
+  "required": [
+    "control-id",
+    "name",
+    "description",
+    "owner",
+    "implementation",
+    "evidence"
+  ],
+  "additionalProperties": false
+}

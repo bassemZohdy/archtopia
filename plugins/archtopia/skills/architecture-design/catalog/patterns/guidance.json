@@ -1,0 +1,350 @@
+{
+  "groups": {
+    "structure": {
+      "title": "Application structure",
+      "decision": "How should I structure an application?",
+      "choose-differently-when": "Keep a simple in-process design if no independent boundary is justified."
+    },
+    "integration": {
+      "title": "Integration and evolution",
+      "decision": "How should clients reach capabilities?",
+      "choose-differently-when": "Direct calls are simpler for one stable API."
+    },
+    "messaging": {
+      "title": "Messaging",
+      "decision": "Who should process each item?",
+      "choose-differently-when": "Competing workers share a workload; subscribers each need their own copy."
+    },
+    "data": {
+      "title": "Data and consistency",
+      "decision": "What is the authoritative state?",
+      "choose-differently-when": "Start with one transactional store unless read scale, history or partitioning warrants more."
+    },
+    "resilience": {
+      "title": "Resilience and operations",
+      "decision": "How should failures be contained?",
+      "choose-differently-when": "A deadline and clear error may be enough for a noncritical dependency."
+    },
+    "ai": {
+      "title": "AI and agents",
+      "decision": "How should a model reach data and actions?",
+      "choose-differently-when": "A fixed workflow or ordinary search is easier to verify when the steps are known."
+    }
+  },
+  "patterns": {
+    "PAT-001": {
+      "cost": "Each tier adds a boundary; simple applications may not need separate hosts.",
+      "verify": "Check that the client cannot access the database directly.",
+      "controls": [
+        "ARC-003",
+        "SEC-043"
+      ],
+      "reference": {
+        "name": "FINOS",
+        "url": "https://calm.finos.org/core-concepts/patterns/"
+      }
+    },
+    "PAT-002": {
+      "cost": "Port definitions and adapters add maintenance. Logical roles need not be separate deployments.",
+      "verify": "Replace the storage adapter in a test; verify that the core owns the port and imports no concrete adapter.",
+      "controls": [
+        "ARC-003",
+        "ARC-009"
+      ],
+      "reference": {
+        "name": "AWS",
+        "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/hexagonal-architecture.html"
+      }
+    },
+    "PAT-003": {
+      "cost": "Intermediate formats and partial failures complicate retries.",
+      "verify": "Reprocess an interrupted batch and reconcile rejected and completed items.",
+      "controls": [
+        "ARC-004",
+        "ARC-006"
+      ],
+      "reference": {
+        "name": "Azure",
+        "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/pipes-and-filters"
+      }
+    },
+    "PAT-004": {
+      "cost": "Central routing adds latency and a shared failure point.",
+      "verify": "Verify route isolation and independent authorization at each backend.",
+      "controls": [
+        "SEC-003",
+        "ARC-004"
+      ],
+      "reference": {
+        "name": "Azure",
+        "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/gateway-routing"
+      }
+    },
+    "PAT-005": {
+      "cost": "The slowest dependency can dominate latency.",
+      "verify": "Delay one dependency and verify the specified deadline and partial-result policy.",
+      "controls": [
+        "PERF-001",
+        "OPS-007"
+      ],
+      "reference": {
+        "name": "Azure",
+        "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/gateway-aggregation"
+      }
+    },
+    "PAT-006": {
+      "cost": "Translation rules must evolve with both contracts.",
+      "verify": "Check unit conversions, unknown values and error mapping against agreed examples.",
+      "controls": [
+        "ARC-004",
+        "ARC-005"
+      ],
+      "reference": {
+        "name": "Azure",
+        "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/anti-corruption-layer"
+      }
+    },
+    "PAT-007": {
+      "cost": "Coexistence requires clear ownership and a retirement plan.",
+      "verify": "Switch one route back and reconcile writes before retiring the old implementation.",
+      "controls": [
+        "ARC-011",
+        "OPS-004"
+      ],
+      "reference": {
+        "name": "Azure",
+        "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/strangler-fig"
+      }
+    },
+    "PAT-008": {
+      "cost": "Status storage, expiration and polling add load.",
+      "verify": "Follow an accepted operation to success, failure and expiry; acceptance alone is not success.",
+      "controls": [
+        "ARC-016",
+        "SEC-010"
+      ],
+      "reference": {
+        "name": "Azure",
+        "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/asynchronous-request-reply"
+      }
+    },
+    "PAT-009": {
+      "cost": "A queue delays work; it cannot fix sustained undercapacity.",
+      "verify": "Pause consumption and measure admission behavior, oldest item age and drain time.",
+      "controls": [
+        "ARC-017",
+        "PERF-003"
+      ],
+      "reference": {
+        "name": "Azure",
+        "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/queue-based-load-leveling"
+      }
+    },
+    "PAT-010": {
+      "cost": "Completion order can change and redelivery is possible.",
+      "verify": "Stop a worker before acknowledgment and verify one business effect after redelivery.",
+      "controls": [
+        "ARC-006",
+        "OPS-008"
+      ],
+      "reference": {
+        "name": "Azure",
+        "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/competing-consumers"
+      }
+    },
+    "PAT-011": {
+      "cost": "Each subscriber needs its own delivery and recovery policy.",
+      "verify": "Stop one subscriber and verify the other progresses and the first can catch up.",
+      "controls": [
+        "ARC-004",
+        "ARC-006"
+      ],
+      "reference": {
+        "name": "Azure",
+        "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/publisher-subscriber"
+      }
+    },
+    "PAT-012": {
+      "cost": "A relay adds lag and may publish duplicates.",
+      "verify": "Stop the relay after commit, resume it and verify delivery; roll back another change and verify no event.",
+      "controls": [
+        "ARC-014",
+        "ARC-006"
+      ],
+      "reference": {
+        "name": "AWS",
+        "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html"
+      }
+    },
+    "PAT-013": {
+      "cost": "Intermediate states are visible; compensation cannot undo every effect.",
+      "verify": "Interrupt each step and verify compensation or a tracked manual resolution.",
+      "controls": [
+        "ARC-007",
+        "ARC-012"
+      ],
+      "reference": {
+        "name": "Azure",
+        "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/saga"
+      }
+    },
+    "PAT-014": {
+      "cost": "Cold starts and invalidation races can increase load or return stale data.",
+      "verify": "Change a record during a cache miss and measure stale visibility and origin load.",
+      "controls": [
+        "ARC-015",
+        "PERF-002"
+      ],
+      "reference": {
+        "name": "Azure",
+        "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside"
+      }
+    },
+    "PAT-015": {
+      "cost": "Projection delay complicates read-after-write behavior. Separate stores are not required by CQRS.",
+      "verify": "Rebuild the projection and compare results and lag with the authoritative store.",
+      "controls": [
+        "ARC-005",
+        "PERF-003"
+      ],
+      "reference": {
+        "name": "Azure",
+        "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/cqrs"
+      }
+    },
+    "PAT-016": {
+      "cost": "Event evolution, replay and deletion obligations complicate operations.",
+      "verify": "Replay old and new event versions without repeating external effects; compare reconstructed state.",
+      "controls": [
+        "ARC-005",
+        "SEC-013"
+      ],
+      "reference": {
+        "name": "Azure",
+        "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/event-sourcing"
+      }
+    },
+    "PAT-017": {
+      "cost": "Hot partitions and cross-shard operations complicate growth.",
+      "verify": "Measure skew and verify routing and record integrity during rebalancing.",
+      "controls": [
+        "PERF-006",
+        "ARC-005"
+      ],
+      "reference": {
+        "name": "Azure",
+        "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/sharding"
+      }
+    },
+    "PAT-018": {
+      "cost": "Thresholds can suppress useful requests; the breaker may be an in-process policy.",
+      "verify": "Exercise closed, open and half-open states and bound recovery probes.",
+      "controls": [
+        "OPS-007",
+        "SEC-028"
+      ],
+      "reference": {
+        "name": "Azure",
+        "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/circuit-breaker"
+      }
+    },
+    "PAT-019": {
+      "cost": "Dedicated pools can leave capacity idle.",
+      "verify": "Saturate one pool and measure throughput and wait time on the unaffected path.",
+      "controls": [
+        "OPS-007",
+        "PERF-005"
+      ],
+      "reference": {
+        "name": "Azure",
+        "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/bulkhead"
+      }
+    },
+    "PAT-020": {
+      "cost": "Deep checks can amplify outages or reveal sensitive details.",
+      "verify": "Disable a dependency and confirm traffic drains without a restart loop or diagnostic disclosure.",
+      "controls": [
+        "OPS-011",
+        "OPS-002"
+      ],
+      "reference": {
+        "name": "Azure",
+        "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/health-endpoint-monitoring"
+      }
+    },
+    "PAT-021": {
+      "cost": "Identity records need retention longer than the redelivery window; external effects are not covered by the local transaction.",
+      "verify": "Stop the consumer between commit and acknowledgment and verify one effect after redelivery.",
+      "controls": [
+        "ARC-006",
+        "ARC-012"
+      ],
+      "reference": {
+        "name": "Microservices.io",
+        "url": "https://microservices.io/patterns/communication-style/idempotent-consumer.html"
+      }
+    },
+    "PAT-022": {
+      "cost": "Payload expiry and message lifetime must agree; retrieval adds a call.",
+      "verify": "Deliver a message after payload expiry, and one to a consumer without store access; verify explicit failure in both cases.",
+      "controls": [
+        "ARC-017",
+        "SEC-014"
+      ],
+      "reference": {
+        "name": "Azure",
+        "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/claim-check"
+      }
+    },
+    "PAT-023": {
+      "cost": "Each backend is another deployment; shared logic can drift into copies.",
+      "verify": "Bypass each backend and verify that the shared service still enforces business rules and authorization.",
+      "controls": [
+        "SEC-003",
+        "PERF-010"
+      ],
+      "reference": {
+        "name": "Azure",
+        "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/backends-for-frontends"
+      }
+    },
+    "PAT-024": {
+      "cost": "Retrieval quality limits answer quality; copied permissions can become stale.",
+      "verify": "Revoke access to a source and verify that its fragments no longer reach the user; ask a question with no supporting content and verify a refusal.",
+      "controls": [
+        "SEC-023",
+        "SEC-024",
+        "SEC-022"
+      ],
+      "reference": {
+        "name": "Azure",
+        "url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/rag/rag-solution-design-and-evaluation-guide"
+      }
+    },
+    "PAT-025": {
+      "cost": "The gateway is a shared failure point; a fallback model can behave differently.",
+      "verify": "Disable the primary model and verify that fallback traffic stays within approved endpoints and budgets.",
+      "controls": [
+        "SEC-017",
+        "SEC-029"
+      ],
+      "reference": {
+        "name": "Azure",
+        "url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/azure-openai-gateway-guide"
+      }
+    },
+    "PAT-026": {
+      "cost": "Validation and confirmation add latency and policy upkeep.",
+      "verify": "Feed a tool result containing hostile instructions and verify that the gate denies the resulting call; time out a write and verify that it is not repeated.",
+      "controls": [
+        "SEC-007",
+        "SEC-009",
+        "SEC-019"
+      ],
+      "reference": {
+        "name": "OWASP",
+        "url": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/"
+      }
+    }
+  }
+}

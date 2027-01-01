@@ -1,0 +1,291 @@
+{
+  "$schema": "https://calm.finos.org/release/1.4/meta/calm.json",
+  "$id": "backends-for-frontends.pattern.json",
+  "title": "PAT-023 Backends for frontends",
+  "description": "Client types need different response shapes, release cycles or limits.",
+  "type": "object",
+  "properties": {
+    "nodes": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "prefixItems": [
+        {
+          "$ref": "https://calm.finos.org/release/1.4/meta/core.json#/defs/node",
+          "type": "object",
+          "properties": {
+            "unique-id": {
+              "const": "web-client"
+            },
+            "node-type": {
+              "const": "webclient"
+            },
+            "name": {
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Web client"
+            },
+            "description": {
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Uses only the backend built for web needs."
+            }
+          },
+          "required": [
+            "unique-id",
+            "node-type",
+            "name",
+            "description"
+          ]
+        },
+        {
+          "$ref": "https://calm.finos.org/release/1.4/meta/core.json#/defs/node",
+          "type": "object",
+          "properties": {
+            "unique-id": {
+              "const": "mobile-client"
+            },
+            "node-type": {
+              "const": "service"
+            },
+            "name": {
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Mobile client"
+            },
+            "description": {
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Uses only the backend built for mobile needs."
+            }
+          },
+          "required": [
+            "unique-id",
+            "node-type",
+            "name",
+            "description"
+          ]
+        },
+        {
+          "$ref": "https://calm.finos.org/release/1.4/meta/core.json#/defs/node",
+          "type": "object",
+          "properties": {
+            "unique-id": {
+              "const": "web-backend"
+            },
+            "node-type": {
+              "const": "service"
+            },
+            "name": {
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Web backend"
+            },
+            "description": {
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Shapes responses for the web client; contains no shared business rules."
+            }
+          },
+          "required": [
+            "unique-id",
+            "node-type",
+            "name",
+            "description"
+          ]
+        },
+        {
+          "$ref": "https://calm.finos.org/release/1.4/meta/core.json#/defs/node",
+          "type": "object",
+          "properties": {
+            "unique-id": {
+              "const": "mobile-backend"
+            },
+            "node-type": {
+              "const": "service"
+            },
+            "name": {
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Mobile backend"
+            },
+            "description": {
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Shapes responses for the mobile client; contains no shared business rules."
+            }
+          },
+          "required": [
+            "unique-id",
+            "node-type",
+            "name",
+            "description"
+          ]
+        },
+        {
+          "$ref": "https://calm.finos.org/release/1.4/meta/core.json#/defs/node",
+          "type": "object",
+          "properties": {
+            "unique-id": {
+              "const": "shared-service"
+            },
+            "node-type": {
+              "const": "service"
+            },
+            "name": {
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Shared service"
+            },
+            "description": {
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Owns the business rules and authorizes every request."
+            }
+          },
+          "required": [
+            "unique-id",
+            "node-type",
+            "name",
+            "description"
+          ]
+        }
+      ]
+    },
+    "relationships": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "prefixItems": [
+        {
+          "$ref": "https://calm.finos.org/release/1.4/meta/core.json#/defs/relationship",
+          "type": "object",
+          "properties": {
+            "unique-id": {
+              "const": "web-client-to-web-backend"
+            },
+            "description": {
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Request web-specific views"
+            },
+            "relationship-type": {
+              "const": {
+                "connects": {
+                  "source": {
+                    "node": "web-client"
+                  },
+                  "destination": {
+                    "node": "web-backend"
+                  }
+                }
+              }
+            }
+          },
+          "required": [
+            "unique-id",
+            "description",
+            "relationship-type"
+          ]
+        },
+        {
+          "$ref": "https://calm.finos.org/release/1.4/meta/core.json#/defs/relationship",
+          "type": "object",
+          "properties": {
+            "unique-id": {
+              "const": "mobile-client-to-mobile-backend"
+            },
+            "description": {
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Request mobile-specific views"
+            },
+            "relationship-type": {
+              "const": {
+                "connects": {
+                  "source": {
+                    "node": "mobile-client"
+                  },
+                  "destination": {
+                    "node": "mobile-backend"
+                  }
+                }
+              }
+            }
+          },
+          "required": [
+            "unique-id",
+            "description",
+            "relationship-type"
+          ]
+        },
+        {
+          "$ref": "https://calm.finos.org/release/1.4/meta/core.json#/defs/relationship",
+          "type": "object",
+          "properties": {
+            "unique-id": {
+              "const": "web-backend-to-shared-service"
+            },
+            "description": {
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Use shared business capabilities"
+            },
+            "relationship-type": {
+              "const": {
+                "connects": {
+                  "source": {
+                    "node": "web-backend"
+                  },
+                  "destination": {
+                    "node": "shared-service"
+                  }
+                }
+              }
+            }
+          },
+          "required": [
+            "unique-id",
+            "description",
+            "relationship-type"
+          ]
+        },
+        {
+          "$ref": "https://calm.finos.org/release/1.4/meta/core.json#/defs/relationship",
+          "type": "object",
+          "properties": {
+            "unique-id": {
+              "const": "mobile-backend-to-shared-service"
+            },
+            "description": {
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Use shared business capabilities"
+            },
+            "relationship-type": {
+              "const": {
+                "connects": {
+                  "source": {
+                    "node": "mobile-backend"
+                  },
+                  "destination": {
+                    "node": "shared-service"
+                  }
+                }
+              }
+            }
+          },
+          "required": [
+            "unique-id",
+            "description",
+            "relationship-type"
+          ]
+        }
+      ]
+    }
+  },
+  "required": [
+    "nodes",
+    "relationships"
+  ]
+}

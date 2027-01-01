@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "model-endpoint.standard.json",
+  "title": "STD-012 Model endpoint",
+  "description": "Identify the approved provider, model and version behind an inference endpoint.",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "https://calm.finos.org/release/1.4/meta/core.json#/defs/node"
+    }
+  ],
+  "properties": {
+    "model-endpoint": {
+      "type": "object",
+      "properties": {
+        "provider-ref": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "model": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "version": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "approval-ref": {
+          "type": "string",
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "provider-ref",
+        "model",
+        "version",
+        "approval-ref"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "model-endpoint"
+  ]
+}

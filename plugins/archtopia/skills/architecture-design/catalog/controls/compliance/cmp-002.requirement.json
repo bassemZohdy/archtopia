@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "cmp-002.requirement.json",
+  "title": "Data classification",
+  "description": "Apply handling rules based on the sensitivity and obligations of each data class.",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "https://calm.finos.org/release/1.4/meta/control-requirement.json"
+    }
+  ],
+  "properties": {
+    "control-id": {
+      "const": "CMP-002"
+    },
+    "name": {
+      "const": "Data classification"
+    },
+    "description": {
+      "const": "Apply handling rules based on the sensitivity and obligations of each data class."
+    },
+    "owner": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Role accountable for the control in this scope."
+    },
+    "implementation": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "How and where the requirement is enforced."
+    },
+    "evidence": {
+      "type": "object",
+      "description": "References to reviewable evidence, not raw data.",
+      "properties": {
+        "classification": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Verify ownership and classification for representative source and derived datasets."
+        },
+        "handling": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Trace classifications through exports, replicas and transformations and verify applicable restrictions."
+        }
+      },
+      "required": [
+        "classification",
+        "handling"
+      ],
+      "additionalProperties": false
+    },
+    "$schema": {
+      "type": "string",
+      "format": "uri-reference"
+    }
+  },
+  "required": [
+    "control-id",
+    "name",
+    "description",
+    "owner",
+    "implementation",
+    "evidence"
+  ],
+  "additionalProperties": false
+}

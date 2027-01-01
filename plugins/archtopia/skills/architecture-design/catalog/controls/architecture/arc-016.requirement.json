@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "arc-016.requirement.json",
+  "title": "Asynchronous operation status",
+  "description": "Give callers a reliable way to distinguish accepted work from completed, failed or expired work.",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "https://calm.finos.org/release/1.4/meta/control-requirement.json"
+    }
+  ],
+  "properties": {
+    "control-id": {
+      "const": "ARC-016"
+    },
+    "name": {
+      "const": "Asynchronous operation status"
+    },
+    "description": {
+      "const": "Give callers a reliable way to distinguish accepted work from completed, failed or expired work."
+    },
+    "owner": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Role accountable for the control in this scope."
+    },
+    "implementation": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "How and where the requirement is enforced."
+    },
+    "evidence": {
+      "type": "object",
+      "description": "References to reviewable evidence, not raw data.",
+      "properties": {
+        "contract": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Verify that acceptance returns a stable operation reference and defines status retrieval, polling limits and expiry."
+        },
+        "completion": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Follow representative successful and failed jobs through terminal states and confirm that expired results are not presented as success."
+        }
+      },
+      "required": [
+        "contract",
+        "completion"
+      ],
+      "additionalProperties": false
+    },
+    "$schema": {
+      "type": "string",
+      "format": "uri-reference"
+    }
+  },
+  "required": [
+    "control-id",
+    "name",
+    "description",
+    "owner",
+    "implementation",
+    "evidence"
+  ],
+  "additionalProperties": false,
+  "$comment": "Azure asynchronous request-reply: https://learn.microsoft.com/en-us/azure/architecture/patterns/asynchronous-request-reply"
+}

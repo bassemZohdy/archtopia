@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "sec-021.requirement.json",
+  "title": "Safe output handling",
+  "description": "Treat generated content as untrusted data at every rendering or execution boundary.",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "https://calm.finos.org/release/1.4/meta/control-requirement.json"
+    }
+  ],
+  "properties": {
+    "control-id": {
+      "const": "SEC-021"
+    },
+    "name": {
+      "const": "Safe output handling"
+    },
+    "description": {
+      "const": "Treat generated content as untrusted data at every rendering or execution boundary."
+    },
+    "owner": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Role accountable for the control in this scope."
+    },
+    "implementation": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "How and where the requirement is enforced."
+    },
+    "evidence": {
+      "type": "object",
+      "description": "References to reviewable evidence, not raw data.",
+      "properties": {
+        "rendering": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Verify context-specific encoding or sanitization so generated markup and links cannot execute active content without authorization."
+        },
+        "consumption": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Confirm downstream consumers reject malformed structured output and use parameterized interfaces rather than interpreting generated text as code or queries."
+        }
+      },
+      "required": [
+        "rendering",
+        "consumption"
+      ],
+      "additionalProperties": false
+    },
+    "$schema": {
+      "type": "string",
+      "format": "uri-reference"
+    }
+  },
+  "required": [
+    "control-id",
+    "name",
+    "description",
+    "owner",
+    "implementation",
+    "evidence"
+  ],
+  "additionalProperties": false,
+  "$comment": "Output: https://genai.owasp.org/llmrisk/llm052025-improper-output-handling/"
+}

@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "perf-001.requirement.json",
+  "title": "Response time",
+  "description": "Set and measure end-to-end latency objectives for critical journeys.",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "https://calm.finos.org/release/1.4/meta/control-requirement.json"
+    }
+  ],
+  "properties": {
+    "control-id": {
+      "const": "PERF-001"
+    },
+    "name": {
+      "const": "Response time"
+    },
+    "description": {
+      "const": "Set and measure end-to-end latency objectives for critical journeys."
+    },
+    "owner": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Role accountable for the control in this scope."
+    },
+    "implementation": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "How and where the requirement is enforced."
+    },
+    "evidence": {
+      "type": "object",
+      "description": "References to reviewable evidence, not raw data.",
+      "properties": {
+        "target": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Specify percentile, duration limit, measurement window and workload mix."
+        },
+        "results": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Compare measured percentiles with targets and report timeouts and errors separately."
+        }
+      },
+      "required": [
+        "target",
+        "results"
+      ],
+      "additionalProperties": false
+    },
+    "$schema": {
+      "type": "string",
+      "format": "uri-reference"
+    }
+  },
+  "required": [
+    "control-id",
+    "name",
+    "description",
+    "owner",
+    "implementation",
+    "evidence"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "latency-budget.standard.json",
+  "title": "STD-005 Latency budget",
+  "description": "Set a percentile latency target for a call and define the measurement window.",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "https://calm.finos.org/release/1.4/meta/core.json#/defs/relationship"
+    }
+  ],
+  "properties": {
+    "latency-budget": {
+      "type": "object",
+      "properties": {
+        "percentile": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 100
+        },
+        "limit-ms": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "window-minutes": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "percentile",
+        "limit-ms",
+        "window-minutes"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "latency-budget"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "$schema": "../../standards/decorators/security/provenance-record.decorator.standard.json",
+  "unique-id": "example-provenance-record",
+  "type": "provenance-record",
+  "target-type": [
+    "architecture"
+  ],
+  "target": [
+    "../examples/cache-aside.architecture.json"
+  ],
+  "applies-to": [
+    "application"
+  ],
+  "data": {
+    "artifact-ref": "example:build-42",
+    "inventory-ref": "example:inventory-42",
+    "attestation-ref": "example:attestation-42",
+    "verification": "pending"
+  }
+}
