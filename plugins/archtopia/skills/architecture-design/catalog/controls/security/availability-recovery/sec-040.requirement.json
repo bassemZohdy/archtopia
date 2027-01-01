@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "sec-040.requirement.json",
+  "title": "Backup and restoration",
+  "description": "Maintain protected recovery copies and demonstrate restoration within approved recovery targets.",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "https://calm.finos.org/release/1.4/meta/control-requirement.json"
+    }
+  ],
+  "properties": {
+    "control-id": {
+      "const": "SEC-040"
+    },
+    "name": {
+      "const": "Backup and restoration"
+    },
+    "description": {
+      "const": "Maintain protected recovery copies and demonstrate restoration within approved recovery targets."
+    },
+    "owner": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Role accountable for the control in this scope."
+    },
+    "implementation": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "How and where the requirement is enforced."
+    },
+    "evidence": {
+      "type": "object",
+      "description": "References to reviewable evidence, not raw data.",
+      "properties": {
+        "independence": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Verify that routine production credentials cannot alter or delete all recovery copies and that backup integrity is checked."
+        },
+        "restore": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Restore representative data and configuration in isolation; compare elapsed time and data loss with approved targets and verify access controls before return to service."
+        }
+      },
+      "required": [
+        "independence",
+        "restore"
+      ],
+      "additionalProperties": false
+    },
+    "$schema": {
+      "type": "string",
+      "format": "uri-reference"
+    }
+  },
+  "required": [
+    "control-id",
+    "name",
+    "description",
+    "owner",
+    "implementation",
+    "evidence"
+  ],
+  "additionalProperties": false,
+  "$comment": "NIST CP-9, CP-10: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+}

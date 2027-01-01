@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "sec-016.requirement.json",
+  "title": "Real-time communications security",
+  "description": "Restrict real-time services to necessary network paths and protect signaling, control and media.",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "https://calm.finos.org/release/1.4/meta/control-requirement.json"
+    }
+  ],
+  "properties": {
+    "control-id": {
+      "const": "SEC-016"
+    },
+    "name": {
+      "const": "Real-time communications security"
+    },
+    "description": {
+      "const": "Restrict real-time services to necessary network paths and protect signaling, control and media."
+    },
+    "owner": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Role accountable for the control in this scope."
+    },
+    "implementation": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "How and where the requirement is enforced."
+    },
+    "evidence": {
+      "type": "object",
+      "description": "References to reviewable evidence, not raw data.",
+      "properties": {
+        "transport": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Verify authenticated encrypted signaling and control using TLS and protected media using DTLS-SRTP for WebRTC or equivalent protection for other transports."
+        },
+        "access": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Check network restrictions, authenticated short-lived session-scoped tokens and mandatory administrative authentication."
+        }
+      },
+      "required": [
+        "transport",
+        "access"
+      ],
+      "additionalProperties": false
+    },
+    "$schema": {
+      "type": "string",
+      "format": "uri-reference"
+    }
+  },
+  "required": [
+    "control-id",
+    "name",
+    "description",
+    "owner",
+    "implementation",
+    "evidence"
+  ],
+  "additionalProperties": false
+}

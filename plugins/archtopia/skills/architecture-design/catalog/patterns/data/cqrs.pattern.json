@@ -1,0 +1,381 @@
+{
+  "$schema": "https://calm.finos.org/release/1.4/meta/calm.json",
+  "$id": "cqrs.pattern.json",
+  "title": "PAT-015 CQRS",
+  "description": "Commands and queries need different models. This variant projects to a separate read store.",
+  "type": "object",
+  "properties": {
+    "nodes": {
+      "type": "array",
+      "minItems": 6,
+      "maxItems": 6,
+      "prefixItems": [
+        {
+          "$ref": "https://calm.finos.org/release/1.4/meta/core.json#/defs/node",
+          "type": "object",
+          "properties": {
+            "unique-id": {
+              "const": "client"
+            },
+            "node-type": {
+              "const": "service"
+            },
+            "name": {
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Client"
+            },
+            "description": {
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Sends commands and queries through separate paths."
+            }
+          },
+          "required": [
+            "unique-id",
+            "node-type",
+            "name",
+            "description"
+          ]
+        },
+        {
+          "$ref": "https://calm.finos.org/release/1.4/meta/core.json#/defs/node",
+          "type": "object",
+          "properties": {
+            "unique-id": {
+              "const": "command-handler"
+            },
+            "node-type": {
+              "const": "service"
+            },
+            "name": {
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Command handler"
+            },
+            "description": {
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Validates commands and enforces business invariants."
+            }
+          },
+          "required": [
+            "unique-id",
+            "node-type",
+            "name",
+            "description"
+          ]
+        },
+        {
+          "$ref": "https://calm.finos.org/release/1.4/meta/core.json#/defs/node",
+          "type": "object",
+          "properties": {
+            "unique-id": {
+              "const": "write-store"
+            },
+            "node-type": {
+              "const": "database"
+            },
+            "name": {
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Write store"
+            },
+            "description": {
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Is the authoritative state."
+            }
+          },
+          "required": [
+            "unique-id",
+            "node-type",
+            "name",
+            "description"
+          ]
+        },
+        {
+          "$ref": "https://calm.finos.org/release/1.4/meta/core.json#/defs/node",
+          "type": "object",
+          "properties": {
+            "unique-id": {
+              "const": "projector"
+            },
+            "node-type": {
+              "const": "service"
+            },
+            "name": {
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Projector"
+            },
+            "description": {
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Derives the read model from committed changes and can rebuild it."
+            }
+          },
+          "required": [
+            "unique-id",
+            "node-type",
+            "name",
+            "description"
+          ]
+        },
+        {
+          "$ref": "https://calm.finos.org/release/1.4/meta/core.json#/defs/node",
+          "type": "object",
+          "properties": {
+            "unique-id": {
+              "const": "read-store"
+            },
+            "node-type": {
+              "const": "database"
+            },
+            "name": {
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Read store"
+            },
+            "description": {
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Holds a query-optimized, eventually consistent copy."
+            }
+          },
+          "required": [
+            "unique-id",
+            "node-type",
+            "name",
+            "description"
+          ]
+        },
+        {
+          "$ref": "https://calm.finos.org/release/1.4/meta/core.json#/defs/node",
+          "type": "object",
+          "properties": {
+            "unique-id": {
+              "const": "query-handler"
+            },
+            "node-type": {
+              "const": "service"
+            },
+            "name": {
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Query handler"
+            },
+            "description": {
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Serves views without changing state."
+            }
+          },
+          "required": [
+            "unique-id",
+            "node-type",
+            "name",
+            "description"
+          ]
+        }
+      ]
+    },
+    "relationships": {
+      "type": "array",
+      "minItems": 6,
+      "maxItems": 6,
+      "prefixItems": [
+        {
+          "$ref": "https://calm.finos.org/release/1.4/meta/core.json#/defs/relationship",
+          "type": "object",
+          "properties": {
+            "unique-id": {
+              "const": "client-to-command-handler"
+            },
+            "description": {
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Submit a state change"
+            },
+            "relationship-type": {
+              "const": {
+                "connects": {
+                  "source": {
+                    "node": "client"
+                  },
+                  "destination": {
+                    "node": "command-handler"
+                  }
+                }
+              }
+            }
+          },
+          "required": [
+            "unique-id",
+            "description",
+            "relationship-type"
+          ]
+        },
+        {
+          "$ref": "https://calm.finos.org/release/1.4/meta/core.json#/defs/relationship",
+          "type": "object",
+          "properties": {
+            "unique-id": {
+              "const": "command-handler-to-write-store"
+            },
+            "description": {
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Persist authoritative changes"
+            },
+            "relationship-type": {
+              "const": {
+                "connects": {
+                  "source": {
+                    "node": "command-handler"
+                  },
+                  "destination": {
+                    "node": "write-store"
+                  }
+                }
+              }
+            }
+          },
+          "required": [
+            "unique-id",
+            "description",
+            "relationship-type"
+          ]
+        },
+        {
+          "$ref": "https://calm.finos.org/release/1.4/meta/core.json#/defs/relationship",
+          "type": "object",
+          "properties": {
+            "unique-id": {
+              "const": "projector-to-write-store"
+            },
+            "description": {
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Read committed changes"
+            },
+            "relationship-type": {
+              "const": {
+                "connects": {
+                  "source": {
+                    "node": "projector"
+                  },
+                  "destination": {
+                    "node": "write-store"
+                  }
+                }
+              }
+            }
+          },
+          "required": [
+            "unique-id",
+            "description",
+            "relationship-type"
+          ]
+        },
+        {
+          "$ref": "https://calm.finos.org/release/1.4/meta/core.json#/defs/relationship",
+          "type": "object",
+          "properties": {
+            "unique-id": {
+              "const": "projector-to-read-store"
+            },
+            "description": {
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Update the query projection"
+            },
+            "relationship-type": {
+              "const": {
+                "connects": {
+                  "source": {
+                    "node": "projector"
+                  },
+                  "destination": {
+                    "node": "read-store"
+                  }
+                }
+              }
+            }
+          },
+          "required": [
+            "unique-id",
+            "description",
+            "relationship-type"
+          ]
+        },
+        {
+          "$ref": "https://calm.finos.org/release/1.4/meta/core.json#/defs/relationship",
+          "type": "object",
+          "properties": {
+            "unique-id": {
+              "const": "client-to-query-handler"
+            },
+            "description": {
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Request a view"
+            },
+            "relationship-type": {
+              "const": {
+                "connects": {
+                  "source": {
+                    "node": "client"
+                  },
+                  "destination": {
+                    "node": "query-handler"
+                  }
+                }
+              }
+            }
+          },
+          "required": [
+            "unique-id",
+            "description",
+            "relationship-type"
+          ]
+        },
+        {
+          "$ref": "https://calm.finos.org/release/1.4/meta/core.json#/defs/relationship",
+          "type": "object",
+          "properties": {
+            "unique-id": {
+              "const": "query-handler-to-read-store"
+            },
+            "description": {
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Serve projected data"
+            },
+            "relationship-type": {
+              "const": {
+                "connects": {
+                  "source": {
+                    "node": "query-handler"
+                  },
+                  "destination": {
+                    "node": "read-store"
+                  }
+                }
+              }
+            }
+          },
+          "required": [
+            "unique-id",
+            "description",
+            "relationship-type"
+          ]
+        }
+      ]
+    }
+  },
+  "required": [
+    "nodes",
+    "relationships"
+  ]
+}

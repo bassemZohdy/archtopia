@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "sec-024.requirement.json",
+  "title": "Retrieval and cache authorization",
+  "description": "Apply current source permissions to every retrieved fragment and cached answer before use.",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "https://calm.finos.org/release/1.4/meta/control-requirement.json"
+    }
+  ],
+  "properties": {
+    "control-id": {
+      "const": "SEC-024"
+    },
+    "name": {
+      "const": "Retrieval and cache authorization"
+    },
+    "description": {
+      "const": "Apply current source permissions to every retrieved fragment and cached answer before use."
+    },
+    "owner": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Role accountable for the control in this scope."
+    },
+    "implementation": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "How and where the requirement is enforced."
+    },
+    "evidence": {
+      "type": "object",
+      "description": "References to reviewable evidence, not raw data.",
+      "properties": {
+        "access": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Verify that tenant and principal restrictions apply before context assembly and cache reuse; deny access if permissions are missing."
+        },
+        "revocation": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Revoke access to a source and confirm that its fragments and derived cached answers are no longer returned to the affected principal."
+        }
+      },
+      "required": [
+        "access",
+        "revocation"
+      ],
+      "additionalProperties": false
+    },
+    "$schema": {
+      "type": "string",
+      "format": "uri-reference"
+    }
+  },
+  "required": [
+    "control-id",
+    "name",
+    "description",
+    "owner",
+    "implementation",
+    "evidence"
+  ],
+  "additionalProperties": false,
+  "$comment": "Retrieval: https://cheatsheetseries.owasp.org/cheatsheets/RAG_Security_Cheat_Sheet.html"
+}

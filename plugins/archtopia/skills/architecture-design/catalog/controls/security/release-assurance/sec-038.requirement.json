@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "sec-038.requirement.json",
+  "title": "Security regression assurance",
+  "description": "Validate applicable security controls for every significant release.",
+  "$comment": "OWASP LLM01: https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "https://calm.finos.org/release/1.4/meta/control-requirement.json"
+    }
+  ],
+  "properties": {
+    "control-id": {
+      "const": "SEC-038"
+    },
+    "name": {
+      "const": "Security regression assurance"
+    },
+    "description": {
+      "const": "Validate applicable security controls for every significant release."
+    },
+    "owner": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Role accountable for the control in this scope."
+    },
+    "implementation": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "How and where the requirement is enforced."
+    },
+    "evidence": {
+      "type": "object",
+      "description": "References to reviewable evidence, not raw data.",
+      "properties": {
+        "coverage": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Review test results for prompt injection, authorization bypass, privilege escalation, tool misuse, sensitive data leakage, fabricated transaction outcomes and cross-user or cross-session access."
+        },
+        "release-review": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Verify that results identify the release tested and that failures are recorded and reviewed before release."
+        }
+      },
+      "required": [
+        "coverage",
+        "release-review"
+      ],
+      "additionalProperties": false
+    },
+    "$schema": {
+      "type": "string",
+      "format": "uri-reference"
+    }
+  },
+  "required": [
+    "control-id",
+    "name",
+    "description",
+    "owner",
+    "implementation",
+    "evidence"
+  ],
+  "additionalProperties": false
+}

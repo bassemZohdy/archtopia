@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "sec-004.requirement.json",
+  "title": "Operation-level permissions",
+  "description": "Authorize read, create, update, submit, cancel and delete independently where supported.",
+  "$comment": "OWASP LLM06: https://genai.owasp.org/llmrisk/llm062025-excessive-agency/; NIST AC-3, AC-6: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "https://calm.finos.org/release/1.4/meta/control-requirement.json"
+    }
+  ],
+  "properties": {
+    "control-id": {
+      "const": "SEC-004"
+    },
+    "name": {
+      "const": "Operation-level permissions"
+    },
+    "description": {
+      "const": "Authorize read, create, update, submit, cancel and delete independently where supported."
+    },
+    "owner": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Role accountable for the control in this scope."
+    },
+    "implementation": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "How and where the requirement is enforced."
+    },
+    "evidence": {
+      "type": "object",
+      "description": "References to reviewable evidence, not raw data.",
+      "properties": {
+        "permissions": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Inspect the operation-to-permission mapping for each resource type."
+        },
+        "separation": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Verify that read access grants no mutation rights and that one write grant does not imply another."
+        }
+      },
+      "required": [
+        "permissions",
+        "separation"
+      ],
+      "additionalProperties": false
+    },
+    "$schema": {
+      "type": "string",
+      "format": "uri-reference"
+    }
+  },
+  "required": [
+    "control-id",
+    "name",
+    "description",
+    "owner",
+    "implementation",
+    "evidence"
+  ],
+  "additionalProperties": false
+}

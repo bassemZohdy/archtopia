@@ -1,0 +1,173 @@
+{
+  "$schema": "https://calm.finos.org/release/1.4/meta/calm.json",
+  "$id": "idempotent-consumer.pattern.json",
+  "title": "PAT-021 Idempotent consumer",
+  "description": "Redelivered messages must not repeat a business effect.",
+  "type": "object",
+  "properties": {
+    "nodes": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "prefixItems": [
+        {
+          "$ref": "https://calm.finos.org/release/1.4/meta/core.json#/defs/node",
+          "type": "object",
+          "properties": {
+            "unique-id": {
+              "const": "broker"
+            },
+            "node-type": {
+              "const": "service"
+            },
+            "name": {
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Broker"
+            },
+            "description": {
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Delivers each message at least once with a stable identity."
+            }
+          },
+          "required": [
+            "unique-id",
+            "node-type",
+            "name",
+            "description"
+          ]
+        },
+        {
+          "$ref": "https://calm.finos.org/release/1.4/meta/core.json#/defs/node",
+          "type": "object",
+          "properties": {
+            "unique-id": {
+              "const": "consumer"
+            },
+            "node-type": {
+              "const": "service"
+            },
+            "name": {
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Consumer"
+            },
+            "description": {
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Skips messages whose identity is already recorded."
+            }
+          },
+          "required": [
+            "unique-id",
+            "node-type",
+            "name",
+            "description"
+          ]
+        },
+        {
+          "$ref": "https://calm.finos.org/release/1.4/meta/core.json#/defs/node",
+          "type": "object",
+          "properties": {
+            "unique-id": {
+              "const": "state-and-inbox"
+            },
+            "node-type": {
+              "const": "database"
+            },
+            "name": {
+              "type": "string",
+              "pattern": "\\S",
+              "default": "State and inbox"
+            },
+            "description": {
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Holds business state and processed message identities in one transactional store."
+            }
+          },
+          "required": [
+            "unique-id",
+            "node-type",
+            "name",
+            "description"
+          ]
+        }
+      ]
+    },
+    "relationships": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "prefixItems": [
+        {
+          "$ref": "https://calm.finos.org/release/1.4/meta/core.json#/defs/relationship",
+          "type": "object",
+          "properties": {
+            "unique-id": {
+              "const": "broker-to-consumer"
+            },
+            "description": {
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Deliver a message, possibly more than once"
+            },
+            "relationship-type": {
+              "const": {
+                "connects": {
+                  "source": {
+                    "node": "broker"
+                  },
+                  "destination": {
+                    "node": "consumer"
+                  }
+                }
+              }
+            }
+          },
+          "required": [
+            "unique-id",
+            "description",
+            "relationship-type"
+          ]
+        },
+        {
+          "$ref": "https://calm.finos.org/release/1.4/meta/core.json#/defs/relationship",
+          "type": "object",
+          "properties": {
+            "unique-id": {
+              "const": "consumer-to-state-and-inbox"
+            },
+            "description": {
+              "type": "string",
+              "pattern": "\\S",
+              "default": "Record the message identity and its effect atomically"
+            },
+            "relationship-type": {
+              "const": {
+                "connects": {
+                  "source": {
+                    "node": "consumer"
+                  },
+                  "destination": {
+                    "node": "state-and-inbox"
+                  }
+                }
+              }
+            }
+          },
+          "required": [
+            "unique-id",
+            "description",
+            "relationship-type"
+          ]
+        }
+      ]
+    }
+  },
+  "required": [
+    "nodes",
+    "relationships"
+  ]
+}

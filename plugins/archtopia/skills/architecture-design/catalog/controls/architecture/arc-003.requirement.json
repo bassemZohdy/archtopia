@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "arc-003.requirement.json",
+  "title": "Component boundaries",
+  "description": "Assign ownership and define permitted dependencies for each component.",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "https://calm.finos.org/release/1.4/meta/control-requirement.json"
+    }
+  ],
+  "properties": {
+    "control-id": {
+      "const": "ARC-003"
+    },
+    "name": {
+      "const": "Component boundaries"
+    },
+    "description": {
+      "const": "Assign ownership and define permitted dependencies for each component."
+    },
+    "owner": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Role accountable for the control in this scope."
+    },
+    "implementation": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "How and where the requirement is enforced."
+    },
+    "evidence": {
+      "type": "object",
+      "description": "References to reviewable evidence, not raw data.",
+      "properties": {
+        "ownership": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Match deployed components to responsibilities, owners and dependency records."
+        },
+        "boundaries": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Compare observed dependencies with approved directions and resolve undocumented coupling."
+        }
+      },
+      "required": [
+        "ownership",
+        "boundaries"
+      ],
+      "additionalProperties": false
+    },
+    "$schema": {
+      "type": "string",
+      "format": "uri-reference"
+    }
+  },
+  "required": [
+    "control-id",
+    "name",
+    "description",
+    "owner",
+    "implementation",
+    "evidence"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "sec-010.requirement.json",
+  "title": "Transaction outcome integrity",
+  "description": "Report success only after validating an authoritative service response and a matching transaction reference.",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "https://calm.finos.org/release/1.4/meta/control-requirement.json"
+    }
+  ],
+  "properties": {
+    "control-id": {
+      "const": "SEC-010"
+    },
+    "name": {
+      "const": "Transaction outcome integrity"
+    },
+    "description": {
+      "const": "Report success only after validating an authoritative service response and a matching transaction reference."
+    },
+    "owner": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Role accountable for the control in this scope."
+    },
+    "implementation": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "How and where the requirement is enforced."
+    },
+    "evidence": {
+      "type": "object",
+      "description": "References to reviewable evidence, not raw data.",
+      "properties": {
+        "success": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Verify that the result and reference correspond to the requested operation and support the exact status displayed."
+        },
+        "uncertain-outcome": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Verify that generated text, missing references, timeouts and ambiguous results cannot establish success."
+        }
+      },
+      "required": [
+        "success",
+        "uncertain-outcome"
+      ],
+      "additionalProperties": false
+    },
+    "$schema": {
+      "type": "string",
+      "format": "uri-reference"
+    }
+  },
+  "required": [
+    "control-id",
+    "name",
+    "description",
+    "owner",
+    "implementation",
+    "evidence"
+  ],
+  "additionalProperties": false
+}

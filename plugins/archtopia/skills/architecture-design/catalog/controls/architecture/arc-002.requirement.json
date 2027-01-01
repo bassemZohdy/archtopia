@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "arc-002.requirement.json",
+  "title": "Decision records",
+  "description": "Record consequential design decisions and their trade-offs.",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "https://calm.finos.org/release/1.4/meta/control-requirement.json"
+    }
+  ],
+  "properties": {
+    "control-id": {
+      "const": "ARC-002"
+    },
+    "name": {
+      "const": "Decision records"
+    },
+    "description": {
+      "const": "Record consequential design decisions and their trade-offs."
+    },
+    "owner": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Role accountable for the control in this scope."
+    },
+    "implementation": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "How and where the requirement is enforced."
+    },
+    "evidence": {
+      "type": "object",
+      "description": "References to reviewable evidence, not raw data.",
+      "properties": {
+        "decision": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Trace each decision to constraints, alternatives, rationale and accountable reviewer."
+        },
+        "review": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Verify that changed assumptions trigger review and superseded decisions link to replacements."
+        }
+      },
+      "required": [
+        "decision",
+        "review"
+      ],
+      "additionalProperties": false
+    },
+    "$schema": {
+      "type": "string",
+      "format": "uri-reference"
+    }
+  },
+  "required": [
+    "control-id",
+    "name",
+    "description",
+    "owner",
+    "implementation",
+    "evidence"
+  ],
+  "additionalProperties": false
+}

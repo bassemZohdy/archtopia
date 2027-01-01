@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ops-010.requirement.json",
+  "title": "Distributed trace correlation",
+  "description": "Correlate service calls and asynchronous work without treating tracing metadata as proof of identity.",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "https://calm.finos.org/release/1.4/meta/control-requirement.json"
+    }
+  ],
+  "properties": {
+    "control-id": {
+      "const": "OPS-010"
+    },
+    "name": {
+      "const": "Distributed trace correlation"
+    },
+    "description": {
+      "const": "Correlate service calls and asynchronous work without treating tracing metadata as proof of identity."
+    },
+    "owner": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Role accountable for the control in this scope."
+    },
+    "implementation": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "How and where the requirement is enforced."
+    },
+    "evidence": {
+      "type": "object",
+      "description": "References to reviewable evidence, not raw data.",
+      "properties": {
+        "propagation": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Follow a sampled transaction through service and message boundaries and verify parent or link relationships."
+        },
+        "trust-boundary": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Confirm that invalid or external context is handled according to trust policy and sensitive baggage does not cross restricted boundaries."
+        }
+      },
+      "required": [
+        "propagation",
+        "trust-boundary"
+      ],
+      "additionalProperties": false
+    },
+    "$schema": {
+      "type": "string",
+      "format": "uri-reference"
+    }
+  },
+  "required": [
+    "control-id",
+    "name",
+    "description",
+    "owner",
+    "implementation",
+    "evidence"
+  ],
+  "additionalProperties": false,
+  "$comment": "OpenTelemetry: https://opentelemetry.io/docs/concepts/context-propagation/"
+}
