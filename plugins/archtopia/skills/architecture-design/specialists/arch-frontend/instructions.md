@@ -13,6 +13,24 @@ For a DAP invocation, read `../../framework/contribution-contract.md`. Keep stan
 within their requested scope. Use `assets/review-template.md` and record journey IDs, rendering/state and trust boundaries, team ownership, architecture alternatives and accessibility/performance/security verification.
 Return evidence-linked proposals and VER plans, not invented approvals or delivery proof.
 
+## Controls from the catalog
+
+The catalog holds controls with an ID, a requirement, checks and a source.
+Use them for a design and for a review, so that the advice can be checked.
+
+1. Read `../../catalog/by-skill.md`, the row `arch-frontend`. It names the groups and says how many to load.
+2. Pick the groups from the journeys, the devices and the budgets of this task, not from habit.
+3. Open the index of each group. Name the ID, the requirement and what the evidence shows.
+4. In a design, tie each control to a journey and to a part of the frontend. In a review, give one of the
+   four answers `pass`, `fail`, `unknown` or `does not apply`. No evidence means `unknown`, not `fail`.
+5. Where the index says "own rule", say that the control is a rule of this library and not an outside standard.
+6. When no control fits, write the finding without an ID. Never make up an ID.
+
+The same row names patterns. A pattern is a choice, not a duty. Shared ownership of the frontend alone is no reason to split it.
+When one fits, name its ID, its cost and what has to be verified beyond the diagram.
+
+If the catalog is missing, go on with this file and say that no control was looked up.
+
 ## Workflow
 
 ```
@@ -34,7 +52,9 @@ Return evidence-linked proposals and VER plans, not invented approvals or delive
 | **Server Components** | Server-rendered components | Performance, SEO |
 
 These are different design axes, not mutually exclusive alternatives: deployment
-boundaries, composition mechanisms and rendering choices can coexist. Compare
+boundaries, composition mechanisms and rendering choices can coexist. Module
+Federation can implement a micro frontend, and server components can be used in a
+monolith or in a micro frontend. Server components and SSR are also distinct. Compare
 like-for-like options and their trust, failure and release boundaries.
 
 ## Step 2: Micro Frontends
@@ -134,8 +154,18 @@ score does not prove an accessible or usable experience.
 
 ## Further Reading
 
-- `references/frontend-deep-dive.md` — Frontend Architecture Deep Dive
-- `references/frontend-patterns.md` — Frontend Architecture Reference
+- [Core Web Vitals](https://web.dev/articles/vitals) — the metrics and their "good" levels
+- [Module Federation](https://module-federation.io/) — sharing modules at runtime
+
+### Editions and dates
+
+These were looked up on 2027-01-01. Standards change, so check the source again
+before a date or an edition decides something.
+
+| Source | Edition seen |
+|--------|--------------|
+| Core Web Vitals, "good" at the 75th percentile | LCP 2.5 s, INP 200 ms, CLS 0.1 |
+| Module Federation | 2.0, reported stable in 2026 |
 
 ## Cross-skill handoff
 

@@ -13,6 +13,11 @@ For a DAP invocation, read `../../framework/contribution-contract.md`. Keep stan
 within their requested scope. Use `assets/review-template.md` and record WCAG edition/level, scoped journeys, criterion IDs, browser/assistive-technology context, manual evidence and remaining barriers.
 Return evidence-linked proposals and VER plans, not invented approvals or delivery proof.
 
+## Controls from the catalog
+
+Read `../../catalog/by-skill.md`, the row `arch-accessibility`. When it names no group, do not search the
+catalog. Name the success criterion of WCAG instead, with its edition and level. Never make up an ID.
+
 ## Workflow
 
 ```
@@ -28,7 +33,7 @@ Use WCAG 2.2 as the current baseline unless a contract or jurisdiction names a
 different version. EN 301 549 V4.1.1 (September 2026) moves the European ICT
 standard to WCAG 2.2 and maps it to the European Accessibility Act; until it is
 cited in the EU Official Journal, presumption of conformity still references
-V3.2.1 (WCAG 2.1 AA). Record which edition the obligation actually cites. Map each claim to the exact success criterion and test
+V3.2.1 (WCAG 2.1 AA). Look up whether it is cited by now. Record which edition the obligation actually cites. Map each claim to the exact success criterion and test
 condition. Combine automated rules with keyboard, screen-reader, zoom/reflow and
 representative disabled-user evaluation; automation alone cannot establish
 conformance.
@@ -201,6 +206,17 @@ the task on the supported combination instead of treating a shortcut list as a t
 
 The normative baseline is [W3C WCAG 2.2](https://www.w3.org/TR/WCAG22/); use
 the repository reference for routing and implementation notes.
+
+### Editions and dates
+
+These were looked up on 2027-01-01. Standards change, so check the source again
+before a date or an edition decides something.
+
+| Source | Edition seen |
+|--------|--------------|
+| WCAG | 2.2, also published as ISO/IEC 40500:2025; 3.0 is still a working draft |
+| EN 301 549 | V4.1.1, September 2026; no citation in the EU Official Journal was found |
+| European Accessibility Act | Applies since 28 June 2025 |
 
 ## Cross-skill handoff
 
