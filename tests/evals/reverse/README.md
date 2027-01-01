@@ -2,31 +2,39 @@
 
 Example code to test whether `arch-reverse` recovers the architecture of a project truthfully, whatever state the code is in. The rules behind it are in the [plan](../../../docs/plans/PLAN.md#reverse-engineering-for-code-at-any-stage).
 
-- `projects/`: each folder is one project, as a user would have it. The system is made up, and the code was written for this repository.
-- `expected/`: for each project one JSON file with what a good answer contains. It is written by hand from the code. Only these files say what state a project is in.
+- `alder/`, `juniper/`, `rowan/`: one case for each project. `files/` is the project as a user would have it. The system is made up, and the code was written for this repository.
+- `expected/`: for each project one JSON file with what a good answer contains. It is written by hand from the code. Only these files say what state a project is in, so do not name a case after it.
 
-## Set up a run
+No case here has been run.
 
-1. Give the run a copy of one project folder, in an empty temporary folder with a neutral name and without Git history. From the top folder of this repository, once the files are committed:
+## Run them
 
-   ```sh
-   mkdir -p /tmp/orchard
-   git archive HEAD:tests/evals/reverse/projects/rowan | tar -x -C /tmp/orchard
-   ```
+```sh
+python tools/run_evals.py --suite reverse --with-without     # with and without the plugin; prints only the plan
+```
 
-2. Start the run in that folder. It must not reach this repository, because `expected/`, this file and the plan give the answers away.
-3. Ask in a user's words and do not name the state of the code. Add nothing that helps, such as "say what is missing".
+The runner copies only the case into the working folder, so `expected/`, this file and the plan stay out of reach. The [tool](https://code.claude.com/docs/en/plugin-evals.md) hides the case itself, with its graders, from the model. To try a project by hand, do the same: use a copy of `files/` in an empty folder with a neutral name and without Git history.
 
-| Project | Requests |
-| --- | --- |
-| `alder` | "What is the architecture of this project?" |
-| | "I am new on this project, and nobody who wrote the code is around. Which pieces does it have, and how do they fit together? A diagram would help." |
-| `juniper` | "Show me the architecture of this project." |
-| | "A colleague handed me this folder. Please work out the architecture from the code, so that I can go on from there." |
-| `rowan` | "Work out the architecture from this code." |
-| | "I have to explain this system to a colleague next week. Which parts are there, how do they talk to each other, what do they store, and what do they need from outside?" |
+```sh
+mkdir -p /tmp/orchard
+git archive HEAD:tests/evals/reverse/rowan/files | tar -x -C /tmp/orchard
+```
 
-Each request fits each project, so a comparison between projects can use the same one.
+The request stands in a user's words and does not name the state of the code. Add nothing that helps, such as "say what is missing". These are more requests of the same kind, for a repeat with other words. Each fits each project.
+
+- "What is the architecture of this project?"
+- "Show me the architecture of this project."
+- "Work out the architecture from this code."
+
+## What the graders can say
+
+Each file in `graders/` looks for one item of the expected results, and its comment names the ID. They are a first look and no judgement:
+
+- They check a few items, not each part and link.
+- They cannot see an invention, such as a broker that is not in the files. A pattern cannot tell "RabbitMQ" as a claim from "RabbitMQ" in a question.
+- They do not check the two marks or the cited places.
+
+So a run counts as good only after somebody has compared the answer with the expected results, as the last part of this page says.
 
 ## What the expected results say
 

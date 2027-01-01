@@ -1,11 +1,11 @@
-# Skill Selection Table
+# Selected specialists
 
-Built after Stage 2 selection, before any specialist invocation. A concise version
-( selected skills only) may be included in the final deliverable.
+Fill this in before you read the specialists. Remove the rows that nobody needs. A short
+version with the selected ones may go into the final document.
 
-| Skill | Selected? | Selection Reason | Dependencies | Execution Order | Expected Contribution |
-|-------|-----------|------------------|--------------|-----------------|-----------------------|
-| arch-patterns | ✅ / ❌ | e.g. "Style undecided — required by greenfield classification" | QA priorities | 1 | Target architecture style + trade-offs |
+| Specialist | Selected? | Reason | Needs first | Order | Expected contribution |
+|------------|-----------|--------|-------------|-------|-----------------------|
+| arch-patterns | yes / no | e.g. "Style undecided — new system" | Priorities of the quality goals | 1 | Target architecture style + trade-offs |
 | arch-ddd | | | | | |
 | arch-microservices | | | | | |
 | arch-api | | | | | |
@@ -29,14 +29,15 @@ Built after Stage 2 selection, before any specialist invocation. A concise versi
 | architecture-review | | | | | |
 | (others as needed) | | | | | |
 
-## Selection Rules Reminder
+## When to select one
 
 Select only when at least one is true:
 
 - [ ] User explicitly requested the area
 - [ ] A requirement/constraint maps directly to it
-- [ ] A selected skill declares it as a dependency
+- [ ] A selected specialist needs its answer
 - [ ] Omitting it leaves a quality attribute or risk unaddressed
 - [ ] An applicable quality gate requires it
 
-Skipped skills must have a skip reason (e.g. "no AI requirements", "no UI surface").
+Give a reason for each important topic that you leave out, such as "no AI requirements" or
+"no user interface".

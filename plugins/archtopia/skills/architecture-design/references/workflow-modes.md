@@ -1,7 +1,6 @@
-# Public architecture workflows
+# Interview, create and update in detail
 
-Use one shared checkpoint and record contract for all authoring modes. This
-reference adds modes to architecture-design; it is not another execution engine.
+`SKILL.md` has the steps. This page adds how to ask, what to save, and where each way stops. The words for records (REQ, CON, Q and so on) stand for the same things when a project keeps no formal records: then a list in the document is enough. A checkpoint is the saved state after a round: the answers, the open points and the next step.
 
 ## Preparation before the first interview round
 
@@ -29,7 +28,7 @@ boundary or continue into create/update when the user asked for it.
 
 ## Conversational question protocol
 
-Use one active `Q` record per question by default. A bounded `Q` batch may
+Ask one question at a time by default, each with its own ID (`Q`). A bounded `Q` batch may
 contain related independent questions that share context and can be answered
 without seeing one another's answers. Do not combine several independent
 decisions into one prompt or batch. Keep a batch normally between two and four
@@ -90,9 +89,8 @@ to the advertised schema; do not duplicate a custom-answer field already supplie
 by the host. Do not print a duplicate
 numbered list in the same turn. Never invoke a capability that the host has not
 advertised; if no native capability is exposed or the call fails, use the
-Markdown fallback and record that the host UI was unavailable. The canonical
-skill remains host-neutral and does not depend on a specific tool name or
-protocol.
+Markdown fallback and record that the host UI was unavailable. This skill depends on no
+particular tool of a host.
 
 ## Interview
 
@@ -104,9 +102,10 @@ conversation. Capture source revision, owner, REQ/CON IDs, scenarios, Q/ASM
 records and verification intent. Suggested answers remain assumptions until
 confirmed.
 
-After each batch, reconcile the baseline and save a checkpoint. Apply eleven
-per-requirement, five set-level and one stability check. Stability needs
-an explicit stakeholder confirmation round with matching before/after hashes.
+After each batch, reconcile the baseline and save a checkpoint. When the project
+keeps formal records, use the criteria for requirements in the skill
+`architecture-readiness`. Stability needs
+an explicit confirmation round with the stakeholders, in which nothing was added, removed or changed.
 Exhausted budgets or unanswered blocking questions produce a blocked checkpoint.
 
 Stop after the requirements handoff when the user requested interview only.
@@ -119,10 +118,10 @@ Inspect existing artifacts first. Do not overwrite an existing baseline under a
 new-project assumption. Prepare/interview only as needed; a supplied requirements
 set still needs provenance and convergence evidence.
 
-Select relevant specialist modules, compare eligible alternatives, create views
-and ADRs together, and maintain DES/VER relationships. Route human reviews using
+Select the relevant specialists, choose controls and patterns from the catalog, compare
+eligible alternatives, create views and ADRs together, and maintain DES/VER relationships. Route human reviews using
 configured authority. Assemble twelve arc42 sections, ADR log and trace graph;
-use the packaged arch-doc mapping rather than forcing the old 22-section layout.
+use the mapping in `arch-doc` rather than forcing another layout.
 Evaluate the candidate separately from design review. Report pending gates as
 pending; publication and human acceptance are not implied by drafting completion.
 
@@ -135,14 +134,14 @@ approved. Record the requested change and classify what it invalidates.
 - Requirements/constraints changed: re-enter interview, then design and review.
 - Design choice failed valid requirements: re-enter design, then review.
 - Approval/authority changed: re-enter review.
-- Editorial-only change: preserve accepted reasoning; recalculate freshness.
+- Only the wording changed: keep the accepted reasoning. The revision is new all the same, so say which approvals name the older one.
 
-Use typed links to compute dependency closure, preserve record IDs and history,
+Follow the links to find everything that depends on the change, preserve record IDs and history,
 and supersede accepted/rejected ADRs rather than rewriting their reasoning.
 Create a new candidate revision and invalidate affected evidence. Reassess the
 complete candidate before readiness; a local fix is not a global gate result.
 
-## Evaluate routing
+## Requests to check something
 
 For process evidence use architecture-readiness; for quality attributes and trade-offs use
 architecture-review. For a general request covering both, report separate process and
@@ -152,13 +151,12 @@ evaluate does not authorize repairs, installations, messages or publication.
 
 ## Loading specialists
 
-Each module is in `../specialists/<name>/`. Load only the
-selected module's instructions.md and relevant resources; paths inside that
-module resolve from its own folder. The framework is in `../framework/`. Reading instructions does not require
-a subagent. Delegate only when the host supports it and authorization allows it.
-Record which capabilities were actually applied; unavailable capabilities remain
-explicit gaps. Never claim an invocation happened merely because it was planned.
+Each specialist is in `../specialists/<name>/`. Read its `instructions.md`, and
+from its other files only those that the task needs. Paths in it start at its own
+folder. No other agent is needed for that. If the host can hand work to one and
+the user allows it, that is fine too.
+Write down which specialists you really read. The others remain gaps. A plan to
+read one is not the same as having read it.
 
-Keep narrow
-requests narrow: a single API, ADR, diagram or performance review does not require
-running all DAP stages.
+Keep narrow requests narrow: a single API, ADR, diagram or performance question
+does not need the stages of a whole project.

@@ -13,6 +13,21 @@ For a DAP invocation, read `../../framework/contribution-contract.md`. Keep stan
 within their requested scope. Use `assets/review-template.md` and record threat/control IDs and selected standard edition, trust boundaries, residual risk, verification evidence and human security disposition.
 Return evidence-linked proposals and VER plans, not invented approvals or delivery proof.
 
+## Controls from the catalog
+
+The catalog holds security controls with an ID, a requirement, checks and a source.
+Use them for a design and for a review, so that the advice can be checked.
+
+1. Read `../../catalog/by-skill.md`, the row `arch-security`. It names the groups and says how many to load.
+2. Pick the groups from the assets and the trust boundaries of this task, not from habit.
+3. Open the index of each group. Name the ID, the requirement and what the evidence shows.
+4. In a design, tie each control to a threat and to a part of the system. In a review, give one of the
+   four answers `pass`, `fail`, `unknown` or `does not apply`. No evidence means `unknown`, not `fail`.
+5. Where the index says "own rule", say that the control is a rule of this library and not an outside standard.
+6. When no control fits, write the finding without an ID. Never make up an ID.
+
+If the catalog is missing, go on with this file and say that no control was looked up.
+
 ## Workflow
 
 ```
@@ -85,17 +100,19 @@ substitute for a security decision.
 
 ### Data Protection
 - Encryption at rest (AES-256)
-- Encryption in transit (TLS 1.3)
+- Encryption in transit (TLS 1.3), also between internal services and through proxies and queues
 - Key management (HSM, KMS)
 - Data masking and tokenization
 - Cryptographic agility: inventory algorithms, keys and certificates; plan the
   post-quantum migration (NIST FIPS 203/204/205: ML-KEM, ML-DSA, SLH-DSA), starting
-  with long-lived confidential data and hybrid key exchange where the stack supports it
+  with long-lived confidential data and hybrid key exchange where the stack supports it.
+  The dates moved forward in December 2026: read the post-quantum section of
+  `references/security-patterns.md` before you choose a key type for a new system
 
 ### API Security
 - Rate limiting and throttling
 - API key management
-- OAuth 2.0 flows
+- OAuth 2.0 flows, as the current best practice documents describe them (`references/security-patterns.md`)
 - Input validation and sanitization
 
 ### Supply Chain and Platform Security
@@ -131,7 +148,9 @@ For control mapping, audit trails, and evidence collection, see **arch-complianc
 
 For web-application verification, map controls to a pinned OWASP ASVS version;
 for AI systems, add the current OWASP GenAI risk set to the threat model rather
-than treating the general web Top 10 as sufficient.
+than treating the general web Top 10 as sufficient. Name the edition with each
+number: the lists for LLM applications of 2025 and 2026 use the same numbers for
+different risks.
 
 ## Examples
 
@@ -152,7 +171,25 @@ than treating the general web Top 10 as sufficient.
 - `references/security-patterns.md` — Security Patterns Reference
 - `references/threat-modeling.md` — Threat Modeling Reference
 - [OWASP ASVS](https://github.com/OWASP/ASVS) — Versioned application verification requirements
-- [OWASP Top 10:2025](https://owasp.org/projects/top-ten) — Current web application risk categories
+- [OWASP Top 10:2025](https://top10.owasp.org/2025/) — Web application risk categories
+- [OWASP Top 10 for LLM Applications 2026](https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/) and [for Agentic Applications 2026](https://genai.owasp.org/top-10-for-agentic-applications-2026) — Risks of AI systems
+
+### Editions and dates
+
+These were looked up on 2026-12-31. Standards change, so check the source again
+before a date or an edition decides something.
+
+| Source | Edition seen |
+|--------|--------------|
+| OWASP Top 10 | 2025 |
+| OWASP ASVS | 5.0.0, May 2025 |
+| OWASP Top 10 for LLM Applications | 2026 |
+| OWASP Top 10 for Agentic Applications | 2026 |
+| NIST Cybersecurity Framework | 2.0 |
+| NIST transition dates for cryptography | Page of 2026-12-30 |
+| OAuth 2.0 best practice | RFC 9700, and RFC 10017 of August 2026 for browser apps |
+| OAuth 2.1 | Still a draft |
+| PCI DSS | 4.0.1 |
 
 ## Cross-skill handoff
 

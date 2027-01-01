@@ -1,6 +1,6 @@
 # Security Architecture Deep Dive
 
-**Source:** OWASP ASVS 5.0, NIST Cybersecurity Framework
+**Source:** OWASP ASVS 5.0, NIST Cybersecurity Framework 2.0
 
 ## Security Architecture Principles
 
@@ -19,17 +19,13 @@
 
 ## OWASP ASVS 5.0 Verification Levels
 
-| Level | Description | Use Case | Requirements |
-|-------|-------------|----------|--------------|
-| **Level 1** | Minimum | Low-value data apps | Basic security controls |
-| **Level 2** | Standard | Most web applications | Standard security controls |
-| **Level 3** | Advanced | Sensitive data apps | Advanced security controls |
+See the table in the [threat-modeling reference](threat-modeling.md).
 
 ## Threat Modeling Frameworks
 
 ### STRIDE and risk assessment
 
-Use the [threat-modeling reference](threat-modeling.md) to enumerate threats.
+Use the same reference to enumerate threats.
 For each concrete scenario, record prerequisites, affected assets, likelihood,
 impact, control evidence and residual risk. A STRIDE category does not imply a
 fixed risk score or correspond to one DREAD factor. Use DREAD only when adopted
@@ -70,6 +66,6 @@ Goal: Compromise System
 
 ### Compliance Checks
 - [ ] OWASP Top 10 addressed
-- [ ] ASVS level verified
+- [ ] Chosen ASVS version and level verified
 - [ ] Privacy regulations compliant
 - [ ] Security logging complete
