@@ -1,5 +1,10 @@
 # Migration Patterns Reference
 
+The steps in detail. When each pattern fits, the risks, the checklists and the
+way back stand in `../instructions.md`.
+
+**Source:** Martin Fowler, Patterns of Legacy Displacement and Strangler Fig
+
 ## Strangler Fig Pattern
 
 1. **Identify seam** — Find a boundary to extract
