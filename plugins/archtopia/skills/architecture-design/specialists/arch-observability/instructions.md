@@ -13,6 +13,24 @@ For a DAP invocation, read `../../framework/contribution-contract.md`. Keep stan
 within their requested scope. Use `assets/review-template.md` and record signal definition and semantic-convention version, REQ/SLO mapping, cardinality/privacy/retention budgets, alert owner and runbook verification.
 Return evidence-linked proposals and VER plans, not invented approvals or delivery proof.
 
+## Controls from the catalog
+
+The catalog holds controls with an ID, a requirement, checks and a source.
+Use them for a design and for a review, so that the advice can be checked.
+
+1. Read `../../catalog/by-skill.md`, the row `arch-observability`. It names the groups and says how many to load.
+2. Pick the groups from the journeys, the signals and the failures of this task, not from habit.
+3. Open the index of each group. Name the ID, the requirement and what the evidence shows.
+4. In a design, tie each control to a signal and to a part of the system. In a review, give one of the
+   four answers `pass`, `fail`, `unknown` or `does not apply`. No evidence means `unknown`, not `fail`.
+5. Where the index says "own rule", say that the control is a rule of this library and not an outside standard.
+6. When no control fits, write the finding without an ID. Never make up an ID.
+
+The same row names patterns. A pattern is a choice, not a duty. Look only at what the pattern wants to have measured.
+When one fits, name its ID, its cost and what has to be verified beyond the diagram.
+
+If the catalog is missing, go on with this file and say that no control was looked up.
+
 ## Workflow
 
 ```
@@ -148,13 +166,17 @@ Trace (abc123)
 Standard for traces, metrics, logs:
 
 ```python
-from opentelemetry import trace
+from opentelemetry import metrics, trace
 
 tracer = trace.get_tracer("order-service")
 
 with tracer.start_as_current_span("process_order") as span:
     span.set_attribute("order.id", order_id)
     # Process order
+
+meter = metrics.get_meter("order-service")
+counter = meter.create_counter("requests")
+counter.add(1, {"method": "GET"})
 ```
 
 Prefer a collector-based pipeline when routing, redaction, sampling or backend
@@ -212,7 +234,7 @@ budgets and recovery objectives; pair every page with a runbook and owner.
 | **Latency** | Time to serve request |
 | **Traffic** | Demand on system |
 | **Errors** | Failure rate |
-| **Saturation** | How full is service |
+| **Saturation** | Demand beyond the capacity: queue depth, run-queue length, throttling, waiting time |
 
 ## Examples
 
@@ -229,13 +251,22 @@ budgets and recovery objectives; pair every page with a runbook and owner.
 
 ## Further Reading
 
-- `references/observability-deep-dive.md` — Observability Deep Dive
-- `references/observability-patterns.md` — Observability Reference
+The Google SRE books describe the golden signals, SLOs and alerts on the burn rate.
 
 Use the [OpenTelemetry semantic conventions](https://opentelemetry.io/docs/specs/semconv/)
 with a pinned version. Treat [OpenTelemetry profiles](https://opentelemetry.io/docs/concepts/signals/profiles/)
 as an emerging optional signal whose maturity and backend support must be
 verified for the workload.
+
+### Editions and dates
+
+These were looked up on 2027-01-01. Standards change, so check the source again
+before a date or an edition decides something.
+
+| Source | Edition seen |
+|--------|--------------|
+| OpenTelemetry semantic conventions | 1.46.0, December 2026 |
+| OpenTelemetry profiles | Alpha; not for critical production workloads |
 
 ## Cross-skill handoff
 

@@ -13,6 +13,21 @@ For a DAP invocation, read `../../framework/contribution-contract.md`. Keep stan
 within their requested scope. Use `assets/architecture-template.md` and record workload constraints, dated regional/quota/rate evidence, identity boundaries, data residency, recovery and exit decisions.
 Return evidence-linked proposals and VER plans, not invented approvals or delivery proof.
 
+## Controls from the catalog
+
+The catalog holds controls with an ID, a requirement, checks and a source.
+Use them for a design and for a review, so that the advice can be checked.
+
+1. Read `../../catalog/by-skill.md`, the row `arch-cloud`. It names the groups and says how many to load.
+2. Pick the groups from the identity boundaries, the regions and the recovery goals of this task, not from habit.
+3. Open the index of each group. Name the ID, the requirement and what the evidence shows.
+4. In a design, tie each control to a risk and to a part of the platform. In a review, give one of the
+   four answers `pass`, `fail`, `unknown` or `does not apply`. No evidence means `unknown`, not `fail`.
+5. Where the index says "own rule", say that the control is a rule of this library and not an outside standard.
+6. When no control fits, write the finding without an ID. Never make up an ID.
+
+If the catalog is missing, go on with this file and say that no control was looked up.
+
 ## Workflow
 
 Separate architecture/IaC proposals from provisioning. Confirm target account,
@@ -110,15 +125,15 @@ coupling for the stated requirements.
 
 ### Cost Reduction Strategies
 
-| Strategy | Savings | Effort |
-|----------|---------|--------|
-| Reserved instances | 30-60% | Low |
-| Spot instances | 60-90% | Medium |
-| Right-sizing | 20-40% | Low |
-| Auto-scaling | 10-30% | Medium |
-| Storage tiering | 30-50% | Low |
+| Strategy | Fits when | Effort |
+|----------|-----------|--------|
+| Right-sizing | Measured use stays far below the size that is paid for | Low |
+| Reserved or committed use | The base load is stable and already right-sized | Low |
+| Spot instances | The work survives an interruption | Medium |
+| Auto-scaling | The load varies and the start is fast enough | Medium |
+| Storage tiering | Old data is read rarely | Low |
 
-Savings percentages are illustrative only. Validate them against current provider
+Do not quote a general percentage for savings. Calculate it from current provider
 rates, utilization, workload shape, commitments, egress and reliability impact.
 
 ## Examples
@@ -136,8 +151,17 @@ rates, utilization, workload shape, commitments, egress and reliability impact.
 
 ## Further Reading
 
-- `references/cloud-deep-dive.md` — Cloud Architecture Deep Dive
-- `references/cloud-patterns.md` — Cloud Patterns Reference
+- `references/cloud-deep-dive.md` — Questions for a Well-Architected review, migration strategies and security concerns
+
+### Editions and dates
+
+These were looked up on 2027-01-01. Standards change, so check the source again
+before a date or an edition decides something.
+
+| Source | Edition seen |
+|--------|--------------|
+| AWS Well-Architected Framework | Update of November 2026; six pillars, now in one document |
+| Google Cloud Well-Architected Framework | Six pillars, with sustainability |
 
 ## Cross-skill handoff
 
