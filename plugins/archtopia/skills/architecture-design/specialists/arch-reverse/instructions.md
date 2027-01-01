@@ -68,7 +68,7 @@ What the files leave open stays open:
 - Without deployment files, describe the processes that the code shows. Hosts, users and settings are `unknown`.
 - A deployment file shows how something can be started, not how production looks.
 - If the code refers to files that are not there, list them. Mark them `missing`, mark what depends on them, and ask whether they are unwritten or were left out.
-- Name a style or a pattern only when the parts and links show it, and mark it `inferred`. Do not invent the reason behind a decision.
+- Name a style or a pattern only when the parts and links show it, and mark it `inferred`. The row `arch-reverse` in `../../catalog/by-skill.md` says where to look up names. Do not invent the reason behind a decision.
 - If you cannot read a source, say which one and what it could have shown.
 
 **Unfinished is not a defect.** Do not list an unbuilt part as a finding, a risk or bad design. Do not fill a gap with what such systems usually have.
