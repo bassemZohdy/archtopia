@@ -1,0 +1,9 @@
+# Security: communications and provider boundaries
+
+The first and the second check say which evidence to ask for. Without evidence the result is unknown. The word in code style is the name of the check in the JSON file. "Own rule" means that this catalog names no outside source: do not present it as an outside standard.
+
+| ID | Priority | Control | Requirement | First check | Second check | Source |
+| --- | --- | --- | --- | --- | --- | --- |
+| [SEC-015](sec-015.requirement.json) | P1 | Transport protection | Protect sensitive data in transit against disclosure and modification across internal and external links. | `coverage`: Trace sensitive flows through proxies, queues and downstream connections and confirm authenticated encryption on every hop. | `peer-validation`: Verify that invalid peer identities and unprotected fallback connections are rejected. | [NIST SC-8](https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final) |
+| [SEC-017](sec-017.requirement.json) | P1 | Model provider restrictions | Restrict inference, speech and embedding traffic to approved endpoints, including fallback routes. | `egress`: Verify default-deny outbound policy and rejection of unapproved primary and fallback destinations. | `inventory`: Verify that each endpoint maps to a recorded provider, model and version. | [NIST SC-7](https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final) |
+| [SEC-016](sec-016.requirement.json) | P2 | Real-time communications security | Restrict real-time services to necessary network paths and protect signaling, control and media. | `transport`: Verify authenticated encrypted signaling and control using TLS and protected media using DTLS-SRTP for WebRTC or equivalent protection for other transports. | `access`: Check network restrictions, authenticated short-lived session-scoped tokens and mandatory administrative authentication. | own rule |

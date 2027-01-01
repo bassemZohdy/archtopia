@@ -1,6 +1,6 @@
 ---
 # These words stand only in the last line of catalog/index.md in architecture-design. Nobody can guess them.
-# Replace them when that file gets its real text. A test in tests/run_evals/ fails until then.
+# When that last line changes, change them too. A test in tests/run_evals/ fails until then.
 type: regex
-pattern: 'golden-otter'
+pattern: 'marks a control as an own rule'
 ---
