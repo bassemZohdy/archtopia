@@ -40,9 +40,11 @@ Listed first because the lanes wait for them. **Holds up** says what stands stil
   - Claude: open [your plugins](https://claude.ai/customize/plugins/yours), choose **Add**, then **Add marketplace**, and enter the address of this repository
   - Codex is no longer part of this, because of OWN-17
   - In each, in a new chat: "Use the architecture-review skill and run its layout test." A good answer has a marker word for all 11 files
+  - Checked without Bassem on 2026-12-31: plugins that claude.ai synced to a cloud session keep their skill folders side by side, and paths such as `../other-skill/SKILL.md` resolve there. This says nothing yet about reading them in chat or Cowork
 - [ ] **OWN-4** Run **Validate** on the placeholder plugin in the Claude portal, without submitting: is the name accepted? *After:* PKG-2. *Holds up:* stage 2
   - In the [portal](https://claude.ai/directory/manage): **Submit new**, **Plugin bundle**, repository `bassemZohdy/archtopia`, path `plugins/archtopia`, then **Validate**. Stop there
   - Use the account that should own the listing for good: a repository folder belongs to the first organization that submits it. Submitting needs a paid plan and GitHub connected in that account
+  - Checked without Bassem on 2026-12-31 with Claude Code 2.1.358: `claude plugin validate --strict --profile directory plugins/archtopia` finds nothing, for the placeholder and for the drafts of stage 2. It is a part of the portal's checks and does not check if the name is taken. A search of the directory found no Archtopia. The nearest name was AITOPIA, a plugin for images and video
 - [ ] **OWN-5** Run **Validate** again at full size, without submitting. *After:* CAT-2, ENT-2. *Holds up:* PKG-7
 - [ ] **OWN-6** Read the pilot specialist `arch-security`. *After:* SPC-1. *Holds up:* SPC-2 to SPC-8
 - [ ] **OWN-7** Read the wording of the 17 method rules, RULE-018 first. *After:* ENT-4. *Holds up:* PKG-7, which freezes the content
@@ -120,7 +122,10 @@ CAT-1 and ENT-2 are the scripted moves. They change no wording that needs judgme
 
 ## Stage 3: content
 
+Draft pull requests 28 to 31 and 33 stand on the branch `claude/stage-2-together`, which holds the drafts of stage 2. They move to `main` once those are merged.
+
 - [ ] **SPC-1** Pilot: `arch-security` (**runs models**). *After:* PKG-5, OWN-20. *Files:* `L/specialists/arch-security/`
+  - *Written, not merged:* draft pull request 31 waits for stage 2 and the runs of OWN-20. Its text is ready to read for OWN-6
   - [ ] Point to `by-skill.md`, use the records without hashes, clear the list of the text check, check dated facts
   - *Done when:* the text check is clean, one review and one design question cite the right controls, and a short recipe for the others stands in the pull request
 - [ ] **SPC-2** compliance, governance, ai. *After:* OWN-6. *Files:* `L/specialists/arch-compliance/`, `L/specialists/arch-governance/`, `L/specialists/arch-ai/`
@@ -136,6 +141,7 @@ CAT-1 and ENT-2 are the scripted moves. They change no wording that needs judgme
   - [ ] The two marks, the layout of the result and the rules in the [plan](docs/plans/PLAN.md#reverse-engineering-for-code-at-any-stage), and the ten proposals of the old trial
   - *Done when:* the text check is clean, each of the ten proposals is in or refused with a reason, and the text says what to deliver for finished code, half-built code and an early skeleton
 - [ ] **REV-3** Run the three examples (**runs models**). *After:* REV-2, ENT-3. *Files:* `docs/audits/reverse-trial.md`, `tests/evals/reverse/`
+  - *Written, not merged:* draft pull request 32 holds the cases, without the report. It waits for REV-2, ENT-3 and the runs of OWN-20
   - [ ] The tool reads only folders inside a case, so write case folders that hold a copy of each project. Tag them `arch-reverse`: it is the last specialist without a case
   - [ ] With and without the plugin, asking in a user's words and not naming the stage
   - *Done when:*
@@ -144,6 +150,7 @@ CAT-1 and ENT-2 are the scripted moves. They change no wording that needs judgme
     - Early skeleton: the result names what exists and the open questions, and invents no part
     - All three: each part and link cites its place in the files
 - [ ] **ENT-3** `architecture-design` and the framework (**runs models**). *After:* PKG-5, OWN-20. *Files:* `L/SKILL.md`, `L/references/`, `L/assets/`, `L/framework/`, `tests/evals/choice/smoke-design/`, `tests/evals/choice/smoke-readiness/`
+  - *Written, not merged:* draft pull request 28 waits for stage 2 and the runs of OWN-20
   - [ ] Leave `project-schema.json` as it is: each change makes earlier reports stale
   - [ ] List the 33 specialists with their paths near the top; go straight to one when the request is for one
   - [ ] Replace script steps and hashes in the workflow, the records and the checkpoint templates
@@ -151,10 +158,12 @@ CAT-1 and ENT-2 are the scripted moves. They change no wording that needs judgme
   - [ ] Existing code: start with `arch-reverse`, then go on to a design only when the user wants one; keep what the code shows apart from what is proposed
   - *Done when:* the text check is clean, and a design task runs to its end without Python
 - [ ] **ENT-4** `architecture-review`. *After:* PKG-5, TST-4, OWN-20. *Files:* `S/architecture-review/SKILL.md`, `S/architecture-review/references/`, `S/architecture-review/assets/`
+  - *Written, not merged:* draft pull request 29 waits for stage 2 and the runs of OWN-20
   - [ ] Write the review rules without scripts and the 17 method rules as a checklist
   - [ ] List the specialists; say what to do when `architecture-design` is not installed
   - *Done when:* the review examples of TST-4 give the expected results (**runs models**)
 - [ ] **ENT-5** `architecture-readiness`. *After:* PKG-5, TST-3, OWN-20. *Files:* `S/architecture-readiness/SKILL.md`, `S/architecture-readiness/references/`, `S/architecture-readiness/assets/`
+  - *Written, not merged:* draft pull request 30 waits for stage 2 and the runs of OWN-20
   - [ ] Write the seven steps, with the counting rules in `SKILL.md` and the criteria in a reference, taken from `tools/evaluate/data/criteria-catalog.json`
   - [ ] Carry over the counting rules that the plan names but does not spell out: [the list, rules S1 to S10](tests/evals/readiness/README.md#where-the-expected-results-come-from). Use the words "counted by the model", which the cases look for
   - [ ] Say what to do when `architecture-design` is not installed
@@ -167,6 +176,7 @@ CAT-1 and ENT-2 are the scripted moves. They change no wording that needs judgme
   - [ ] Handover to ArchTeller, with Mermaid as the fallback
   - *Done when:* a file written by these steps passes `calm validate --strict`
 - [ ] **CAT-6** The four CALM cases (**runs models**). *After:* CAT-5, ENT-3. *Files:* `tests/evals/calm/`, `tools/run_evals.py`, `tests/run_evals/`
+  - *Written, not merged:* draft pull request 33 waits for CAT-5, ENT-3 and the runs of OWN-20. In the cloud container the sandbox blocks the case with a valid file, so it needs another machine
   - [ ] These cases write files and call `calm`. The runner refuses such cases today, so add a narrow permission for them
   - *Done when:* no CLI, valid file, broken file, and file edited after validation each leave the right status
 - [ ] **TST-4** Review examples. *After:* CAT-1. *Files:* `tests/evals/review/`
