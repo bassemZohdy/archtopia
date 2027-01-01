@@ -26,7 +26,7 @@ An **Architecture Decision Record (ADR)** is a document that captures an importa
 
 ## MADR Template (Recommended)
 
-The Markdown Architectural Decision Records (MADR) project provides both simple and elaborate templates.
+The Markdown Any Decision Records (MADR) project provides both simple and elaborate templates.
 
 ### Simple Template
 

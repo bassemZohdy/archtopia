@@ -13,6 +13,24 @@ For a DAP invocation, read `../../framework/contribution-contract.md`. Keep stan
 within their requested scope. Use `assets/review-template.md` and record stimulus/environment/response/threshold scenarios, workload and dataset revisions, measured percentiles, uncertainty and benchmark owner.
 Return evidence-linked proposals and VER plans, not invented approvals or delivery proof.
 
+## Controls from the catalog
+
+The catalog holds controls with an ID, a requirement, checks and a source.
+Use them for a design and for a review, so that the advice can be checked.
+
+1. Read `../../catalog/by-skill.md`, the row `arch-perf`. It names the groups and says how many to load.
+2. Pick the groups from the journeys, the load and the limits of this task, not from habit.
+3. Open the index of each group. Name the ID, the requirement and what the evidence shows.
+4. In a design, tie each control to a measurable goal and to a part of the system. In a review, give one of the
+   four answers `pass`, `fail`, `unknown` or `does not apply`. No evidence means `unknown`, not `fail`.
+5. Where the index says "own rule", say that the control is a rule of this library and not an outside standard.
+6. When no control fits, write the finding without an ID. Never make up an ID.
+
+The same row names patterns. A pattern is a choice, not a duty. A measured bottleneck decides, not an expected one.
+When one fits, name its ID, its cost and what has to be verified beyond the diagram.
+
+If the catalog is missing, go on with this file and say that no control was looked up.
+
 ## Workflow
 
 ```
@@ -158,8 +176,17 @@ business SLO. Keep p50, p95 and p99 visible and record the measurement method.
 
 ## Further Reading
 
-- `references/performance-deep-dive.md` — Performance Engineering Deep Dive
-- `references/performance-patterns.md` — Performance Patterns Reference
+- `references/performance-deep-dive.md` — Error budget policy, choice of SLIs, cache strategies, database techniques and more budgets
+
+### Editions and dates
+
+These were looked up on 2027-01-01. Standards change, so check the source again
+before a date or an edition decides something.
+
+| Source | Edition seen |
+|--------|--------------|
+| Core Web Vitals, "good" at the 75th percentile | LCP 2.5 s, INP 200 ms, CLS 0.1 |
+| First Contentful Paint, "good" | 1.8 s |
 
 ## Cross-skill handoff
 

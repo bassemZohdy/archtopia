@@ -1,41 +1,30 @@
 # API Design Deep Dive
 
-**Source:** OpenAPI 3.1, REST Maturity Model, GraphQL Best Practices
+This file adds to `../instructions.md`. Resource names, methods, status codes, pagination,
+versioning and the error format stand there and are not repeated here. Practices for API
+documents stand in `api-documentation.md`.
 
-## REST Maturity Model
+**Source:** OpenAPI, Richardson Maturity Model, GraphQL and gRPC practice
 
-| Level | Description | Characteristics |
-|-------|-------------|-----------------|
-| **0** | HTTP | Using HTTP as transport |
-| **1** | Resources | URI-based resources |
-| **2** | HTTP Verbs | Proper HTTP methods |
-| **3** | HATEOAS | Hypermedia links |
-
-## API Design Principles
-
-### Richardson Maturity Model
+## Richardson Maturity Model
 
 | Level | Characteristics |
 |-------|-----------------|
-| **Level 0** | Single URI, single method |
+| **Level 0** | Single URI, single method; HTTP as transport |
 | **Level 1** | Multiple URIs (resources) |
 | **Level 2** | HTTP methods (GET, POST, PUT, DELETE) |
-| **Level 3** | HATEOAS (hypermedia) |
+| **Level 3** | HATEOAS (hypermedia links) |
 
-### REST Best Practices
+## Protocol evidence
 
-| Practice | Description |
-|----------|-------------|
-| **Use nouns** | /users, not /getUsers |
-| **Use HTTP methods** | GET, POST, PUT, DELETE |
-| **Version APIs** | /v1/users, /v2/users |
-| **Paginate** | ?page=1&limit=20 |
-| **Filter** | ?status=active&sort=name |
-| **Error handling** | Consistent error format; RFC 9457 Problem Details for HTTP APIs |
+Use [HTTP semantics (RFC 9110)](https://www.rfc-editor.org/rfc/rfc9110.html)
+and [PATCH semantics (RFC 5789)](https://www.rfc-editor.org/rfc/rfc5789.html).
+Idempotence concerns intended server effects, not identical response codes; a
+particular POST/PATCH operation may define safe retry behavior explicitly.
 
-## OpenAPI 3.1 Structure
+## OpenAPI Structure
 
-This example targets 3.1-compatible tooling. OpenAPI 3.2.0 (September 2025) is a
+This example targets 3.1-compatible tooling. OpenAPI 3.2 is a
 compatible feature release that adds, for example, hierarchical tags, streaming
 media types and additional HTTP methods; adopt it only after the generators,
 linters, gateways and documentation tools in the toolchain support it. Select a
@@ -75,41 +64,16 @@ components:
           type: string
 ```
 
-## GraphQL Best Practices
+## GraphQL
 
 | Practice | Description |
 |----------|-------------|
 | **Schema-first** | Design schema before implementation |
-| **Use queries for reads** | Query for reading data |
-| **Use mutations for writes** | Mutation for changing data |
-| **Use subscriptions** | Real-time updates |
-| **Pagination** | Cursor-based pagination |
+| **Queries and mutations** | Queries read data, mutations change it |
+| **Subscriptions** | Real-time updates |
 | **Error handling** | GraphQL error format |
 
-## gRPC Best Practices
+## Versioning by query parameter
 
-| Practice | Description |
-|----------|-------------|
-| **Protobuf syntax** | Choose proto3 or a supported [Edition](https://protobuf.dev/editions/overview/) for the compiler and runtime fleet |
-| **Meaningful names** | Clear service/method names |
-| **Streaming** | Use streaming for large data |
-| **Error handling** | gRPC status codes |
-| **Health checks** | Implement health service |
-
-## API Versioning
-
-| Strategy | Example | Pros | Cons |
-|----------|---------|------|------|
-| **URI** | /v1/users | Explicit | URL proliferation |
-| **Header** | Accept: v1 | Clean URLs | Hidden |
-| **Query** | ?version=1 | Simple | Messy |
-
-## API Documentation Tools
-
-| Tool | Description |
-|------|-------------|
-| **OpenAPI Generator** | Generate client SDKs |
-| **Redocly** | Beautiful API docs |
-| **Swagger UI** | Interactive API explorer |
-| **Stoplight** | API design platform |
-| **Postman** | API development |
+`/users?version=1` is simple, but it mixes the version with the filters. Assess client
+and cache compatibility for every strategy, also for a version in the path.

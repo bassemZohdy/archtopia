@@ -13,6 +13,24 @@ For a DAP invocation, read `../../framework/contribution-contract.md`. Keep stan
 within their requested scope. Use `assets/review-template.md` and record data authority, lineage/source revisions, classification, schema/lifecycle decisions, retention, quality/freshness and restore criteria.
 Return evidence-linked proposals and VER plans, not invented approvals or delivery proof.
 
+## Controls from the catalog
+
+The catalog holds controls with an ID, a requirement, checks and a source.
+Use them for a design and for a review, so that the advice can be checked.
+
+1. Read `../../catalog/by-skill.md`, the row `arch-data`. It names the groups and says how many to load.
+2. Pick the groups from the data domains, the copies and the obligations of this task, not from habit.
+3. Open the index of each group. Name the ID, the requirement and what the evidence shows.
+4. In a design, tie each control to a data domain or a flow. In a review, give one of the
+   four answers `pass`, `fail`, `unknown` or `does not apply`. No evidence means `unknown`, not `fail`.
+5. Where the index says "own rule", say that the control is a rule of this library and not an outside standard.
+6. When no control fits, write the finding without an ID. Never make up an ID.
+
+The same row names patterns. A pattern is a choice, not a duty. The change volume, the staleness that is allowed and the team decide.
+When one fits, name its ID, its cost and what has to be verified beyond the diagram.
+
+If the catalog is missing, go on with this file and say that no control was looked up.
+
 ## Workflow
 
 ```
@@ -44,6 +62,8 @@ Return evidence-linked proposals and VER plans, not invented approvals or delive
 | **Attributes** | Properties (name, email) |
 | **Relationships** | Connections (Customer has Orders) |
 | **Normalization** | Reduce redundancy (1NF, 2NF, 3NF) |
+
+The normal forms, cardinality and query patterns stand in `references/data-modeling.md`.
 
 ### Dimensional Modeling
 
@@ -150,7 +170,7 @@ Source System → Ingestion → Processing → Storage → Consumption
 | **Public** | Publicly readable | Integrity, availability and controlled writes |
 | **Internal** | Business use only | Access control |
 | **Confidential** | Sensitive data | Encryption, audit |
-| **Restricted** | Highly sensitive | Strict controls |
+| **Restricted** | Highly sensitive | Strict controls, MFA |
 
 ## Step 6: Data Security
 
@@ -181,8 +201,7 @@ from derived copies and state the maximum acceptable staleness.
 
 ## Further Reading
 
-- `references/data-deep-dive.md` — Data Architecture Deep Dive
-- `references/data-modeling.md` — Data Modeling Reference
+- `references/data-modeling.md` — Principles, normal forms, star schema, NoSQL query patterns, quality measures and tools
 
 ## Cross-skill handoff
 

@@ -34,6 +34,16 @@ an unchecked item is not automatically a defect or a DAP gate failure.
 - [ ] Domain types carry no persistence annotations or SQL-shaped design
 - [ ] Composition used instead of inheritance hierarchies deeper than two levels
 
+## Controls checked
+
+One row for each control that was looked up in the catalog. Without evidence the answer is `unknown`.
+
+| Control ID | Requirement in short | Boundary or change scenario | Answer: pass / fail / unknown / does not apply | Evidence or what is missing |
+| --- | --- | --- | --- | --- |
+
+Groups that would fit but were not opened:
+Patterns considered, by ID, and why each was taken or left:
+
 ## Disposition
 
 Do not sum checkmarks into an architecture-health or readiness score. Rank confirmed

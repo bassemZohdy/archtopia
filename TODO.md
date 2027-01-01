@@ -96,13 +96,16 @@ Listed first because the lanes wait for them. **Holds up** says what stands stil
 - [ ] **SPC-6** patterns, principles, antipatterns, migration, refactoring. *After:* SPC-1. *Files:* `L/specialists/arch-patterns/`, `L/specialists/arch-principles/`, `L/specialists/arch-antipatterns/`, `L/specialists/arch-migration/`, `L/specialists/arch-refactoring/`
 - [ ] **SPC-7** frontend, accessibility, usability, diagrams, interview. *After:* SPC-1. *Files:* `L/specialists/arch-frontend/`, `L/specialists/arch-accessibility/`, `L/specialists/arch-usability/`, `L/specialists/arch-diagrams/`, `L/specialists/arch-interview/`
 - [ ] **SPC-8** decision, doc: the two with the most templates. *After:* SPC-1. *Files:* `L/specialists/arch-decision/`, `L/specialists/arch-doc/`
+  - Written on 2027-01-01, one pull request each: 37 to 43. They wait for OWN-6
   - *SPC-2 to SPC-8 are done when:* the text check is clean for their folders, and each specialist follows the recipe of the pilot
 - [ ] **TST-12** What is left of the runs for the content that was merged before its runs (**runs models**). *After:* OWN-20. *Files:* `docs/audits/runs.md`; what fails is corrected in a pull request for the files that it concerns
-  - Smoke, the design, review, readiness and reverse engineering cases have been run: [log](docs/audits/runs.md)
+  - Smoke, the design, review, readiness and reverse engineering cases have been run, and the cases by area on the new texts of SPC-2 to SPC-8: [log](docs/audits/runs.md)
+  - Written, waits for the review: pull request 44. A question about one concern now opens its specialist
   - [ ] The two [CALM cases](tests/evals/calm/README.md) that call the CLI. The sandbox of the cloud container blocks them, so they need another machine with Linux, macOS or WSL2
   - [ ] Bassem: what should the two reviews of the order desk expect for "Copies of data are kept current"? All four runs of `review-order-desk` and `review-order-desk-again` say `unknown`, because of the standby replica or the copied invoice address. Suggested: accept `unknown` when the answer gives one of these reasons
   - *Done when:* both are settled, and the log counts the runs
 - [ ] **PKG-6** Make the text checks block. *After:* OWN-6, SPC-2, SPC-3, SPC-4, SPC-5, SPC-6, SPC-7, SPC-8. *Files:* `tools/check_text.py`, `tests/text/`
+  - Written on the branch `claude/pkg-6-text-blocks`. Together with the pull requests 37 to 43, the list is empty. Its pull request opens after them, because its check fails before
   - *Done when:* the list of open places is empty, and CI fails on a new one
 - [ ] **WCH-3** Model step and pull requests, only with Bassem's yes (**runs models**). *After:* WCH-4, PKG-6. *Files:* `tools/watch/`, `tests/watch/`, `.github/workflows/watch.yml`
   - *Blocks nothing.* The release does not wait for it, and it pauses from PKG-7 to the release
@@ -111,12 +114,13 @@ Listed first because the lanes wait for them. **Holds up** says what stands stil
 ## Stage 4: trial
 
 - [ ] **PKG-7** Catch up. *After:* PKG-6, TST-12, OWN-3, OWN-5, OWN-7. *Files:* `S/`, `tools/import_arch_clam.py`, `tools/import_arch_skills.py`
-  - [ ] Carry over what changed in the old repositories since the pinned commits; then delete the two import scripts
+  - [ ] Carry over what changed in the old repositories since the pinned commits; then delete the two import scripts. Looked up on 2027-01-01: neither has a new commit on `main`
   - [ ] Apply what Bassem found in OWN-5 and OWN-7
   - [ ] Recheck products, editions of standards and legal dates that the lanes checked too long ago, and the source links of the controls
   - *Done when:* each dated fact has a check date, and the content is frozen for the trial
 - [ ] **TST-6** Trial cases. *After:* OWN-8. *Files:* `tests/evals/trial/`, `docs/audits/trial-plan.md`
   - [ ] One design task, one CALM file, the real system, and direct requests such as "review my threat model"; take the first two from the [examples](docs/plans/PLAN.md#examples) `online-shop` and `clinic-booking`, and add `half-built-project`
+  - Written without the real system: pull request 45. What waits for OWN-8 is that system and its judge
   - *Done when:* requests, expected results and the way to judge them are committed before any run
 - [ ] **TST-7** Regression in Claude Code (**runs models**). *After:* PKG-7, TST-6, TST-10, OWN-21. *Files:* `docs/audits/trial-claude-code.md`
   - [ ] First `python tools/run_evals.py check --complete`: no specialist may be without a case

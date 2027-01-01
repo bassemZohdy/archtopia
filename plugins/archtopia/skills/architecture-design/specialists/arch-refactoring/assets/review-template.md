@@ -44,3 +44,13 @@ Record before/after structure IDs, preserved behavior and characterization evide
 
 Leave execution evidence empty for planned verification. A recommendation,
 checkbox or generated test is not proof of implementation or human approval.
+
+### Controls checked
+
+One row for each control that was looked up in the catalog. Without evidence the answer is `unknown`.
+
+| Control ID | Requirement in short | Place in the code | Answer: pass / fail / unknown / does not apply | Evidence or what is missing |
+| --- | --- | --- | --- | --- |
+
+Groups that would fit but were not opened:
+Patterns considered, by ID, and why each was taken or left:

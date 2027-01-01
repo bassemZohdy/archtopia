@@ -28,6 +28,16 @@ Copy this into review notes when auditing a system or module for anti-patterns.
 |----------|-------|------------|------------------------|
 | | | | |
 
+## Controls checked
+
+One row for each control that was looked up in the catalog. Without evidence the answer is `unknown`.
+
+| Control ID | Requirement in short | Observed place | Answer: pass / fail / unknown / does not apply | Evidence or what is missing |
+| --- | --- | --- | --- | --- |
+
+Groups that would fit but were not opened:
+Patterns considered, by ID, and why each was taken or left:
+
 ## Impact Ranking
 
 Rank by change frequency × coupling radius (not by ugliness):

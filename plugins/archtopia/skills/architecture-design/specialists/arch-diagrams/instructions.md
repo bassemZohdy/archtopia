@@ -18,6 +18,20 @@ questions, and validation status. A rendered image or diagram source is not proo
 that the deployed system matches it, and a planned verification is not execution
 evidence.
 
+## Patterns and CALM from the catalog
+
+The catalog names common structures with an ID, and says what a diagram cannot show about them.
+
+1. Read `../../catalog/by-skill.md`, the row `arch-diagrams`. It says what to load.
+2. When a structure looks like a known pattern, name its ID and the elements that show it.
+   When only a part fits, say "similar to" and name what is missing.
+3. A drawn pattern does not prove that the running system has it. Say what has to be verified beyond the diagram.
+4. Show a control only when the user or another specialist gave it. Keep the ID that it came with.
+5. Follow `../../catalog/calm.md` only when the user wants CALM.
+6. Never make up an ID.
+
+If the catalog is missing, go on with this file and say that nothing was looked up.
+
 ## Reverse-engineered views
 
 When `arch-reverse` supplies a recovered architecture, retain stable IDs,
@@ -141,6 +155,7 @@ generated-only images with no recoverable model.
 - [ ] Direction, protocol, sync/async behavior and important failure paths are clear.
 - [ ] Legend, alternative text and non-color semantics are present where needed.
 - [ ] Diagram agrees with neighboring views and linked REQ/CON/DES/ADR records.
+- [ ] Named patterns have an ID from the catalog, and what the view cannot show is listed.
 - [ ] Sensitive values are absent and assumptions/unresolved questions are visible.
 - [ ] Source is editable, renderable and covered by a review/freshness trigger.
 

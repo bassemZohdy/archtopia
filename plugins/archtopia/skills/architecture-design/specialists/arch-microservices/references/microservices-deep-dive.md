@@ -19,7 +19,6 @@ Extended patterns, sizing heuristics, and operational guidance.
 
 | Anti-Pattern | Why It Fails |
 |--------------|--------------|
-| **Nano Services** | More services than developers; overhead dominates |
 | **Entity Services** | CRUD wrappers around single tables — no business logic |
 | **Tech Services** | "The Redis service", "The Email service" — utility, not business |
 | **Sync Chain** | A→B→C→D synchronous calls; latency multiplies, failures cascade |

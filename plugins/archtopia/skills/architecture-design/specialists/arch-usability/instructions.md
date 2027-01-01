@@ -13,6 +13,11 @@ For a DAP invocation, read `../../framework/contribution-contract.md`. Keep stan
 within their requested scope. Use `assets/review-template.md` and record research/source IDs, participant/task context, consent/privacy boundaries, success criteria, uncertainty and observed versus heuristic findings.
 Return evidence-linked proposals and VER plans, not invented approvals or delivery proof.
 
+## Controls from the catalog
+
+Read `../../catalog/by-skill.md`, the row `arch-usability`. When it names no group, do not search the
+catalog. Name the heuristic or the observed task instead. Never make up an ID.
+
 ## Workflow
 
 ```
@@ -64,13 +69,18 @@ Return evidence-linked proposals and VER plans, not invented approvals or delive
 
 ### Severity Rating
 
-| Rating | Description |
-|--------|-------------|
-| **0** | Not a usability problem |
-| **1** | Cosmetic issue |
-| **2** | Minor usability problem |
-| **3** | Major usability problem |
-| **4** | Catastrophic usability problem |
+| Rating | Description | Example of an action |
+|--------|-------------|----------------------|
+| **0** | Not a usability problem | No action |
+| **1** | Cosmetic issue | Fix if time permits |
+| **2** | Minor usability problem | Fix in next sprint |
+| **3** | Major usability problem | Fix before release |
+| **4** | Catastrophic usability problem | Fix immediately |
+
+Assess each observed problem from its frequency, impact and persistence, using
+[Nielsen's severity guidance](https://www.nngroup.com/articles/how-to-rate-the-severity-of-usability-problems/).
+A heuristic category does not have an inherent severity. Agree remediation timing
+from user impact and release context.
 
 ## Step 3: Information Architecture
 
@@ -160,7 +170,7 @@ score, not a percentage of satisfied users; report sample size and uncertainty.
 
 ## Further Reading
 
-- `references/usability-heuristics.md` — Usability Heuristics Reference
+- [Severity of usability problems](https://www.nngroup.com/articles/how-to-rate-the-severity-of-usability-problems/) by Jakob Nielsen
 
 ## Cross-skill handoff
 

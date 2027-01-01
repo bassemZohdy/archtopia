@@ -15,6 +15,23 @@ For a DAP invocation, read `../../framework/contribution-contract.md`. Keep stan
 within their requested scope. Use `assets/template.md` and record protected decision/requirement, rule ID and scope, measurement, tolerated variance, owner, evidence output, failure action and exception expiry.
 Return evidence-linked proposals and VER plans, not invented approvals or delivery proof.
 
+## Controls from the catalog
+
+The catalog gives each control an evidence check, and each pattern a list of what to
+verify beyond the diagram. This specialist turns both into fitness functions or manual checks.
+
+1. Read `../../catalog/by-skill.md`, the row `arch-fitness`. It says what to load.
+2. Start from the controls and patterns that were already selected for this task. Do not select new ones here.
+   When nothing was selected, say so and work from the requirements.
+3. For each of them open the evidence check, or the part "Verify beyond the diagram".
+   Write one check that would show `pass` and one observation that would show `fail`.
+4. Give one of the four answers `pass`, `fail`, `unknown` or `does not apply`.
+   A planned check that did not run is `unknown`, not `pass`.
+5. Where the index says "own rule", say that the control is a rule of this library and not an outside standard.
+6. Never make up an ID. Without a control, name the requirement or the decision instead.
+
+If the catalog is missing, go on with this file and say that no control was looked up.
+
 ## Translating architecture review rules into verifiable checks
 
 When a profile-driven architecture review rule can be objectively checked,
@@ -98,7 +115,7 @@ From your ADRs, extract decisions that can be automated:
 
 Write tests that verify each decision, keeping them deterministic and fast:
 - Name each test after the decision it guards (e.g. `ServicesMustNotReferenceInfrastructure`).
-- Prefer real dependency-analysis tools (ArchUnit, dependency-cruiser, Spring's `BeanFactory`) over ad-hoc regex.
+- Prefer real dependency-analysis tools (ArchUnit, dependency-cruiser, Spring Modulith) over ad-hoc regex.
 - Make failures self-documenting: the assertion message should state the violated rule and where to read the ADR.
 
 The patterns and tools below give concrete starting points.
@@ -196,6 +213,7 @@ profile, warm-up, sample count, error reporting and a declared environment.
 |------|----------|---------|
 | [ArchUnit](https://www.archunit.org/) | Java | Architecture unit testing |
 | [dependency-cruiser](https://github.com/sverweij/dependency-cruiser) | JavaScript/TypeScript | Architecture testing & dependency rules |
+| [ArchUnitTS](https://github.com/LukasNiessen/ArchUnitTS) | TypeScript | Architecture testing |
 | [SonarQube](https://www.sonarsource.com/) | Multi | Code quality gates |
 | [Checkstyle](https://checkstyle.org/) | Java | Code style enforcement |
 | [ESLint](https://eslint.org/) | JavaScript | Code quality |
@@ -290,7 +308,7 @@ Read `references/automation-reference.md` for detailed automation guidance.
 
 ## Further Reading
 
-- `references/fitness-functions.md` — Fitness Functions Reference
+- `references/automation-reference.md` — What else can be automated, and which specialist covers it
 
 ## Cross-skill handoff
 

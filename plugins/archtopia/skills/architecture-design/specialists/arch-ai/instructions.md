@@ -13,6 +13,24 @@ For a DAP invocation, read `../../framework/contribution-contract.md`. Keep stan
 within their requested scope. Use `assets/review-template.md` and record model/prompt/corpus/evaluation-set revisions, permitted tool actions, risk-specific thresholds, human gates, fallback and spend limits.
 Return evidence-linked proposals and VER plans, not invented approvals or delivery proof.
 
+## Controls from the catalog
+
+The catalog holds controls with an ID, a requirement, checks and a source.
+Use them for a design and for a review, so that the advice can be checked.
+
+1. Read `../../catalog/by-skill.md`, the row `arch-ai`. It names the groups and says how many to load.
+2. Pick the groups from the tools, the data and the model calls of this task, not from habit.
+3. Open the index of each group. Name the ID, the requirement and what the evidence shows.
+4. In a design, tie each control to a risk and to a part of the system. In a review, give one of the
+   four answers `pass`, `fail`, `unknown` or `does not apply`. No evidence means `unknown`, not `fail`.
+5. Where the index says "own rule", say that the control is a rule of this library and not an outside standard.
+6. When no control fits, write the finding without an ID. Never make up an ID.
+
+The same row names patterns. A pattern is a choice, not a duty. Compare it with a fixed workflow or an ordinary search first.
+When one fits, name its ID, its cost and what has to be verified beyond the diagram.
+
+If the catalog is missing, go on with this file and say that no control was looked up.
+
 ## Workflow
 
 ```
@@ -161,19 +179,36 @@ cost. Track cost per successful task and alert on anomalies (see arch-cost).
 Use the [NIST AI RMF Generative AI Profile](https://www.nist.gov/itl/ai-risk-management-framework)
 and the [OWASP GenAI Security Project](https://genai.owasp.org/llm-top-10/) when
 the system has material safety, privacy or security impact: the Top 10 for LLM
-Applications (2025) for model-facing risks and the Top 10 for Agentic Applications
+Applications (2026) for model-facing risks and the Top 10 for Agentic Applications
 (2026, ASI01-ASI10) for goal hijack, tool misuse, identity abuse, memory poisoning,
 inter-agent communication and cascading failures. For MCP-based tool integration,
-also check the [OWASP MCP Top 10](https://owasp.org/projects/mcp-top-10).
+also check the [OWASP MCP Top 10](https://owasp.org/projects/mcp-top-10), which is
+still a beta. [MITRE ATLAS](https://atlas.mitre.org/) lists known attack techniques
+against AI systems and helps to choose the tests.
 
 Pin the protocol revisions that clients, servers and agents actually negotiate.
 The [MCP 2026-07-28 revision](https://modelcontextprotocol.io/specification/) is
 stateless (no protocol-level session or initialization handshake), so carry
 identity, tenancy and authorization on every request rather than in session
 state. For agent-to-agent delegation, the Linux Foundation
-[A2A protocol](https://a2a-protocol.org/) reached v1.0 in 2026; verify the
+[A2A protocol](https://a2a-protocol.org/) has a stable version 1.0; verify the
 remote agent's identity and authority instead of trusting a self-described Agent
 Card, and apply the same least-privilege and approval rules as for tools.
+
+### Editions and dates
+
+These were looked up on 2027-01-01. Standards change, so check the source again
+before a date or an edition decides something.
+
+| Source | Edition seen |
+|--------|--------------|
+| OWASP Top 10 for LLM Applications | 2026 |
+| OWASP Top 10 for Agentic Applications | 2026 |
+| OWASP MCP Top 10 | Beta; the risks carry the label 2025 |
+| NIST AI RMF and Generative AI Profile | 1.0, and NIST AI 600-1 of July 2024 |
+| MITRE ATLAS | 2026.12 |
+| MCP | Revision 2026-07-28 |
+| A2A | 1.0, March 2026 |
 
 ## Cross-skill handoff
 

@@ -36,10 +36,8 @@
 ```yaml
 # GitHub Actions
 - name: Build docs
-  run: |
-    npm run build:docs
-    npm run test:docs
-    
+  run: build the documentation and test it with the commands of the repository
+
 # Publish with the repository's adopted deployment workflow and permissions.
 # Pin third-party actions to reviewed commit SHAs and verify artifact paths.
 ```
@@ -47,6 +45,8 @@
 ## Documentation Quality
 
 ### Metrics
+
+The targets are examples. Set them with the owner of the documentation.
 
 | Metric | Target |
 |--------|--------|

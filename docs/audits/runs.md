@@ -6,7 +6,7 @@ Bassem allows model runs step by step ([plan](../plans/PLAN.md#how-runs-are-limi
 | --- | --- | --- | --- |
 | 10 and 6, on 2026-12-30 | [Usage trial](usage-trial.md) | 16 | 0 |
 | 50, on 2026-12-31 | Step 1: descriptions and move. Sonnet only, two batches of 25, a pause between them for the limit of the Pro plan, a report after each | 47 | 3 |
-| 130, on 2027-01-01 | Step 2: content. Sonnet only | 41 | 89 |
+| 130, on 2027-01-01 | Step 2: content. Sonnet only | 104 | 26 |
 
 ## Step 1, batch 1: 25 runs on 2026-12-31
 
@@ -79,3 +79,32 @@ The answers were also read by hand, except for smoke and the audit run before th
 - **Corrected in pull request 36:** three places in `arch-reverse` and `architecture-readiness`.
 - **Not run:** the two CALM cases that call the CLI, because the sandbox of this container blocks them.
 - **Usage:** 2,888,378 tokens in, of these 2,083,030 from the cache; 170,689 out; 19 minutes; about 5.13 USD at list price. That is about 70,000 tokens in per run. No limit was reached. The share of the plan's limits is unknown: only Bassem sees the usage page.
+
+## Step 2, second part: 63 runs on 2027-01-01
+
+Same model and version, with the plugin only. They test the new texts of SPC-2 to SPC-8, before anything of them is merged: a local copy of `main` with the branches of pull requests 37 to 43, and from the second round on with that of pull request 44.
+
+| Round | Runs | Result |
+| --- | --- | --- |
+| 1. Smoke, and 16 cases by area | 19 | Smoke and three cases passed, 13 missed one check each |
+| 2. Missed cases again, after the first correction, and four requests from `choice` | 19 | 14 passed, two missed one check each, three stopped at the usage limit |
+| 3. Cases by area that had not run yet, and two from round 1 again | 14 | 8 passed, 6 missed one check each |
+| 4. Four missed cases again, after the second correction, three requests that need no skill, smoke, and the whole design `repair-requests` | 11 | All passed |
+
+**Where the cases by area stand now,** counting the last run of each on the new texts: 26 of 29 passed. `clinic-invoices` is not among them: it belongs to the pilot, whose text did not change. The other three:
+
+- `overview-for-new-colleagues` opened `arch-reverse` and not `arch-doc`. For existing code the skill sends it there. The answer is right: it says that the reason for choosing Redis is written nowhere.
+- `stock-booking-diagram` and `festival-ticket-sale` gave right answers in words that the patterns did not know. The patterns are wider now and match these answers. They were not run again.
+
+**What was found and corrected:**
+
+- **No specialist was opened.** In 11 cases of round 1, the model answered a small question by itself, or used the review skill without the specialist that the case is about. These answers passed all other checks, but the plugin had little part in them. Pull request 44 names such questions in the description of `architecture-review`, and its text asks for the specialist. Each of the 11 has opened the right one since then. The same happened with three cases of round 3, until the description named their subjects too.
+- **Weights that add up to 105.** One answer in `broker-decision` called the arithmetic of the table correct. `arch-decision` now says to add up the weights of a table that somebody else made (pull request 43). The next answer found it.
+- **Patterns that were too narrow:** four, in `checkout-on-a-slow-day`, `festival-ticket-sale` (two) and `stock-booking-diagram`. They were changed after the answers were read, in pull request 44.
+
+**Read by hand,** some of them only in part: the answers of rounds 2 and 3 to the cases by area, except for `sign-up-form`, `order-and-stock`, `museum-picture-archive`, `split-into-services` and the second ones of `checkout-on-a-slow-day` and `festival-ticket-sale`; and `repair-requests`. Of round 1 only `checkout-on-a-slow-day` and `festival-ticket-sale`. For the rest, the patterns were the only check.
+
+- **Control IDs:** every ID of the catalog that an answer cites exists. A script compared them. Whether each fits was not checked one by one.
+- **Nothing loads without need:** three requests that need no skill loaded none, also with the longer description. `old-threat-model` and `old-employee-directory` still reach `architecture-design`.
+- **How far to trust it:** one run each on the last texts, on one model, and without a comparison to answers without the plugin. That is the task of the trial.
+- **Usage:** 4,117,950 tokens in, of these 3,040,297 from the cache; 189,977 out; 24 minutes; about 6.51 USD at list price. The five-hour limit of the plan was reached once, at 12:50 UTC. The three runs that it stopped count as used.

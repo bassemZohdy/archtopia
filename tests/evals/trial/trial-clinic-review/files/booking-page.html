@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Booking</title>
+<style>
+  .time { display: inline-block; width: 70px; padding: 8px; margin: 2px; color: #fff; }
+  .free { background: #3a9a4a; }
+  .taken { background: #c0392b; }
+  *:focus { outline: none; }
+</style>
+</head>
+<body>
+<h1>Book a visit</h1>
+<form id="visit">
+  <input name="name" placeholder="Name">
+  <input name="birthday" placeholder="Birthday">
+  <input name="insurance" placeholder="Insurance number" required>
+  <input name="phone" placeholder="Phone">
+  <input name="reason" placeholder="Why do you come?">
+</form>
+<div id="times"></div>
+<p id="message"></p>
+<script>
+  let chosen;
+
+  function show(times) {
+    for (const time of times) {
+      const box = document.createElement("div");
+      box.className = "time " + (time.free ? "free" : "taken");
+      box.textContent = time.at;
+      box.onclick = () => { chosen = time.at; book(); };
+      document.getElementById("times").append(box);
+    }
+  }
+
+  async function book() {
+    const form = document.getElementById("visit");
+    if (!form.reportValidity()) return;
+    const answer = await fetch("/visits", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ at: chosen, ...Object.fromEntries(new FormData(form)) }),
+    });
+    if (answer.status === 401) location.href = "/sign-in";
+    else document.getElementById("message").textContent = answer.ok ? "Done" : "Error " + answer.status;
+  }
+
+  fetch("/times").then((answer) => answer.json()).then(show);
+</script>
+</body>
+</html>

@@ -1,5 +1,7 @@
 # Architecture Automation Reference
 
+The practices for the pipeline and the tools for infrastructure stand in `arch-devops`.
+
 ## Automation Categories
 
 | Category | Skills | Automation |
@@ -12,16 +14,6 @@
 | **Monitoring** | arch-observability | Alert automation |
 | **Cost** | arch-cost | Cost optimization automation |
 
-## CI/CD Best Practices
-
-| Practice | Description |
-|----------|-------------|
-| **Fast builds** | Keep commit-stage feedback short (about 10 minutes is a common goal); set the target from measured team feedback needs |
-| **Parallel stages** | Run independent tests together |
-| **Artifact immutability** | Same artifact across environments |
-| **Automated rollback** | Quick recovery capability |
-| **Feature flags** | Decouple deploy from release |
-
 ## Documentation Automation
 
 | Source | Tool | Output |
@@ -30,12 +22,3 @@
 | **Code Comments** | JSDoc, Javadoc | API Reference |
 | **Database Schema** | SchemaSpy | ER Diagrams |
 | **Architecture** | Structurizr | C4 Diagrams |
-
-## Infrastructure Automation
-
-| Tool | Use Case |
-|------|----------|
-| **Terraform** | Infrastructure provisioning |
-| **Ansible** | Server configuration |
-| **Pulumi** | IaC with code |
-| **CloudFormation** | AWS provisioning |
