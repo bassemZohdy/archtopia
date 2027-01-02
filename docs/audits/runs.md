@@ -7,6 +7,7 @@ Bassem allows model runs step by step ([plan](../plans/PLAN.md#how-runs-are-limi
 | 10 and 6, on 2026-12-30 | [Usage trial](usage-trial.md) | 16 | 0 |
 | 50, on 2026-12-31 | Step 1: descriptions and move. Sonnet only, two batches of 25, a pause between them for the limit of the Pro plan, a report after each | 47 | 3 |
 | 130, on 2027-01-01 | Step 2: content. Sonnet only | 104 | 26 |
+| 40, on 2027-01-02 | Step 3, first part: the large cases of the [trial](trial-plan.md) and the real system. A report before the rest | 0 | 40 |
 
 ## Step 1, batch 1: 25 runs on 2026-12-31
 

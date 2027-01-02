@@ -59,7 +59,9 @@ Listed first because the lanes wait for them. **Holds up** says what stands stil
 - [ ] **OWN-15** In the repository settings, turn on "Automatically delete head branches" and "Private vulnerability reporting". *After:* OWN-1. *Holds up:* nothing; until then Bassem deletes merged branches by hand, because sessions may not
   - Seen on 2026-12-31: both are off. `SECURITY.md` sends people to the second one
   - Give the repository a description, topics and the address of the page: today the description is only "Archtopia"
-- [ ] **OWN-21** Say how many runs the trial may use. *Holds up:* TST-7, TST-9
+- [ ] **OWN-21** Say how many runs the rest of the trial may use, after the report on the first part. *Holds up:* the rest of TST-7, TST-9
+  - Allowed on 2027-01-02: 40 runs for the first part, the large cases and the real system with their repeats
+  - Worked out for the whole trial: 188 runs with each case once, and up to 300 with repeats. That leaves out the cases of `choice` without the plugin, because they only check which skill is used. The [plan](docs/plans/PLAN.md#the-trial) still has them, so this is for Bassem to decide too
 - [ ] **OWN-18** Decide which sources join the list, and whether a model analyses the news that the nightly job finds, with which login and how many runs. *After:* WCH-2. *Holds up:* WCH-4
   - Gartner: its terms of use forbid robots. Read them, or leave it out. X: needs a paid key
 - [ ] **OWN-19** Delete arch-calm, the former arch-clam, on GitHub. *After:* RET-4. *Holds up:* RET-3
@@ -109,7 +111,7 @@ Listed first because the lanes wait for them. **Holds up** says what stands stil
   - *Done when:* requests, expected results and the way to judge them are committed before any run
 - [ ] **TST-7** Regression in Claude Code (**runs models**). *After:* PKG-7, TST-6, TST-10, OWN-21. *Files:* `docs/audits/trial-claude-code.md`
   - [ ] First `python tools/run_evals.py check --complete`: no specialist may be without a case
-  - [ ] Measure the first three large cases and report before the rest; then one suite at a time
+  - [ ] First part, at most 40 runs: the large cases and the real system. Measure the first three, then report to Bassem before the rest. Then one suite at a time
   - [ ] Once with and once without the plugin; three times where they differ or fail; a second, small model for the smoke and choice cases and what failed
   - *Done when:* better, same or worse is recorded for each case, with the number of runs and the tokens
 - [ ] **TST-9** Trial on a machine without Python and Node (**runs models**). *After:* PKG-7, TST-6, OWN-21. *Files:* `docs/audits/trial-plain-machine.md`

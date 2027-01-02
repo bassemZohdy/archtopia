@@ -5,7 +5,7 @@ What the [trial](../plans/PLAN.md#the-trial) before the release runs, what a goo
 **Still open:**
 
 - The real system, and the person who can judge the answers about it (OWN-8).
-- The number of runs (OWN-21). Nothing starts before that.
+- The number of runs after the first part (OWN-21). For the first part, the six cases below and their repeats, Bassem allowed 40 runs on 2027-01-02. It starts when the content is frozen (PKG-7) and the real system is there. A report follows before anything else runs.
 
 ## The cases
 
