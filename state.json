@@ -34,6 +34,20 @@
    "link": "https://github.com/OWASP/CheatSheetSeries/commit/0be0d90458d2123686a0087c728c71474ba30a7e",
    "source": "owasp-cheat-sheets",
    "title": "Forgot Password: clarify when a URL token counts as used"
+  },
+  {
+   "date": "2027-01-02",
+   "found": "2027-01-02",
+   "link": "https://github.com/OWASP/CheatSheetSeries/commit/648d52c4b4c66611ad6b6a26c60140a7bdeaec24",
+   "source": "owasp-cheat-sheets",
+   "title": "fix(virtual-patching): anchor the reqID rule to the whole value (#3455)"
+  },
+  {
+   "date": "2027-01-02",
+   "found": "2027-01-02",
+   "link": "https://github.com/OWASP/CheatSheetSeries/commit/2606cf2a15865669a8968cac02a9f90d296a40ff",
+   "source": "owasp-cheat-sheets",
+   "title": "docs(csrf): fix WSTG subdomain takeover reference (#3454)"
   }
  ],
  "sources": {
@@ -472,6 +486,10 @@
     "tag:github.com,2008:Grit::Commit/7acd74027f23c2e4bf1cd6cfb580158e4396e7b3",
     "tag:github.com,2008:Grit::Commit/3e708e442163f95d3fc99dc6d208b7fd3619f2fc",
     "tag:github.com,2008:Grit::Commit/427a9fa9eb7ba15cde2b7324d9586d6c1398d203",
+    "tag:github.com,2008:Grit::Commit/ee8b4a2ec9f491a758082931727b21406f92de25",
+    "tag:github.com,2008:Grit::Commit/b70b890f61eaba15fb0e32c5caaa4a0acca89a71",
+    "tag:github.com,2008:Grit::Commit/648d52c4b4c66611ad6b6a26c60140a7bdeaec24",
+    "tag:github.com,2008:Grit::Commit/2606cf2a15865669a8968cac02a9f90d296a40ff",
     "tag:github.com,2008:Grit::Commit/eb2c125e972b211f8eb5e2a4af18e6b0a0f068ab",
     "tag:github.com,2008:Grit::Commit/16797ce90d9f411158d99e77c1312173a9b3ba54",
     "tag:github.com,2008:Grit::Commit/0be0d90458d2123686a0087c728c71474ba30a7e",
@@ -489,9 +507,7 @@
     "tag:github.com,2008:Grit::Commit/a243ed2d1f9ae84e614c9e514fa36daf8b56be71",
     "tag:github.com,2008:Grit::Commit/f61e284235d47f9fcaaff4e8934aef0610a774d7",
     "tag:github.com,2008:Grit::Commit/43d8373458a9370b888301029b8b2d9574db9976",
-    "tag:github.com,2008:Grit::Commit/9221afaa33570343a1e8d2c3530096f0de02c3bc",
-    "tag:github.com,2008:Grit::Commit/ee8b4a2ec9f491a758082931727b21406f92de25",
-    "tag:github.com,2008:Grit::Commit/b70b890f61eaba15fb0e32c5caaa4a0acca89a71"
+    "tag:github.com,2008:Grit::Commit/9221afaa33570343a1e8d2c3530096f0de02c3bc"
    ],
    "since": "2026-12-31"
   },
