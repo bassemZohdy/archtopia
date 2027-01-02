@@ -1,6 +1,6 @@
 # TODO
 
-Work packages for the [plan](docs/plans/PLAN.md). The plan is final since 2026-12-30. Packages run in parallel wherever their **After** allows it.
+Work packages for the [plan](docs/plans/PLAN.md). The plan is final since 2026-12-30. Packages run in parallel wherever their **After** allows it. Every task was last checked against `main` on 2027-01-02.
 
 ## How to read this
 
@@ -57,8 +57,8 @@ Listed first because the lanes wait for them. **Holds up** says what stands stil
 - [ ] **OWN-13** Delist `solution-architecture-skills`, 30 days after acceptance. *After:* RET-1
 - [ ] **OWN-14** Archive arch-skills. *After:* OWN-13, RET-2. *Holds up:* RET-3
 - [ ] **OWN-15** In the repository settings, turn on "Automatically delete head branches" and "Private vulnerability reporting". *After:* OWN-1. *Holds up:* nothing; until then Bassem deletes merged branches by hand, because sessions may not
-  - Seen on 2026-12-31: both are off. `SECURITY.md` sends people to the second one
-  - Give the repository a description, topics and the address of the page: today the description is only "Archtopia"
+  - Seen on 2027-01-02: both are off. `SECURITY.md` sends people to the second one
+  - Give the repository a description, topics and the address of the page: today the description is only "Archtopia", and there are no topics
 - [ ] **OWN-21** Say how many runs the rest of the trial may use, after the report on the first part. *Holds up:* the rest of TST-7, TST-9
   - Allowed on 2027-01-02: 40 runs for the first part, the large cases and the real system with their repeats
   - Worked out for the whole trial: 188 runs with each case once, and up to 300 with repeats. That leaves out the cases of `choice` without the plugin, because they only check which skill is used. The [plan](docs/plans/PLAN.md#the-trial) still has them, so this is for Bassem to decide too
@@ -76,6 +76,7 @@ Listed first because the lanes wait for them. **Holds up** says what stands stil
   - *Done when:* the skill that Codex picks is recorded for each request. What fails goes to Bassem
 - [ ] **WCH-2** Report after two weeks of nights, from 2027-01-14. *After:* WCH-1. *Files:* `docs/audits/nightly-sources.md`
   - *Done when:* it says how many nights had news, how many items could matter for the content, and which sources failed or only made noise
+  - The job runs: the nights of 2027-01-01 and 2027-01-02 succeeded
   - The [first part](docs/audits/nightly-sources.md) is written: GitHub retired its own models on 2026-07-30, so a model step needs a stored secret
   - [ ] How many runs a month the model step would need
   - [ ] A deep look for more sites that publish often about architecture and AI and can be trusted, InfoQ first. For each: who writes, how often, feed, terms, kind of source, and a reason. Two are looked at. The others were out of reach on 2027-01-01, because the network of the cloud session refuses them
@@ -101,16 +102,16 @@ Listed first because the lanes wait for them. **Holds up** says what stands stil
 ## Stage 4: trial
 
 - [ ] **PKG-7** Catch up. *After:* PKG-6, TST-12, OWN-3, OWN-5. *Files:* `S/`, `tools/import_arch_clam.py`, `tools/import_arch_skills.py`
-  - [ ] Carry over what changed in the old repositories since the pinned commits; then delete the two import scripts. Looked up on 2027-01-01: neither has a new commit on `main`
+  - [ ] Carry over what changed in the old repositories since the pinned commits; then delete the two import scripts. Looked up on 2027-01-02: neither has a new commit on `main`
   - [ ] Apply what Bassem found in OWN-5
   - [ ] Recheck products, editions of standards and legal dates that the lanes checked too long ago, and the source links of the controls
   - *Done when:* each dated fact has a check date, and the content is frozen for the trial
 - [ ] **TST-6** Trial cases. *After:* OWN-8. *Files:* `tests/evals/trial/`, `docs/audits/trial-plan.md`
-  - [ ] One design task, one CALM file, the real system, and direct requests such as "review my threat model"; take the first two from the [examples](docs/plans/PLAN.md#examples) `online-shop` and `clinic-booking`, and add `half-built-project`
-  - Merged without the real system: pull request 45. What waits for OWN-8 is that system and its judge
+  - [x] One design task, one CALM file, half-built code, and a direct request to review a threat model, with the way to judge them. Pull request 45
+  - [ ] The real system, and what its judge expects of a good answer (OWN-8)
   - *Done when:* requests, expected results and the way to judge them are committed before any run
 - [ ] **TST-7** Regression in Claude Code (**runs models**). *After:* PKG-7, TST-6, TST-10, OWN-21. *Files:* `docs/audits/trial-claude-code.md`
-  - [ ] First `python tools/run_evals.py check --complete`: no specialist may be without a case
+  - [ ] First `python tools/run_evals.py check --complete`: no specialist may be without a case. It passes on 2027-01-02; run it again right before the trial
   - [ ] First part, at most 40 runs: the large cases and the real system. Measure the first three, then report to Bassem before the rest. Then one suite at a time
   - [ ] Once with and once without the plugin; three times where they differ or fail; a second, small model for the smoke and choice cases and what failed
   - *Done when:* better, same or worse is recorded for each case, with the number of runs and the tokens
@@ -194,7 +195,7 @@ Merged packages, one line each. Their details are in the pull requests, and what
 - [x] **SPC-1** Pilot `arch-security`, with the recipe for the others in the pull request. Pull request 31
 - [x] **REV-3** Trial of reverse engineering at three stages: [report](docs/audits/reverse-trial.md). Pull requests 32 and 36
 - [x] **TST-5** The model's count compared with the tool: [no difference](docs/audits/count-comparison.md). Pull request 35
-- [x] **CAT-6** Four CALM cases, and the narrow permission for them. Runs: TST-12. Pull request 33
+- [x] **CAT-6** Four CALM cases, and the narrow permission for them. Two have run and passed, the two that call the CLI are left in TST-12. Pull request 33
 - [x] **PKG-1** Repository files. Pull request 1
 - [x] **PKG-2** Placeholder plugin. Pull request 2
 - [x] **PKG-3** Layout test in Claude Code and with `npx skills add`: [record](docs/audits/layout-test.md). Pull request 4
